@@ -1,0 +1,67 @@
+{
+  "worked examples": {
+    "ok": true,
+    "detail": ""
+  },
+  "glyph coverage": {
+    "ok": true,
+    "detail": []
+  },
+  "page count": {
+    "ok": true,
+    "detail": "63 pages, 63 records"
+  },
+  "fonts embedded": {
+    "ok": true,
+    "detail": []
+  },
+  "text inside margins": {
+    "ok": true,
+    "detail": []
+  },
+  "minimum body size 12 pt": {
+    "ok": true,
+    "detail": []
+  },
+  "session plan": {
+    "ok": true,
+    "detail": [
+      {
+        "kind": "teaching",
+        "start": "0:00",
+        "minutes": 60,
+        "label": "Why modes, ECB, CBC and its IV, CFB",
+        "slides": [
+          1,
+          27
+        ],
+        "raw_minutes": 68.5
+      },
+      {
+        "kind": "break",
+        "start": "1:00",
+        "minutes": 15,
+        "label": "Break",
+        "slides": [
+          28,
+          28
+        ]
+      },
+      {
+        "kind": "teaching",
+        "start": "1:15",
+        "minutes": 60,
+        "label": "OFB, CTR, comparison, padding and ciphertext stealing",
+        "slides": [
+          29,
+          59
+        ],
+        "raw_minutes": 71.0
+      }
+    ]
+  },
+  "layout issues": {
+    "ok": true,
+    "detail": ""
+  }
+}

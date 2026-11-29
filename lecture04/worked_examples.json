@@ -1,0 +1,113 @@
+{
+  "message": [
+    "4E4F",
+    "4E4F",
+    "474F"
+  ],
+  "iv": "5A3C",
+  "nonce": "7C",
+  "ecb": [
+    "8A02",
+    "8A02",
+    "A475"
+  ],
+  "cbc": [
+    "7964",
+    "3347",
+    "E22F"
+  ],
+  "cfb": [
+    "1ECA",
+    "D3D2",
+    "9365"
+  ],
+  "ofb": [
+    "1ECA",
+    "EA25",
+    "F07B"
+  ],
+  "ctr": [
+    "031C",
+    "1810",
+    "811B"
+  ],
+  "ofb_keystream": [
+    "5085",
+    "A46A",
+    "B734"
+  ],
+  "ctr_keystream": [
+    "4D53",
+    "565F",
+    "C654"
+  ],
+  "cbc_reuse": [
+    "7964",
+    "C7E2",
+    "DC5F"
+  ],
+  "cfb_reuse": [
+    "17CA",
+    "C1A8",
+    "3113"
+  ],
+  "ofb_reuse": [
+    "17CA",
+    "E325",
+    "F97B"
+  ],
+  "ctr_reuse": [
+    "0A1C",
+    "1110",
+    "881B"
+  ],
+  "predictable_iv": {
+    "iv": "5A3C",
+    "next_iv": "5A3D",
+    "observed_c1": "7964",
+    "tests": [
+      {
+        "guess": "GO",
+        "g": "474F",
+        "chosen": "474E",
+        "c": "A96B",
+        "match": false
+      },
+      {
+        "guess": "NO",
+        "g": "4E4F",
+        "chosen": "4E4E",
+        "c": "7964",
+        "match": true
+      }
+    ]
+  },
+  "pkcs7": "4D 45 45 54 20 41 54 20 4E 4F 4F 4E 2E 03 03 03",
+  "ecb_bit_pad": {
+    "block": "4780",
+    "c": "F0D6"
+  },
+  "ctr_partial": {
+    "byte": "47",
+    "keystream": "C654",
+    "c": "81"
+  },
+  "ecb_cts": {
+    "e": "8A02",
+    "head": "8A",
+    "tail": "02",
+    "d": "4702",
+    "c_prev": "C884",
+    "c_last": "8A"
+  },
+  "cbc_cts": {
+    "x": "7964",
+    "b": "79",
+    "c": "64",
+    "a_pad": "4700",
+    "y_in": "3E64",
+    "y": "3C3F",
+    "c_prev": "3C3F",
+    "c_last": "79"
+  }
+}

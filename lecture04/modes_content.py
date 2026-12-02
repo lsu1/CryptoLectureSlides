@@ -31,7 +31,7 @@ CTR_T = [h(r['t']) for r in X.CTR_ROWS]
 CTR_O = [h(r['o']) for r in X.CTR_ROWS]
 D_C2 = Dk(X.CBC_C[1])
 PRED = X.PRED_TESTS
-P_CFB2 = X.text_blocks(X.CFB_REUSE_TEXT); P_STREAM2 = X.text_blocks(X.STREAM_REUSE_TEXT)
+P_CFB2 = X.text_blocks(X.CFB_REUSE_TEXT); P_CFB_PREFIX = X.text_blocks(X.CFB_PREFIX_TEXT); P_STREAM2 = X.text_blocks(X.STREAM_REUSE_TEXT)
 ECTS, BCTS = X.ECB_CTS, X.CBC_CTS
 A_DEC = Dk(BCTS['y'])
 
@@ -251,11 +251,18 @@ cfb = [
     slide('Reused IV in CFB', [
         P('If the IV is reused under the same key, both messages start with the same mask Eₖ(IV):'),
         M(r"C_1 = E_K(IV) \oplus P_1, \quad C_1' = E_K(IV) \oplus P_1' \quad\Longrightarrow\quad C_1 \oplus C_1' = P_1 \oplus P_1'"),
-        C('“NONOGO” AND “GONOGO” UNDER THE SAME IV',
-          f'C₁ ⊕ C₁′ = {CFB[0]} ⊕ {h(X.CFB_REUSE_C[0])} = {h(X.CFB_C[0] ^ X.CFB_REUSE_C[0])}\n'
-          f'P₁ ⊕ P₁′ = {PH[0]} ⊕ {h(P_CFB2[0])} = {h(p[0] ^ P_CFB2[0])}', 18),
-        P('If the first plaintext block of one message is known, the first plaintext block of the other can be recovered.')],
-        section='CFB', mode='CFB', take='IV reuse in CFB leaks information about the first plaintext blocks.', minutes=3),
+        Two([C('DIFFERENT FIRST BLOCKS · “NONOGO”, “GONOGO”',
+               f'C₁ ⊕ C₁′ = {CFB[0]} ⊕ {h(X.CFB_REUSE_C[0])} = {h(X.CFB_C[0] ^ X.CFB_REUSE_C[0])}\n'
+               f'P₁ ⊕ P₁′ = {PH[0]} ⊕ {h(P_CFB2[0])} = {h(p[0] ^ P_CFB2[0])}', 17)],
+            [C('SAME FIRST BLOCK · “NONOGO”, “NOGOGO”',
+               f'C₁ = C₁′ = {CFB[0]}\n'
+               f'C₂ ⊕ C₂′ = {CFB[1]} ⊕ {h(X.CFB_PREFIX_C[1])} = {h(X.CFB_C[1] ^ X.CFB_PREFIX_C[1])}\n'
+               f'P₂ ⊕ P₂′ = {PH[1]} ⊕ {h(P_CFB_PREFIX[1])} = {h(p[1] ^ P_CFB_PREFIX[1])}', 17)]),
+        P('<b>In general:</b> if two messages share their first j blocks, the leak extends to block j + 1, the first '
+          'block where they differ (C₁ = C₁′ gives block 2 the same mask). After that, nothing more leaks.'),
+        P('A known plaintext block reveals the matching leaked block of the other message.')],
+        section='CFB', mode='CFB',
+        take='IV reuse in CFB leaks the shared start and the first differing block; later blocks diverge.', minutes=3),
 ]
 
 # ============================================================== PART 2

@@ -167,6 +167,9 @@ def test_block(i, guess, iv_next, ciphertext=None, iv=IV):
 # CFB with a reused IV: C1 XOR C1' = P1 XOR P1'.
 CFB_REUSE_TEXT = 'GONOGO'
 CFB_REUSE_C, _ = cfb(text_blocks(CFB_REUSE_TEXT), IV)
+# Shared first block: C1 = C1', so block 2 also shares its mask Ek(C1) and leaks P2 xor P2'.
+CFB_PREFIX_TEXT = 'NOGOGO'
+CFB_PREFIX_C, _ = cfb(text_blocks(CFB_PREFIX_TEXT), IV)
 
 # OFB and CTR with a reused IV / nonce: the same keystream masks both messages.
 STREAM_REUSE_TEXT = 'GOGONO'
@@ -322,6 +325,10 @@ def verify():
     p2 = text_blocks(CFB_REUSE_TEXT)
     assert CFB_C[0] ^ CFB_REUSE_C[0] == MESSAGE[0] ^ p2[0]
     assert CFB_C[1] ^ CFB_REUSE_C[1] != MESSAGE[1] ^ p2[1]   # later blocks differ
+    q = text_blocks(CFB_PREFIX_TEXT)
+    assert CFB_PREFIX_C[0] == CFB_C[0]                                   # shared block visible
+    assert CFB_C[1] ^ CFB_PREFIX_C[1] == MESSAGE[1] ^ q[1]                # first differing block leaks
+    assert CFB_C[2] ^ CFB_PREFIX_C[2] != MESSAGE[2] ^ q[2]                # then the masks diverge
     p3 = text_blocks(STREAM_REUSE_TEXT)
     for a, b, pa, pb in zip(OFB_C, OFB_REUSE_C, MESSAGE, p3):
         assert a ^ b ^ pa == pb

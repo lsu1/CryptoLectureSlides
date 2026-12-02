@@ -170,7 +170,8 @@ table(['Checkpoint', 'Verified values (hexadecimal)'], [
     ['CBC, any block', f'Target P₂ with next IV {hx(X.PRED_ANY_IV)}: chosen {hx(X.PRED_ANY_CHOSEN)}, input '
      f'{hx(X.PRED_ANY_INP)} = G ⊕ C₁ → {hx(X.PRED_ANY_C)} = C₂ (match).'],
     ['CFB', f'Eₖ outputs {" ".join(hx(r["o"]) for r in X.CFB_ROWS)}; ciphertext {" ".join(hx(v) for v in X.CFB_C)}. '
-            f'Reused IV with “GONOGO”: C₁ ⊕ C₁′ = {hx(X.CFB_C[0] ^ X.CFB_REUSE_C[0])} = P₁ ⊕ P₁′.'],
+            f'Reused IV with “GONOGO”: C₁ ⊕ C₁′ = {hx(X.CFB_C[0] ^ X.CFB_REUSE_C[0])} = P₁ ⊕ P₁′. With “NOGOGO” '
+            f'(same first block): C₁ = C₁′, and C₂ ⊕ C₂′ = {hx(X.CFB_C[1] ^ X.CFB_PREFIX_C[1])} = P₂ ⊕ P₂′.'],
     ['OFB', f'O = {" ".join(hx(r["o"]) for r in X.OFB_ROWS)}; ciphertext {" ".join(hx(v) for v in X.OFB_C)}. '
             f'C₁ matches CFB.'],
     ['CTR', f'Counter blocks 7C00 7C01 7C02 → {" ".join(hx(r["o"]) for r in X.CTR_ROWS)}; ciphertext '
@@ -196,8 +197,8 @@ p('<b>Predictable IV.</b> The attack requires the chosen-plaintext setting from 
   'slide: the attacker submits P₁′, the sender encrypts it under K, and the attacker sees the result without learning K. It relies on Eₖ being a permutation (Lecture 02), so equal outputs mean equal '
   'inputs. The worked version uses an IV that the sender increments, one simple way an IV becomes predictable.')
 p('<b>IV reuse in CFB, OFB and CTR.</b> The reference states that CFB leaks information about the first plaintext '
-  'blocks and that OFB and CTR leak the corresponding portions of all plaintexts. The CFB slide therefore shows '
-  'only the first-block relation. The OFB and CTR slides recover whole messages.')
+  'blocks and that OFB and CTR leak the corresponding portions of all plaintexts. The CFB slide makes “first blocks” '
+  'precise: the leak covers any shared start plus the first differing block. The OFB and CTR slides recover whole messages.')
 p('<b>Units in the counter limit.</b> 2⁶⁴ blocks × 16 bytes = 2⁶⁸ bytes = 2²⁸ terabytes. The reference’s “256 '
   'million terabytes” counts 2²⁰ as a million and 2⁴⁰ bytes as a terabyte; the slide says so explicitly.')
 p('<b>Ciphertext stealing conventions.</b> Both diagrams follow the reference figures. In ECB stealing, Cₙ₋₁ = '

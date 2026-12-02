@@ -101,8 +101,11 @@ NOTES = {
         'small diagrams under the table let students trace where Pᵢ enters in each mode. If time is '
         'short, this slide can be skipped; the comparison table on slide 44 repeats the key facts.',
     'Reused IV in CFB':
-        'Both first blocks are masked by the same Eₖ(IV), so the mask cancels in C₁ ⊕ C₁′. Check the numbers: '
-        '1ECA ⊕ 17CA = 0900 = 4E4F ⊕ 474F. The reference states the leak for the first blocks.',
+        'Both first blocks are masked by the same Eₖ(IV), so the mask cancels in C₁ ⊕ C₁′: 1ECA ⊕ 17CA = 0900 = '
+        '4E4F ⊕ 474F. Block 2’s mask is Eₖ(C₁), which depends on the plaintext. If the first blocks differ (left box), '
+        'the masks diverge and only block 1 leaks. If they agree (right box), C₁ = C₁′ = 1ECA, both block-2 masks are '
+        'Eₖ(1ECA) = 9D9D, and C₂ ⊕ C₂′ = 0900 = P₂ ⊕ P₂′. Contrast with OFB and CTR on the coming slides, whose masks '
+        'never depend on the plaintext, so every block leaks.',
     # ---------------------------------------------------------------- part 2
     'Break / 15 minutes':
         'Fifteen-minute break. Part 2 restarts with OFB, then CTR, the comparison, and the final partial block.',

@@ -135,8 +135,10 @@ NOTES = {
         'The counter blocks 7C00, 7C01, 7C02 differ, so the repeated “NO” is hidden. Ask whether block 3 could be '
         'computed first: yes.',
     'For each message, the counter must not repeat':
-        'The arithmetic: 2⁶⁴ blocks × 16 bytes = 2⁶⁸ bytes = 2²⁸ TB, the reference’s “256 million terabytes” '
-        'with binary units. The toy counter allows only 256 blocks per message.',
+        'First establish why 2⁶⁴: a 64-bit counter takes 2⁶⁴ values, and one more block would repeat a counter block, '
+        'which repeats an Eₖ output like a reused nonce. Then walk the table row by row: add exponents to multiply, '
+        'subtract to divide. Exactly, 2²⁸ = 268,435,456 TB; the reference’s “256 million terabytes” counts 2²⁰ as a '
+        'million. The toy counter allows only 256 blocks (512 bytes) per message.',
     'Reused IV in CTR':
         'The same nonce under the same key reproduces every counter block, hence the same Eₖ outputs, and the XOR '
         'cancels them. This is the same leak as OFB.',

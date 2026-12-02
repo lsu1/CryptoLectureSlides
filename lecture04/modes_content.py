@@ -324,12 +324,15 @@ ctr = [
         P('The three encryptions are independent: they can run at the same time, and before the plaintext is known.')],
         section='CTR', mode='CTR', take='The repeated “NO” is hidden because each position uses a different counter block.', minutes=2.5),
     slide('For each message, the counter must not repeat', [
-        P('With a 64-bit counter, an AES-CTR message must not exceed 2⁶⁴ blocks.'),
-        M(r'2^{64}\ \text{blocks} \times 16\ \text{bytes} = 2^{68}\ \text{bytes} = 2^{28}\ \text{TB} '
-          r'= 256 \times 2^{20}\ \text{TB}'),
-        P('It is safe to assume that a message is always shorter than 2⁶⁴ blocks in practical applications: '
-          'that is 256 million terabytes, counting 2²⁰ as a million and 2⁴⁰ bytes as a terabyte.'),
-        P('Our toy counter has only 8 bits, so a toy message can have at most 2⁸ = 256 blocks.')],
+        P('A 64-bit counter has 2⁶⁴ values (0 to 2⁶⁴ − 1). One block more and a counter block would repeat, so an '
+          'AES-CTR message must not exceed <b>2⁶⁴ blocks</b>. How long is that?'),
+        T(['Step', 'Calculation', 'Rule (exponents)'], [
+            ['1  Blocks → bytes', '2⁶⁴ blocks × 16 bytes = 2⁶⁴ × 2⁴ = 2⁶⁸ bytes', '16 bytes = 2⁴; multiply: add'],
+            ['2  Bytes → terabytes', '2⁶⁸ ÷ 2⁴⁰ = 2²⁸ TB', '1 TB = 2⁴⁰ bytes; divide: subtract'],
+            ['3  Read the number', '2²⁸ = 2⁸ × 2²⁰ = 256 × 2²⁰ ≈ 256 million TB', '2²⁰ = 1,048,576 ≈ one million']],
+          [196, 380, 280]),
+        P('No practical message comes close: safely assume a message is shorter than 2⁶⁴ blocks.'),
+        P('Toy: an 8-bit counter allows at most 2⁸ = 256 blocks (512 bytes) per message.')],
         section='CTR', mode='CTR', take='The counter limit bounds the length of one message, not the number of messages.', minutes=2),
     slide('Reused IV in CTR', [
         P(f'If two messages use the same nonce {h(nonce, 2)} under the same key, they use the same counter blocks '

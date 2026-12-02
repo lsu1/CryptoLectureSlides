@@ -473,7 +473,7 @@
     "sub": "",
     "take": "The counter limit bounds the length of one message, not the number of messages.",
     "kind": "normal",
-    "notes": "The arithmetic: 2⁶⁴ blocks × 16 bytes = 2⁶⁸ bytes = 2²⁸ TB, the reference’s “256 million terabytes” with binary units. The toy counter allows only 256 blocks per message.",
+    "notes": "First establish why 2⁶⁴: a 64-bit counter takes 2⁶⁴ values, and one more block would repeat a counter block, which repeats an Eₖ output like a reused nonce. Then walk the table row by row: add exponents to multiply, subtract to divide. Exactly, 2²⁸ = 268,435,456 TB; the reference’s “256 million terabytes” counts 2²⁰ as a million. The toy counter allows only 256 blocks (512 bytes) per message.",
     "minutes": 1.6901408450704225,
     "source": "",
     "mode": "CTR",

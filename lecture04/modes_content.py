@@ -21,6 +21,13 @@ def bits(x, n=16):
     s = f'{x:0{n}b}'; return ' '.join(s[i:i + 4] for i in range(0, n, 4))
 
 
+def aligned(rows, gap=4):
+    """Two-column code text: pad labels so every value starts in the same column."""
+    rows = [(label.replace('∥', '||'), value) for label, value in rows]   # drawn as || in the mono font
+    width = max(len(label) for label, _ in rows) + gap
+    return '\n'.join(label.ljust(width) + value for label, value in rows)
+
+
 PH = hx(p)
 ECB, CBC, CFB, OFB, CTR = hx(X.ECB_C), hx(X.CBC_C), hx(X.CFB_C), hx(X.OFB_C), hx(X.CTR_C)
 COVER_CHAIN = [h(iv)] + CBC
@@ -382,9 +389,9 @@ final = [
     slide('CTR: a final partial block needs no padding', [
         P(f'Suppose the message “NONOG” ends with one byte, 47. CTR uses only the leading byte of Eₖ(IV ∥ 2) = '
           f'{h(X.CTR_PARTIAL_O)}.'),
-        C('LAST BLOCK · 8 BITS', f'P₃ (partial)              47\nleading byte of {h(X.CTR_PARTIAL_O)}     '
-                                f'{h(X.CTR_PARTIAL_O >> 8, 2)}\nC₃ = 47 ⊕ {h(X.CTR_PARTIAL_O >> 8, 2)}            '
-                                f'{h(X.CTR_PARTIAL_C, 2)}', 18),
+        C('LAST BLOCK · 8 BITS', aligned([('P₃ (partial)', '47'),
+                                          (f'leading byte of {h(X.CTR_PARTIAL_O)}', h(X.CTR_PARTIAL_O >> 8, 2)),
+                                          (f'C₃ = 47 ⊕ {h(X.CTR_PARTIAL_O >> 8, 2)}', h(X.CTR_PARTIAL_C, 2))]), 18),
         P('The ciphertext has the same length as the plaintext. CFB and OFB handle a partial block in the same way.')],
         section='PARTIAL BLOCKS', mode='Final block', take='The unused bits of the last Eₖ output are discarded.', minutes=2),
     slide('ECB and CBC: three ways to finish', [
@@ -465,9 +472,9 @@ final = [
         take='The Tail of Eₖ(Pₙ₋₁) fills Pₙ; the Head is sent as the short last block.', minutes=2.5),
     slide('ECB stealing example: “NOG”', [
         P('P₁ = 4E4F is the full block (Pₙ₋₁), P₂ = 47 is the 8-bit partial block (Pₙ, M = 8).'),
-        C('ENCRYPT', f'Eₖ(4E4F) = {h(ECTS["e"])}        Head = {h(ECTS["head"], 2)}, Tail = {h(ECTS["tail"], 2)}\n'
-                     f'Dₙ = Pₙ ∥ Tail = {h(ECTS["d"])}   Cₙ₋₁ = Eₖ({h(ECTS["d"])}) = {h(ECTS["c_prev"])}\n'
-                     f'Cₙ = Head = {h(ECTS["head"], 2)}    ciphertext: {h(ECTS["c_prev"])} {h(ECTS["c_last"], 2)}', 17),
+        C('ENCRYPT', aligned([(f'Eₖ(4E4F) = {h(ECTS["e"])}', f'Head = {h(ECTS["head"], 2)}, Tail = {h(ECTS["tail"], 2)}'),
+                              (f'Dₙ = Pₙ ∥ Tail = {h(ECTS["d"])}', f'Cₙ₋₁ = Eₖ({h(ECTS["d"])}) = {h(ECTS["c_prev"])}'),
+                              (f'Cₙ = Head = {h(ECTS["head"], 2)}', f'ciphertext: {h(ECTS["c_prev"])} {h(ECTS["c_last"], 2)}')]), 17),
         C('DECRYPT', f'Dₖ({h(ECTS["c_prev"])}) = {h(ECTS["d"])}  →  Pₙ = 47, Tail = {h(ECTS["tail"], 2)}\n'
                      f'Dₖ(Head ∥ Tail) = Dₖ({h(ECTS["e"])}) = 4E4F  →  Pₙ₋₁', 17)],
         section='CIPHERTEXT STEALING', mode='Final block', take='Three plaintext bytes, three ciphertext bytes.', minutes=2.5),

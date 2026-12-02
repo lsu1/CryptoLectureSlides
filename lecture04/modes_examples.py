@@ -147,6 +147,23 @@ for k, guess_text in enumerate(['GO', 'NO'], 1):
     c1n = E(inp)
     PRED_TESTS.append(dict(guess=guess_text, g=g, iv=iv_k, chosen=chosen, inp=inp, c=c1n, match=c1n == PRED_C1))
 
+# The same trick tests any block i: aim the CBC input at G xor C_{i-1}, which the attacker
+# can read. Target P2 here, with the next IV after the two tests above (IV + 3).
+PRED_ANY_IV = IV + 3
+PRED_ANY_G = text_blocks('NO')[0]
+PRED_ANY_CHOSEN = PRED_ANY_G ^ CBC_C[0] ^ PRED_ANY_IV
+PRED_ANY_INP = PRED_ANY_CHOSEN ^ PRED_ANY_IV
+PRED_ANY_C = E(PRED_ANY_INP)
+
+
+def test_block(i, guess, iv_next, ciphertext=None, iv=IV):
+    """Return True if the chosen-plaintext test says block i (1-based) equals guess."""
+    ciphertext = CBC_C if ciphertext is None else ciphertext
+    prev = iv if i == 1 else ciphertext[i - 2]
+    chosen = guess ^ prev ^ iv_next
+    return E(chosen ^ iv_next) == ciphertext[i - 1]
+
+
 # CFB with a reused IV: C1 XOR C1' = P1 XOR P1'.
 CFB_REUSE_TEXT = 'GONOGO'
 CFB_REUSE_C, _ = cfb(text_blocks(CFB_REUSE_TEXT), IV)
@@ -296,6 +313,11 @@ def verify():
     assert CBC_REUSE_C[0] == CBC_C[0] and CBC_REUSE_C[1] != CBC_C[1]
     assert [t['match'] for t in PRED_TESTS] == [False, True]
     assert [t['iv'] for t in PRED_TESTS] == [IV + 1, IV + 2]
+    assert PRED_ANY_INP == PRED_ANY_G ^ CBC_C[0] and PRED_ANY_C == CBC_C[1]
+    for i, block in enumerate(MESSAGE, 1):                 # any block, any next IV
+        for nxt in (IV + 1, IV + 7, 0x0000, 0xFFFF):
+            assert test_block(i, block, nxt)
+            assert not test_block(i, block ^ 0x0100, nxt)
     assert all(t['inp'] == t['chosen'] ^ t['iv'] == t['g'] ^ IV for t in PRED_TESTS)
     p2 = text_blocks(CFB_REUSE_TEXT)
     assert CFB_C[0] ^ CFB_REUSE_C[0] == MESSAGE[0] ^ p2[0]
@@ -340,6 +362,8 @@ def summary():
         predictable_iv=dict(iv=h(IV), next_iv=h(PRED_IV_NEXT), observed_c1=h(PRED_C1),
                             tests=[{k: (h(v) if isinstance(v, int) and not isinstance(v, bool) else v)
                                     for k, v in t.items()} for t in PRED_TESTS]),
+        predictable_iv_any_block=dict(target='P2', next_iv=h(PRED_ANY_IV), chosen=h(PRED_ANY_CHOSEN),
+                                      cbc_input=h(PRED_ANY_INP), returned=h(PRED_ANY_C), c2=h(CBC_C[1])),
         pkcs7=PKCS_PADDED.hex(' ').upper(),
         ecb_bit_pad=dict(block=h(ECB_PAD_BLOCK), c=h(ECB_PAD_C)),
         ctr_partial=dict(byte=h(CTR_PARTIAL_BYTE, 2), keystream=h(CTR_PARTIAL_O), c=h(CTR_PARTIAL_C, 2)),

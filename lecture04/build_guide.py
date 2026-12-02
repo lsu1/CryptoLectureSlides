@@ -167,6 +167,8 @@ table(['Checkpoint', 'Verified values (hexadecimal)'], [
     ['CBC, predictable IV', f'Test 1 (IV′ = {hx(X.PRED_TESTS[0]["iv"])}), guess GO: chosen {hx(X.PRED_TESTS[0]["chosen"])}, '
      f'input {hx(X.PRED_TESTS[0]["inp"])} → {hx(X.PRED_TESTS[0]["c"])} (no match). Test 2 (IV″ = {hx(X.PRED_TESTS[1]["iv"])}), '
      f'guess NO: chosen {hx(X.PRED_TESTS[1]["chosen"])}, input {hx(X.PRED_TESTS[1]["inp"])} → {hx(X.PRED_TESTS[1]["c"])} (match).'],
+    ['CBC, any block', f'Target P₂ with next IV {hx(X.PRED_ANY_IV)}: chosen {hx(X.PRED_ANY_CHOSEN)}, input '
+     f'{hx(X.PRED_ANY_INP)} = G ⊕ C₁ → {hx(X.PRED_ANY_C)} = C₂ (match).'],
     ['CFB', f'Eₖ outputs {" ".join(hx(r["o"]) for r in X.CFB_ROWS)}; ciphertext {" ".join(hx(v) for v in X.CFB_C)}. '
             f'Reused IV with “GONOGO”: C₁ ⊕ C₁′ = {hx(X.CFB_C[0] ^ X.CFB_REUSE_C[0])} = P₁ ⊕ P₁′.'],
     ['OFB', f'O = {" ".join(hx(r["o"]) for r in X.OFB_ROWS)}; ciphertext {" ".join(hx(v) for v in X.OFB_C)}. '

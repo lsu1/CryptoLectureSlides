@@ -6,9 +6,9 @@
     "label": "Why modes, ECB, CBC and its IV, CFB",
     "slides": [
       1,
-      28
+      29
     ],
-    "raw_minutes": 70.5
+    "raw_minutes": 73.5
   },
   {
     "kind": "break",
@@ -16,8 +16,8 @@
     "minutes": 15,
     "label": "Break",
     "slides": [
-      29,
-      29
+      30,
+      30
     ]
   },
   {
@@ -26,8 +26,8 @@
     "minutes": 60,
     "label": "OFB, CTR, comparison, padding and ciphertext stealing",
     "slides": [
-      30,
-      60
+      31,
+      61
     ],
     "raw_minutes": 71.0
   }

@@ -204,6 +204,19 @@ cbc = [
           f'          C₁″ = Eₖ({h(PRED[1]["inp"])}) = {h(PRED[1]["c"])} = C₁', 18)],
         section='CBC', mode='CBC',
         take='The attacker never learns K: the sender encrypts each chosen block, re-targeted to the next IV.', minutes=4),
+    slide('Predictable IV: any block can be tested', [
+        P('The attacker’s chosen block is always the first block of a new message, because only its IV can be '
+          'predicted. The target can be any block i of the victim’s message: block i entered Eₖ as Pᵢ&nbsp;⊕&nbsp;Cᵢ₋₁, '
+          'and Cᵢ₋₁ is public ciphertext.'),
+        M(r"P_1' = G \oplus C_{i-1} \oplus IV' \;\Rightarrow\; P_1' \oplus IV' = G \oplus C_{i-1}, \qquad "
+          r"C_1' = E_K(G \oplus C_{i-1})"),
+        B('If C₁′ = Cᵢ, then Pᵢ = G. The first-block attack is the case i = 1, with C₀ = IV.'),
+        C(f'TARGET P₂ · G = “NO” · NEXT IV, IV′ = {h(X.PRED_ANY_IV)} (AFTER THE TWO TESTS)',
+          f'Attacker: P₁′ = G ⊕ C₁ ⊕ IV′ = {h(X.PRED_ANY_G)} ⊕ {CBC[0]} ⊕ {h(X.PRED_ANY_IV)} = {h(X.PRED_ANY_CHOSEN)}\n'
+          f'CBC:      P₁′ ⊕ IV′ = {h(X.PRED_ANY_CHOSEN)} ⊕ {h(X.PRED_ANY_IV)} = {h(X.PRED_ANY_INP)}   (= G ⊕ C₁)\n'
+          f'          C₁′ = Eₖ({h(X.PRED_ANY_INP)}) = {h(X.PRED_ANY_C)} = C₂  ⇒  P₂ = “NO”', 18)],
+        section='CBC', mode='CBC',
+        take='Any block can be tested, so every CBC message needs an unpredictable IV.', minutes=3),
 ]
 
 cfb = [

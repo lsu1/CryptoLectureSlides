@@ -79,6 +79,12 @@ NOTES = {
         'G = “NO” gives P₁″ = 4E4D, input 1473 and 7964, a match. For a two-valued vote one test is enough; the '
         'second row shows the re-targeting. The attack only tests guesses, so it works when P₁ has few possible '
         'values. The attacker never learns the key: the server performs each encryption.',
+    'Predictable IV: any block can be tested':
+        'Generalize from slide 22. The chosen block is always a first block, since only the next IV is predictable; '
+        'the target can be any block, because block i was encrypted as Eₖ(Pᵢ ⊕ Cᵢ₋₁) and Cᵢ₋₁ is visible. Replace IV '
+        'by Cᵢ₋₁ in the slide 21 formula. Check the numbers: 4E4F ⊕ 7964 = 372B, 372B ⊕ 5A3F = 6D14, and '
+        'Eₖ(372B) = 3347 is the C₂ from the CBC example table on slide 15. The next IV, 5A3F, follows the two tests '
+        'on slide 22.',
     '03 / Cipher Feedback (CFB)':
         'We use the full-block CFB from the reference: the feedback is a whole ciphertext block.',
     'Full-block CFB encryption':
@@ -91,7 +97,7 @@ NOTES = {
         'The highlighted 1ECA is fed into Eₖ for block 2. Ask why encryption is serial: Eₖ(C₁) needs C₁ first.',
     'Compare CBC with CFB':
         'This is the reference comparison: the same ciphertext feedback, a different place for the plaintext. If time is '
-        'short, this slide can be skipped; the comparison table on slide 43 repeats the key facts.',
+        'short, this slide can be skipped; the comparison table on slide 44 repeats the key facts.',
     'Reused IV in CFB':
         'Both first blocks are masked by the same Eₖ(IV), so the mask cancels in C₁ ⊕ C₁′. Check the numbers: '
         '1ECA ⊕ 17CA = 0900 = 4E4F ⊕ 474F. The reference states the leak for the first blocks.',
@@ -139,7 +145,7 @@ NOTES = {
         'Ask students to justify each “serial” and “parallel” entry from the equations before revealing the table. '
         'Only CBC adds the unpredictability requirement.',
     '06 / The partial block problem':
-        'Ask: if the message is not a whole number of blocks, which modes care? Collect answers before slide 45.',
+        'Ask: if the message is not a whole number of blocks, which modes care? Collect answers before slide 46.',
     'When the last block is not full':
         'In CFB, OFB and CTR the last block is only XORed, so it can be shorter. In ECB and CBC it enters Eₖ, which '
         'requires a full block.',

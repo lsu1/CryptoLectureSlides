@@ -2,20 +2,20 @@
 
 [Download the lecture](Lecture04_Modes_of_Operation.pdf) · [Download the instructor guide](Lecture04_Instructor_Guide.pdf) · [Editable source bundle](Lecture04_Source.zip)
 
-A two-hour teaching session with one 15-minute break. The deck has **60 teaching slides and 4 optional appendix pages**. It follows the design of Lectures 02 and 03: the same palette, fonts, tables, LaTeX equations, dark section dividers, Lecture 03's cover and footer, and a strip at the top right that marks the current mode.
+A two-hour teaching session with one 15-minute break. The deck has **61 teaching slides and 4 optional appendix pages**. It follows the design of Lectures 02 and 03: the same palette, fonts, tables, LaTeX equations, dark section dividers, Lecture 03's cover and footer, and a strip at the top right that marks the current mode.
 
 ## Session plan
 
 | Time | Slides | Material |
 | --- | --- | --- |
-| 0:00–1:00 | 1–28 | Why modes are needed · ECB and its weakness (including the ECB image) · CBC, the IV rules, a chosen-plaintext recap, reused and predictable IVs · CFB |
-| 1:00–1:15 | 29 | Break |
-| 1:15–2:15 | 30–60 | OFB · CTR and the counter block · comparison of the five modes · partial blocks, bit padding, PKCS#7, ciphertext stealing · summary |
-| Optional | 61–64 | Toy cipher recap, every Eₖ lookup, all five modes side by side, how the ECB picture was made |
+| 0:00–1:00 | 1–29 | Why modes are needed · ECB and its weakness (including the ECB image) · CBC, the IV rules, a chosen-plaintext recap, reused and predictable IVs (any block) · CFB |
+| 1:00–1:15 | 30 | Break |
+| 1:15–2:15 | 31–61 | OFB · CTR and the counter block · comparison of the five modes · partial blocks, bit padding, PKCS#7, ciphertext stealing · summary |
+| Optional | 62–65 | Toy cipher recap, every Eₖ lookup, all five modes side by side, how the ECB picture was made |
 
-**Pacing.** The deck averages about 2.3 minutes per content slide, the pace of Lecture 02, so it fits two 60-minute blocks. If every exercise runs its full length, my estimate is about 2 hours 20 minutes. Four slides can be skipped without breaking the thread, saving about 7 minutes: 27 *Compare CBC with CFB*, 33 *OFB vs CFB*, 46 *CTR partial block* and 49 *Removing bit padding*. Their content is repeated in the comparison and summary tables. Per-slide estimates are in `slide_manifest.json`.
+**Pacing.** The deck averages about 2.3 minutes per content slide, the pace of Lecture 02, so it fits two 60-minute blocks. If every exercise runs its full length, my estimate is about 2 hours 20 minutes. Four slides can be skipped without breaking the thread, saving about 7 minutes: 28 *Compare CBC with CFB*, 34 *OFB vs CFB*, 47 *CTR partial block* and 50 *Removing bit padding*. Their content is repeated in the comparison and summary tables. Per-slide estimates are in `slide_manifest.json`.
 
-There are three exercises with solutions: decrypting a CBC block (16–17), recovering a second message after CTR nonce reuse (41–42), and checking PKCS#7 padding (53–54).
+There are three exercises with solutions: decrypting a CBC block (16–17), recovering a second message after CTR nonce reuse (42–43), and checking PKCS#7 padding (54–55).
 
 ## Scope and sources
 

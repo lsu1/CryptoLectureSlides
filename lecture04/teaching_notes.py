@@ -97,7 +97,8 @@ NOTES = {
     'CFB example: encrypt “NO NO GO”':
         'The highlighted 1ECA is fed into Eₖ for block 2. Ask why encryption is serial: Eₖ(C₁) needs C₁ first.',
     'Compare CBC with CFB':
-        'This is the reference comparison: the same ciphertext feedback, a different place for the plaintext. If time is '
+        'This is the reference comparison: the same ciphertext feedback, a different place for the plaintext. The two '
+        'small diagrams under the table let students trace where Pᵢ enters in each mode. If time is '
         'short, this slide can be skipped; the comparison table on slide 44 repeats the key facts.',
     'Reused IV in CFB':
         'Both first blocks are masked by the same Eₖ(IV), so the mask cancels in C₁ ⊕ C₁′. Check the numbers: '

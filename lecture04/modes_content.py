@@ -245,7 +245,8 @@ cfb = [
             ['Feedback', 'Each ciphertext block is used as feedback in the encryption of the next block.', 'The same.'],
             ['Where the plaintext goes', 'XORed with feedback, then into Eₖ.', 'XORed with the output of Eₖ.'],
             ['Decryption uses', 'Dₖ', 'Eₖ'],
-            ['Encryption / decryption', 'Serial / parallel', 'Serial / parallel']], [210, 330, 316])],
+            ['Encryption / decryption', 'Serial / parallel', 'Serial / parallel']], [218, 392, 246]),
+        D('cbc_cfb_mini')],
         section='CFB', mode='CFB', take='Similarity: ciphertext feedback. Difference: CFB XORs the plaintext with Eₖ’s output.', minutes=2),
     slide('Reused IV in CFB', [
         P('If the IV is reused under the same key, both messages start with the same mask Eₖ(IV):'),

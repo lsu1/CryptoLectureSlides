@@ -329,7 +329,7 @@
     "sub": "",
     "take": "Similarity: ciphertext feedback. Difference: CFB XORs the plaintext with Eₖ’s output.",
     "kind": "normal",
-    "notes": "This is the reference comparison: the same ciphertext feedback, a different place for the plaintext. If time is short, this slide can be skipped; the comparison table on slide 44 repeats the key facts.",
+    "notes": "This is the reference comparison: the same ciphertext feedback, a different place for the plaintext. The two small diagrams under the table let students trace where Pᵢ enters in each mode. If time is short, this slide can be skipped; the comparison table on slide 44 repeats the key facts.",
     "minutes": 1.6326530612244898,
     "source": "",
     "mode": "CFB",

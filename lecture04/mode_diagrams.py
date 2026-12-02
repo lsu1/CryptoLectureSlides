@@ -274,6 +274,54 @@ def cpa(c, o, w):
     return bh + 8
 
 
+def mini_box(c, cx, y, label, w=60, h=22, accent=False):
+    c.setFillColor(TEAL if accent else LIGHT); c.roundRect(cx - w / 2, -y - h, w, h, 5, fill=1, stroke=0)
+    text(c, cx, y + h / 2 + 5, label, 13, True, WHITE if accent else INK, True)
+
+
+def mini_xor(c, x, y):
+    xor(c, x, y, r=9)
+
+
+def cbc_cfb_mini(c, o, w):
+    """Compact CBC and CFB encryption chains side by side (two blocks each), for comparison."""
+    half, T = (w - 28) / 2, 17
+    line(c, half + 14, 4, half + 14, T + 104, PALE, 1.2)
+    # ---- CBC: Ci = Ek(Pi xor Ci-1)
+    x0 = 0
+    text(c, x0, 12, 'CBC encryption', 13, True, TEAL)
+    mini_box(c, x0 + 26, T + 25, 'IV', w=52)
+    cols = [x0 + 125, x0 + 275]
+    for i, cx in enumerate(cols):
+        mini_box(c, cx, T, f'P{sub(i + 1)}'); arrow(c, cx, T + 22, cx, T + 27)
+        mini_xor(c, cx, T + 36); arrow(c, cx, T + 45, cx, T + 52)
+        mini_box(c, cx, T + 52, 'Eₖ', w=64, accent=True); arrow(c, cx, T + 74, cx, T + 82)
+        mini_box(c, cx, T + 82, f'C{sub(i + 1)}')
+        if i == 0:
+            arrow(c, x0 + 52, T + 36, cx - 9, T + 36)
+            path(c, [(cx, T + 78), (cx + 72, T + 78), (cx + 72, T + 36), (cols[1] - 9, T + 36)])
+        else:
+            path(c, [(cx, T + 78), (cx + 72, T + 78), (cx + 72, T + 36), (cx + 100, T + 36)])
+            text(c, cx + 106, T + 41, '…', 14, True, MUTED)
+    # ---- CFB: Ci = Ek(Ci-1) xor Pi
+    x0 = half + 28
+    text(c, x0, 12, 'CFB encryption', 13, True, TEAL)
+    mini_box(c, x0 + 26, T, 'IV', w=52)
+    cols = [x0 + 150, x0 + 300]
+    for i, cx in enumerate(cols):
+        mini_box(c, cx, T, 'Eₖ', w=64, accent=True); arrow(c, cx, T + 22, cx, T + 40)
+        mini_xor(c, cx, T + 49)
+        mini_box(c, cx - 62, T + 38, f'P{sub(i + 1)}', w=52); arrow(c, cx - 36, T + 49, cx - 9, T + 49)
+        arrow(c, cx, T + 58, cx, T + 76); mini_box(c, cx, T + 76, f'C{sub(i + 1)}')
+        if i == 0:
+            arrow(c, x0 + 52, T + 11, cx - 32, T + 11)
+            path(c, [(cx, T + 67), (cx + 52, T + 67), (cx + 52, T + 11), (cols[1] - 32, T + 11)])
+        else:
+            path(c, [(cx, T + 67), (cx + 50, T + 67), (cx + 50, T + 40)], end_arrow=False)
+            text(c, cx + 44, T + 34, '…', 14, True, MUTED)
+    return T + 104
+
+
 def strip(c, o, w):
     """CTR counter-block layout, scaled (64 || 64) and toy (8 || 8)."""
     bar(c, 0, 4, [('IV (nonce) · 64 bits', 300, TEAL), ('Counter · 64 bits', 300, PALE)], h=42)
@@ -297,7 +345,7 @@ def draw(c, name, options, x, y, w):
     if name == 'chain':
         h = chain(c, options['mode'], options, w)
     else:
-        h = {'cts_ecb': cts_ecb, 'cts_cbc': cts_cbc, 'partial': partial, 'cpa': cpa,
+        h = {'cts_ecb': cts_ecb, 'cts_cbc': cts_cbc, 'partial': partial, 'cpa': cpa, 'cbc_cfb_mini': cbc_cfb_mini,
              'ctr_format': strip, 'images': images}[name](c, options, w)
     c.restoreState()
     return h

@@ -431,9 +431,11 @@ final = [
         P('Messages sent over the Internet and files stored on computers normally consist of whole bytes. PKCS#7 '
           'padding is commonly used for secure Internet communication.'),
         B('<b>Partial last block:</b> pad to a full block; each padding byte equals the number of padding bytes.'),
-        C('16-BYTE BLOCK, 13-BYTE PARTIAL BLOCK  ·  “MEET AT NOON.”', X.PKCS_PADDED.hex(' ').upper(), 17),
+        C('16-BYTE BLOCK, 13-BYTE PARTIAL BLOCK  ·  “MEET AT NOON.”', X.PKCS_PADDED.hex(' ').upper(), 17,
+          marks=[(0, 3 * 13, 3 * 16 - 1, '3 padding bytes')]),
         B('<b>Full last block:</b> append an extra full block; each of its 16 bytes is 0x10.'),
-        C('EXTRA BLOCK AFTER A FULL 16-BYTE BLOCK', ' '.join(['10'] * 16), 17)],
+        C('EXTRA BLOCK AFTER A FULL 16-BYTE BLOCK', ' '.join(['10'] * 16), 17,
+          marks=[(0, 0, 3 * 16 - 1, '16 padding bytes')])],
         section='PADDING', mode='Final block', take='Padding length 1 to 16 is written into every padding byte.', minutes=3),
     slide('Removing PKCS#7 padding', [
         P('The receiver must validate all padding bytes: every padding byte must equal the padding length.'),

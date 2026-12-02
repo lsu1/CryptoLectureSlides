@@ -9,7 +9,9 @@ def slide(title, blocks=None, *, section='', sub='', take='', kind='normal', not
 
 def P(text): return ('p', text)
 def B(text): return ('b', text)
-def C(label, text, size=19): return ('code', label, text, size)
+def C(label, text, size=19, marks=()):
+    """Code box. marks: (line, start, end, note) spans to outline in coral, with an optional note after them."""
+    return ('code', label, text, size, tuple(marks))
 def M(tex): return ('math', tex)
 
 

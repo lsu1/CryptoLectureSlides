@@ -69,6 +69,18 @@ def drawblocks(c, blocks, x, y, w, number):
             c.setFillColor(INK); c.setFont('Mono', fs)
             for j, s in enumerate(lines):
                 c.drawString(x + 16, y - 40 - j * fs * 1.34, s)
+            for line_no, start, end, note in (opts[1] if len(opts) > 1 else ()):
+                base = y - 40 - line_no * fs * 1.34
+                text_line = lines[line_no]
+                x0 = x + 16 + pdfmetrics.stringWidth(text_line[:start], 'Mono', fs) - 5
+                x1 = x + 16 + pdfmetrics.stringWidth(text_line[:end], 'Mono', fs) + 5
+                c.setStrokeColor(CORAL); c.setLineWidth(2.2)
+                c.roundRect(x0, base - fs * 0.32, x1 - x0, fs * 1.28, 4, stroke=1, fill=0)
+                if note:
+                    c.setFillColor(CORAL); c.setFont('Bold', 13); c.drawString(x1 + 12, base + 1, note)
+                    if x1 + 12 + pdfmetrics.stringWidth(note, 'Bold', 13) > x + w - 8:
+                        issues.append((number, 'mark note overflows code box', note))
+                c.setFillColor(INK); c.setFont('Mono', fs)
             y -= hh + 13
         elif typ == 'math':
             idx, llx, lly, ew, eh = assets[b[1]]

@@ -80,7 +80,8 @@ NOTES = {
         'second row shows the re-targeting. The attack only tests guesses, so it works when P₁ has few possible '
         'values. The attacker never learns the key: the server performs each encryption.',
     'Predictable IV: any block can be tested':
-        'Generalize from slide 22. The chosen block is always a first block, since only the next IV is predictable; '
+        'Generalize from slide 22. Point out the notation line: primed blocks belong to the attacker’s new message, '
+        'unprimed blocks to the victim’s. The chosen block is always a first block, since only the next IV is predictable; '
         'the target can be any block, because block i was encrypted as Eₖ(Pᵢ ⊕ Cᵢ₋₁) and Cᵢ₋₁ is visible. Replace IV '
         'by Cᵢ₋₁ in the slide 21 formula. Check the numbers: 4E4F ⊕ 7964 = 372B, 372B ⊕ 5A3F = 6D14, and '
         'Eₖ(372B) = 3347 is the C₂ from the CBC example table on slide 15. The next IV, 5A3F, follows the two tests '

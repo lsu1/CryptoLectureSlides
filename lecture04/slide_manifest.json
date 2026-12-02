@@ -269,7 +269,7 @@
     "sub": "",
     "take": "Any block can be tested, so every CBC message needs an unpredictable IV.",
     "kind": "normal",
-    "notes": "Generalize from slide 22. The chosen block is always a first block, since only the next IV is predictable; the target can be any block, because block i was encrypted as Eₖ(Pᵢ ⊕ Cᵢ₋₁) and Cᵢ₋₁ is visible. Replace IV by Cᵢ₋₁ in the slide 21 formula. Check the numbers: 4E4F ⊕ 7964 = 372B, 372B ⊕ 5A3F = 6D14, and Eₖ(372B) = 3347 is the C₂ from the CBC example table on slide 15. The next IV, 5A3F, follows the two tests on slide 22.",
+    "notes": "Generalize from slide 22. Point out the notation line: primed blocks belong to the attacker’s new message, unprimed blocks to the victim’s. The chosen block is always a first block, since only the next IV is predictable; the target can be any block, because block i was encrypted as Eₖ(Pᵢ ⊕ Cᵢ₋₁) and Cᵢ₋₁ is visible. Replace IV by Cᵢ₋₁ in the slide 21 formula. Check the numbers: 4E4F ⊕ 7964 = 372B, 372B ⊕ 5A3F = 6D14, and Eₖ(372B) = 3347 is the C₂ from the CBC example table on slide 15. The next IV, 5A3F, follows the two tests on slide 22.",
     "minutes": 2.4489795918367347,
     "source": "",
     "mode": "CBC",

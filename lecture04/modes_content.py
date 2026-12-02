@@ -192,9 +192,9 @@ cbc = [
         C('FOR G = “NO”',
           f'Attacker: P₁′ = G ⊕ IV ⊕ IV′ = {h(PRED[1]["g"])} ⊕ {h(iv)} ⊕ {h(X.PRED_IV_NEXT)} = {h(PRED[1]["chosen"])}\n'
           f'CBC:      P₁′ ⊕ IV′ = {h(PRED[1]["chosen"])} ⊕ {h(X.PRED_IV_NEXT)} = '
-          f'{h(PRED[1]["chosen"] ^ X.PRED_IV_NEXT)} = G ⊕ IV', 18),
-        P('Same input to Eₖ as the victim’s block, so C₁′ = C₁. One chosen plaintext per guess.')],
-        section='CBC', mode='CBC', take='The key was never touched: predicting the IV was enough to confirm the vote.', minutes=4),
+          f'{h(PRED[1]["chosen"] ^ X.PRED_IV_NEXT)}   (= G ⊕ IV, the victim’s input)\n'
+          f'          C₁′ = Eₖ({h(PRED[1]["chosen"] ^ X.PRED_IV_NEXT)}) = {h(PRED[1]["c"])} = C₁', 18)],
+        section='CBC', mode='CBC', take='The key was never touched: one chosen plaintext per guess confirmed the vote.', minutes=4),
 ]
 
 cfb = [

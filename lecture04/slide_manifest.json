@@ -243,7 +243,7 @@
     "title": "Predictable IV: test two guesses",
     "section": "CBC",
     "sub": "",
-    "take": "The key was never touched: predicting the IV was enough to confirm the vote.",
+    "take": "The key was never touched: one chosen plaintext per guess confirmed the vote.",
     "kind": "normal",
     "notes": "A two-valued secret (a vote) makes each guess cheap. G = “GO” gives A96B ≠ 7964; G = “NO” gives 7964, a match. Emphasize that the key was never needed, only the next IV.",
     "minutes": 3.5036496350364965,

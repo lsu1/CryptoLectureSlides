@@ -259,6 +259,21 @@ def partial(c, o, w):
     return 118
 
 
+def cpa(c, o, w):
+    """Chosen-plaintext access: Eve chooses inputs, the key holder encrypts."""
+    ex, sx, bw, bh = 40, 556, 260, 92
+    for x, title, sub, accent in [(ex, 'Attacker (Eve)', 'knows the algorithm, not K', False),
+                                  (sx, 'Sender (encryptor)', 'holds K · encrypts', True)]:
+        c.setFillColor(TEAL if accent else LIGHT); c.roundRect(x, -bh, bw, bh, 8, fill=1, stroke=0)
+        text(c, x + bw / 2, 38, title, 17, True, WHITE if accent else INK, True)
+        text(c, x + bw / 2, 64, sub, 14, False, WHITE if accent else MUTED, True)
+    arrow(c, ex + bw + 8, 26, sx - 8, 26)
+    text(c, (ex + bw + sx) / 2, 16, '1  chosen plaintext P′', 14, True, TEAL, True)
+    arrow(c, sx - 8, 70, ex + bw + 8, 70, CORAL)
+    text(c, (ex + bw + sx) / 2, 90, '2  its ciphertext C′ (under K)', 14, True, CORAL, True)
+    return bh + 8
+
+
 def strip(c, o, w):
     """CTR counter-block layout, scaled (64 || 64) and toy (8 || 8)."""
     bar(c, 0, 4, [('IV (nonce) · 64 bits', 300, TEAL), ('Counter · 64 bits', 300, PALE)], h=42)
@@ -282,7 +297,7 @@ def draw(c, name, options, x, y, w):
     if name == 'chain':
         h = chain(c, options['mode'], options, w)
     else:
-        h = {'cts_ecb': cts_ecb, 'cts_cbc': cts_cbc, 'partial': partial,
+        h = {'cts_ecb': cts_ecb, 'cts_cbc': cts_cbc, 'partial': partial, 'cpa': cpa,
              'ctr_format': strip, 'images': images}[name](c, options, w)
     c.restoreState()
     return h

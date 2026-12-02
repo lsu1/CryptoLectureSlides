@@ -65,8 +65,12 @@ NOTES = {
     'Reused IV in CBC: equal first blocks show':
         'Same key and same IV: the equal first blocks “NO” give the same C₁ = 7964, while later blocks differ. With one '
         'known first block, an attacker learns the other message’s first block. Conclude: avoid IV reuse.',
+    'Recall: the chosen-plaintext attack':
+        'A two-minute recap of the Lecture 01 attack table. Stress who does what: Eve picks plaintexts and reads '
+        'ciphertexts; the sender holds K and performs every encryption, including Eve’s. Students often assume the '
+        'attacker must encrypt and therefore needs the key; this slide removes that misconception before the attack.',
     'Predictable IV: the attacker controls P₁ ⊕ IV':
-        'This is a chosen-plaintext attack: the attacker can choose a plaintext and see its encryption. Derive '
+        'The sender, not the attacker, encrypts P₁′ under K; the attacker only chooses P₁′ and reads C₁′. Derive '
         'P₁′ ⊕ IV′ = G ⊕ IV on the board. Because Eₖ is a permutation, equal outputs mean equal inputs, so a match '
         'confirms G.',
     'Predictable IV: test two guesses':
@@ -74,7 +78,7 @@ NOTES = {
         'attacker builds each chosen block for the IV it predicts. G = “GO” gives input 1D73 and A96B ≠ 7964; '
         'G = “NO” gives P₁″ = 4E4D, input 1473 and 7964, a match. For a two-valued vote one test is enough; the '
         'second row shows the re-targeting. The attack only tests guesses, so it works when P₁ has few possible '
-        'values. The key is never needed.',
+        'values. The attacker never learns the key: the server performs each encryption.',
     '03 / Cipher Feedback (CFB)':
         'We use the full-block CFB from the reference: the feedback is a whole ciphertext block.',
     'Full-block CFB encryption':
@@ -87,7 +91,7 @@ NOTES = {
         'The highlighted 1ECA is fed into Eₖ for block 2. Ask why encryption is serial: Eₖ(C₁) needs C₁ first.',
     'Compare CBC with CFB':
         'This is the reference comparison: the same ciphertext feedback, a different place for the plaintext. If time is '
-        'short, this slide can be skipped; the comparison table on slide 42 repeats the key facts.',
+        'short, this slide can be skipped; the comparison table on slide 43 repeats the key facts.',
     'Reused IV in CFB':
         'Both first blocks are masked by the same Eₖ(IV), so the mask cancels in C₁ ⊕ C₁′. Check the numbers: '
         '1ECA ⊕ 17CA = 0900 = 4E4F ⊕ 474F. The reference states the leak for the first blocks.',
@@ -135,7 +139,7 @@ NOTES = {
         'Ask students to justify each “serial” and “parallel” entry from the equations before revealing the table. '
         'Only CBC adds the unpredictability requirement.',
     '06 / The partial block problem':
-        'Ask: if the message is not a whole number of blocks, which modes care? Collect answers before slide 44.',
+        'Ask: if the message is not a whole number of blocks, which modes care? Collect answers before slide 45.',
     'When the last block is not full':
         'In CFB, OFB and CTR the last block is only XORed, so it can be shorter. In ECB and CBC it enters Eₖ, which '
         'requires a full block.',

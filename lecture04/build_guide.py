@@ -190,8 +190,8 @@ p('<b>Full-block CFB and OFB.</b> As in the reference, both modes are taught wit
 p('<b>“Semantic security”.</b> The reference uses the term on its CBC security page without defining it. The slide '
   'keeps the phrase; explain it informally as “the ciphertext should not reveal relations between plaintexts” and '
   'let the two IV attacks give it meaning.')
-p('<b>Predictable IV.</b> The attack requires the chosen-plaintext setting from Lecture 01: the attacker submits '
-  'P₁′ and sees its encryption. It relies on Eₖ being a permutation (Lecture 02), so equal outputs mean equal '
+p('<b>Predictable IV.</b> The attack requires the chosen-plaintext setting from Lecture 01, recapped on its own '
+  'slide: the attacker submits P₁′, the sender encrypts it under K, and the attacker sees the result without learning K. It relies on Eₖ being a permutation (Lecture 02), so equal outputs mean equal '
   'inputs. The worked version uses an IV that the sender increments, one simple way an IV becomes predictable.')
 p('<b>IV reuse in CFB, OFB and CTR.</b> The reference states that CFB leaks information about the first plaintext '
   'blocks and that OFB and CTR leak the corresponding portions of all plaintexts. The CFB slide therefore shows '

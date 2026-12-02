@@ -176,12 +176,20 @@ cbc = [
         B('If the first plaintext block of one message is known and two messages have the same first ciphertext '
           'block, the attacker knows the first plaintext block of the other message.')],
         section='CBC', mode='CBC', take='Therefore, IV reuse must be avoided.', minutes=3.5),
+    slide('Recall: the chosen-plaintext attack', [
+        P('From Lecture 01: Eve knows the cipher algorithm, but not the key. In a <b>chosen-plaintext attack</b>, '
+          'she can obtain the encryptions of messages she selects.'),
+        D('cpa'),
+        B('Eve chooses the inputs and reads the outputs. The sender, who holds K, does every encryption.'),
+        B('Example: Eve uses the same voting server as the victim. The server encrypts every message under one key K.')],
+        section='CBC', mode='CBC', take='Eve never learns K, yet she can see how K encrypts any block she picks.', minutes=2),
     slide('Predictable IV: the attacker controls P₁ ⊕ IV', [
         P('If the IV is known before the attacker chooses P₁, the attacker controls the value P₁ ⊕ IV.'),
         B('The attacker observes C₁ = Eₖ(P₁ ⊕ IV) and wants to test whether the unknown P₁ equals a guess G.'),
-        B('The attacker predicts that the next IV will be IV′, and chooses the next first block:'),
+        B('The attacker predicts the next IV, IV′, chooses the next first block P₁′, and has the sender encrypt it '
+          'under the same key K:'),
         M(r"P_1' = G \oplus IV \oplus IV', \qquad C_1' = E_K(P_1' \oplus IV') = E_K(G \oplus IV)"),
-        B("If C₁′ = C₁, the attacker knows that P₁ = G.")],
+        B("The attacker observes C₁′. If C₁′ = C₁, then P₁ = G, and K was never revealed.")],
         section='CBC', mode='CBC', take='This is a chosen-plaintext attack. Therefore, the CBC IV must be unpredictable.', minutes=4),
     slide('Predictable IV: test two guesses', [
         P(f'Observed: C₁ = {h(X.PRED_C1)} with IV = {h(iv)}. The sender increments the IV for every message, so '
@@ -195,7 +203,7 @@ cbc = [
           f'   (= G ⊕ IV, the victim’s input)\n'
           f'          C₁″ = Eₖ({h(PRED[1]["inp"])}) = {h(PRED[1]["c"])} = C₁', 18)],
         section='CBC', mode='CBC',
-        take='Each guess is re-targeted to the next predicted IV. The key is never needed.', minutes=4),
+        take='The attacker never learns K: the sender encrypts each chosen block, re-targeted to the next IV.', minutes=4),
 ]
 
 cfb = [

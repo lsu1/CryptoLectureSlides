@@ -189,8 +189,11 @@ cbc = [
         T(['Guess G', 'Chosen P₁′ = G ⊕ IV ⊕ IV′', 'Returned C₁′', 'C₁′ = C₁?'],
           [[f'{t["guess"]}  {h(t["g"])}', h(t['chosen']), h(t['c']), 'Yes ⇒ P₁ = G' if t['match'] else 'No']
            for t in PRED], [190, 300, 190, 176], mono=(1, 2), hi=((2, 2), (2, 3))),
-        P(f'For G = “NO”: {h(PRED[1]["chosen"])} ⊕ {h(X.PRED_IV_NEXT)} = {h(PRED[1]["g"] ^ iv)}, exactly the '
-          f'input that produced C₁. Each guess costs one chosen plaintext.')],
+        C('FOR G = “NO”',
+          f'Attacker: P₁′ = G ⊕ IV ⊕ IV′ = {h(PRED[1]["g"])} ⊕ {h(iv)} ⊕ {h(X.PRED_IV_NEXT)} = {h(PRED[1]["chosen"])}\n'
+          f'CBC:      P₁′ ⊕ IV′ = {h(PRED[1]["chosen"])} ⊕ {h(X.PRED_IV_NEXT)} = '
+          f'{h(PRED[1]["chosen"] ^ X.PRED_IV_NEXT)} = G ⊕ IV', 18),
+        P('Same input to Eₖ as the victim’s block, so C₁′ = C₁. One chosen plaintext per guess.')],
         section='CBC', mode='CBC', take='The key was never touched: predicting the IV was enough to confirm the vote.', minutes=4),
 ]
 

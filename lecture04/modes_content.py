@@ -184,17 +184,18 @@ cbc = [
         B("If C₁′ = C₁, the attacker knows that P₁ = G.")],
         section='CBC', mode='CBC', take='This is a chosen-plaintext attack. Therefore, the CBC IV must be unpredictable.', minutes=4),
     slide('Predictable IV: test two guesses', [
-        P(f'Observed: C₁ = {h(X.PRED_C1)} with IV = {h(iv)}. The sender increments the IV, so IV′ = {h(X.PRED_IV_NEXT)}. '
-          'The hidden first block is a vote: “GO” or “NO”.'),
-        T(['Guess G', 'Chosen P₁′ = G ⊕ IV ⊕ IV′', 'Returned C₁′', 'C₁′ = C₁?'],
-          [[f'{t["guess"]}  {h(t["g"])}', h(t['chosen']), h(t['c']), 'Yes ⇒ P₁ = G' if t['match'] else 'No']
-           for t in PRED], [190, 300, 190, 176], mono=(1, 2), hi=((2, 2), (2, 3))),
-        C('FOR G = “NO”',
-          f'Attacker: P₁′ = G ⊕ IV ⊕ IV′ = {h(PRED[1]["g"])} ⊕ {h(iv)} ⊕ {h(X.PRED_IV_NEXT)} = {h(PRED[1]["chosen"])}\n'
-          f'CBC:      P₁′ ⊕ IV′ = {h(PRED[1]["chosen"])} ⊕ {h(X.PRED_IV_NEXT)} = '
-          f'{h(PRED[1]["chosen"] ^ X.PRED_IV_NEXT)}   (= G ⊕ IV, the victim’s input)\n'
-          f'          C₁′ = Eₖ({h(PRED[1]["chosen"] ^ X.PRED_IV_NEXT)}) = {h(PRED[1]["c"])} = C₁', 18)],
-        section='CBC', mode='CBC', take='The key was never touched: one chosen plaintext per guess confirmed the vote.', minutes=4),
+        P(f'Observed: C₁ = {h(X.PRED_C1)} with IV = {h(iv)}. The sender increments the IV for every message, so '
+          f'the next IVs are {h(PRED[0]["iv"])}, then {h(PRED[1]["iv"])}. The hidden first block is a vote: “GO” or “NO”.'),
+        T(['Test', 'Guess G', 'Next IV', 'Chosen G ⊕ IV ⊕ next IV', 'Returned', 'Equals C₁?'],
+          [[str(k), f'{t["guess"]}  {h(t["g"])}', h(t['iv']), h(t['chosen']), h(t['c']), 'Yes ⇒ P₁ = G' if t['match'] else 'No']
+           for k, t in enumerate(PRED, 1)], [70, 140, 120, 250, 120, 156], mono=(2, 3, 4), hi=((2, 4), (2, 5))),
+        C('TEST 2 · G = “NO” · NEXT IV = IV″',
+          f'Attacker: P₁″ = G ⊕ IV ⊕ IV″ = {h(PRED[1]["g"])} ⊕ {h(iv)} ⊕ {h(PRED[1]["iv"])} = {h(PRED[1]["chosen"])}\n'
+          f'CBC:      P₁″ ⊕ IV″ = {h(PRED[1]["chosen"])} ⊕ {h(PRED[1]["iv"])} = {h(PRED[1]["inp"])}'
+          f'   (= G ⊕ IV, the victim’s input)\n'
+          f'          C₁″ = Eₖ({h(PRED[1]["inp"])}) = {h(PRED[1]["c"])} = C₁', 18)],
+        section='CBC', mode='CBC',
+        take='Each guess is re-targeted to the next predicted IV. The key is never needed.', minutes=4),
 ]
 
 cfb = [
@@ -492,7 +493,7 @@ assert set(NOTES) <= {s_['title'] for s_ in slides}, set(NOTES) - {s_['title'] f
 lookups = sorted({(x, E(x)) for x in
                   [*p, X.CBC_ROWS[0]['x'], X.CBC_ROWS[1]['x'], X.CBC_ROWS[2]['x'],
                    *[r['inp'] for r in X.CFB_ROWS], *[r['inp'] for r in X.OFB_ROWS], *[r['t'] for r in X.CTR_ROWS],
-                   PRED[0]['chosen'] ^ X.PRED_IV_NEXT, 0x0080, 0x0180, 0x4780, 0xFF80, ECTS['d'], BCTS['y_in']]})
+                   PRED[0]['inp'], PRED[1]['inp'], 0x0080, 0x0180, 0x4780, 0xFF80, ECTS['d'], BCTS['y_in']]})
 half = (len(lookups) + 1) // 2
 appendix = [
     slide('The toy block cipher from Lecture 02', [

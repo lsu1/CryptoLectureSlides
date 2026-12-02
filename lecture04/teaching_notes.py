@@ -70,8 +70,11 @@ NOTES = {
         'P₁′ ⊕ IV′ = G ⊕ IV on the board. Because Eₖ is a permutation, equal outputs mean equal inputs, so a match '
         'confirms G.',
     'Predictable IV: test two guesses':
-        'A two-valued secret (a vote) makes each guess cheap. G = “GO” gives A96B ≠ 7964; G = “NO” gives 7964, a '
-        'match. Emphasize that the key was never needed, only the next IV.',
+        'Each test is a new message, so it gets the next IV: test 1 uses IV′ = 5A3D, test 2 uses IV″ = 5A3E. The '
+        'attacker builds each chosen block for the IV it predicts. G = “GO” gives input 1D73 and A96B ≠ 7964; '
+        'G = “NO” gives P₁″ = 4E4D, input 1473 and 7964, a match. For a two-valued vote one test is enough; the '
+        'second row shows the re-targeting. The attack only tests guesses, so it works when P₁ has few possible '
+        'values. The key is never needed.',
     '03 / Cipher Feedback (CFB)':
         'We use the full-block CFB from the reference: the feedback is a whole ciphertext block.',
     'Full-block CFB encryption':

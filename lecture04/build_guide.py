@@ -164,9 +164,9 @@ table(['Checkpoint', 'Verified values (hexadecimal)'], [
     ['CBC', f'XOR inputs {" ".join(hx(r["x"]) for r in X.CBC_ROWS)} give {" ".join(hx(v) for v in X.CBC_C)}. '
             f'Exercise: Dₖ({hx(X.CBC_C[1])}) = {hx(D(X.CBC_C[1]))}; ⊕ {hx(X.CBC_C[0])} = 4E4F.'],
     ['CBC, reused IV', f'“NOGOGO” gives {" ".join(hx(v) for v in X.CBC_REUSE_C)}: the same C₁ = {hx(X.CBC_C[0])}.'],
-    ['CBC, predictable IV', f'IV′ = {hx(X.PRED_IV_NEXT)}. Guess GO: chosen {hx(X.PRED_TESTS[0]["chosen"])} → '
-     f'{hx(X.PRED_TESTS[0]["c"])} (no match). Guess NO: chosen {hx(X.PRED_TESTS[1]["chosen"])} → '
-     f'{hx(X.PRED_TESTS[1]["c"])} (match).'],
+    ['CBC, predictable IV', f'Test 1 (IV′ = {hx(X.PRED_TESTS[0]["iv"])}), guess GO: chosen {hx(X.PRED_TESTS[0]["chosen"])}, '
+     f'input {hx(X.PRED_TESTS[0]["inp"])} → {hx(X.PRED_TESTS[0]["c"])} (no match). Test 2 (IV″ = {hx(X.PRED_TESTS[1]["iv"])}), '
+     f'guess NO: chosen {hx(X.PRED_TESTS[1]["chosen"])}, input {hx(X.PRED_TESTS[1]["inp"])} → {hx(X.PRED_TESTS[1]["c"])} (match).'],
     ['CFB', f'Eₖ outputs {" ".join(hx(r["o"]) for r in X.CFB_ROWS)}; ciphertext {" ".join(hx(v) for v in X.CFB_C)}. '
             f'Reused IV with “GONOGO”: C₁ ⊕ C₁′ = {hx(X.CFB_C[0] ^ X.CFB_REUSE_C[0])} = P₁ ⊕ P₁′.'],
     ['OFB', f'O = {" ".join(hx(r["o"]) for r in X.OFB_ROWS)}; ciphertext {" ".join(hx(v) for v in X.OFB_C)}. '

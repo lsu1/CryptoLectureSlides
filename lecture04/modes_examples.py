@@ -137,11 +137,15 @@ PRED_IV_NEXT = IV + 1                          # the attacker predicts IV' = IV 
 PRED_SECRET = text_blocks('NO')[0]             # the hidden first block
 PRED_C1 = E(PRED_SECRET ^ IV)
 PRED_TESTS = []
-for guess_text in ['GO', 'NO']:
+# The sender increments the IV for every message, so each test uses the next IV:
+# test 1 gets IV' = IV + 1, test 2 gets IV'' = IV + 2.
+for k, guess_text in enumerate(['GO', 'NO'], 1):
     g = text_blocks(guess_text)[0]
-    chosen = g ^ IV ^ PRED_IV_NEXT
-    c1n = E(chosen ^ PRED_IV_NEXT)
-    PRED_TESTS.append(dict(guess=guess_text, g=g, chosen=chosen, c=c1n, match=c1n == PRED_C1))
+    iv_k = IV + k
+    chosen = g ^ IV ^ iv_k
+    inp = chosen ^ iv_k
+    c1n = E(inp)
+    PRED_TESTS.append(dict(guess=guess_text, g=g, iv=iv_k, chosen=chosen, inp=inp, c=c1n, match=c1n == PRED_C1))
 
 # CFB with a reused IV: C1 XOR C1' = P1 XOR P1'.
 CFB_REUSE_TEXT = 'GONOGO'
@@ -291,7 +295,8 @@ def verify():
     # IV misuse
     assert CBC_REUSE_C[0] == CBC_C[0] and CBC_REUSE_C[1] != CBC_C[1]
     assert [t['match'] for t in PRED_TESTS] == [False, True]
-    assert all(t['chosen'] ^ PRED_IV_NEXT == t['g'] ^ IV for t in PRED_TESTS)
+    assert [t['iv'] for t in PRED_TESTS] == [IV + 1, IV + 2]
+    assert all(t['inp'] == t['chosen'] ^ t['iv'] == t['g'] ^ IV for t in PRED_TESTS)
     p2 = text_blocks(CFB_REUSE_TEXT)
     assert CFB_C[0] ^ CFB_REUSE_C[0] == MESSAGE[0] ^ p2[0]
     assert CFB_C[1] ^ CFB_REUSE_C[1] != MESSAGE[1] ^ p2[1]   # later blocks differ

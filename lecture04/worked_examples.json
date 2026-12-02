@@ -69,14 +69,18 @@
       {
         "guess": "GO",
         "g": "474F",
+        "iv": "5A3D",
         "chosen": "474E",
+        "inp": "1D73",
         "c": "A96B",
         "match": false
       },
       {
         "guess": "NO",
         "g": "4E4F",
-        "chosen": "4E4E",
+        "iv": "5A3E",
+        "chosen": "4E4D",
+        "inp": "1473",
         "c": "7964",
         "match": true
       }

@@ -157,6 +157,7 @@ second_evening_a = [resume] + column_ring + pick(
 second_evening_b = pick(
     'Where did the first round key come from?',
     'AES-128 key expansion at a glance',
+    'What do RotWord, SubWord and Rcon do?',
     'Rotate one word and substitute its four bytes',
     'Add the round constant to the first byte',
     'Generate the first two words of K₁',

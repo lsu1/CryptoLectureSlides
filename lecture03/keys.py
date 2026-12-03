@@ -54,6 +54,20 @@ slides = [
              'the other three are plain XORs of the word four places back and the word just made. The next slides work '
              'step 1 (RotWord, SubWord, Rcon), then steps 2 and 3, for K₁.', minutes=3),
 
+    key_page('What do RotWord, SubWord and Rcon do?', [
+        P('Step 1 changes one 4-byte word with three operations. All three are fixed and public in the AES standard. As Kerckhoffs’ principle requires, only the key is secret.'),
+        T(['Operation', 'Effect on a word [a₀, a₁, a₂, a₃]'], [
+            ['RotWord', 'Rotate left by one byte: [a₁, a₂, a₃, a₀]'],
+            ['SubWord', 'Apply the S-box to each byte: [S(a₀), S(a₁), S(a₂), S(a₃)]. It is the same S-box as SubBytes.'],
+            ['⊕ Rcon[j]', 'XOR with a constant word for round j. Its first byte is 01, 02, 04, …, 36 and the other three bytes are 00.'],
+        ], [190, 666]),
+        C('STEP 1 FOR ROUND KEY Kⱼ',
+          'w[4j − 1]  →  RotWord  →  SubWord  →  ⊕ Rcon[j]  →  t'),
+    ], detail='Step 1 · RotWord, SubWord, Rcon', take='Only the first word of each round key uses t. The other three words need XOR alone.',
+       notes='Define the three operations before the example. None depends on the key: RotWord and SubWord are the same for every '
+             'round, and Rcon changes with j but comes from a fixed table of ten constants. The next two slides apply them to w[3] '
+             'for K₁: RotWord and SubWord first, then Rcon[1].', minutes=2),
+
     key_page('Rotate one word and substitute its four bytes', [
         C('BEGIN WITH THE LAST WORD OF THE ORIGINAL KEY',
           'w[3]      0C 0D 0E 0F\nRotWord   0D 0E 0F 0C'),
@@ -68,11 +82,16 @@ slides = [
         C('THE FIRST KEY-EXPANSION CONSTANT',
           '   D7 AB 76 FE    substituted word\n'
           '⊕  01 00 00 00    Rcon[1]\n'
-          '=  D6 AB 76 FE    transformed word'),
-        P('Successive constants have first bytes 01, 02, 04, 08, 10, 20, 40, 80, 1B, 36. The other three bytes are zero.'),
-        P('Multiply by 02 in the AES byte field to advance one step. For 80, the shift gives 100 in hex and reduction by 11B leaves 1B.')
-    ], detail='K₁ · apply Rcon[1]', take='The round constant changes the input to each special key-expansion step.',
-       notes='Every value in the sequence is hexadecimal. Have someone compute the next value after 1B. The answer is 36.', minutes=3),
+          '=  D6 AB 76 FE    transformed word', 17),
+        C('THE FIXED PUBLIC TABLE · Rcon[j] = (BYTE BELOW, 00, 00, 00)',
+          'j               1   2   3   4   5   6   7   8   9   10\n'
+          'first byte      01  02  04  08  10  20  40  80  1B  36', 17),
+        P('The other three bytes are 00, so the XOR changes only the first byte: D7 ⊕ 01 = D6.'),
+        P('The bytes are hexadecimal (10, 20, 40, 80 are 16, 32, 64, 128). Each is the previous one × 02 in the AES byte field; for 80, the shift gives 100 in hex and reduction by 11B leaves 1B.')
+    ], detail='K₁ · apply Rcon[1]', take='Round key Kⱼ uses entry j of the table. Implementations simply store these ten bytes.',
+       notes='Students only need to read Rcon[j] from the table. Stress that the values are hexadecimal, so 10 is sixteen. '
+             'The doubling and the reduction at 80 tie back to xtime. Have someone compute the next value after 1B: 0001 1011 '
+             'shifts to 0011 0110 = 36 with no reduction.', minutes=3),
 
     key_page('Why does the key schedule use a round constant?', [
         P('The constant marks the position of a key-expansion step. Its first byte is a power of x in the AES byte field.'),

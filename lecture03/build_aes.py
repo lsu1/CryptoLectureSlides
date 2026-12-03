@@ -531,6 +531,7 @@ def reference_links():
         'Follow the block to the last round': 'AES-128 checkpoints, rounds 6–10',
         'Decrypt the last round we just encrypted': 'Inverse S-box',
         'Undo the mixing of the first column': 'Compute a row of InvMixColumns',
+        'Which column multipliers can be undone?': 'Recover the inverse column multiplier',
     }
     appendix_pages = {s['title'].split(' / ', 1)[1]: (n, s['title'])
                       for n, s in enumerate(slides[MAIN_COUNT:], MAIN_COUNT + 1)}

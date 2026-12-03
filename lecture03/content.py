@@ -93,7 +93,7 @@ slides = []
 plan = []
 
 
-def add_session(label, start, end, items):
+def add_session(label, start, end, items, evening=1):
     items = deepcopy(items)
     first = len(slides) + 1
     estimate = sum(s['minutes'] for s in items)
@@ -101,32 +101,129 @@ def add_session(label, start, end, items):
     end_h, end_m = map(int, end.split(':'))
     duration = 60 * (end_h - start_h) + end_m - start_m
     slides.extend(items)
-    plan.append(dict(label=label, start=start, end=end, first=first, last=len(slides), minutes=duration, estimate=estimate))
+    plan.append(dict(label=label, start=start, end=end, first=first, last=len(slides), minutes=duration,
+                     estimate=estimate, evening=evening))
 
 
-def add_break(number, start, end, prompt, hint):
+def add_break(number, start, end, prompt, hint, evening=1):
     br = slide('Break / 15 minutes', [P(prompt), P(hint)], section=f'BREAK {number:02d}',
                kind='divider', minutes=15, take=f'{start}–{end}  •  Return at {end}',
                notes=f'Resume at {end}.')
-    add_session(f'Break {number}', start, end, [br])
+    add_session(f'Break {number}', start, end, [br], evening)
 
+
+# Lecture 3 is taught over two evenings. The first evening ended after slide 51
+# ("Which four bytes now meet in column 0?"). The second evening takes two hours with
+# one break, in the order set below.
+by_title = {s['title']: s for s in rounds.slides + keys.slides}
+resume_at = next(i for i, s in enumerate(rounds.slides) if s['title'] == 'Which numbers can be polynomial coefficients?')
+first_evening_rounds = rounds.slides[:resume_at]
+column_ring = deepcopy(rounds.slides[resume_at:next(i for i, s in enumerate(rounds.slides)
+                                                      if s['title'] == 'The folded product is a circulant matrix')])
+
+
+def pick(*titles):
+    return [deepcopy(by_title[t]) for t in titles]
+
+
+resume = slide('Where we stopped: round 1, after ShiftRows', [
+    T(['Stage', 'Column 0, top to bottom', 'Status'], [
+        ['Plaintext', '00  11  22  33', 'Loaded into the state'],
+        ['After the initial key XOR', '00  10  20  30', 'XOR with round key 0'],
+        ['After A  SubBytes', '63  CA  B7  04', 'Each byte substituted'],
+        ['After B  ShiftRows', '63  53  E0  8C', 'Input to C MixColumns, tonight'],
+    ], [0.34, 0.28, 0.38]),
+    P('Last time: the initial key XOR, A SubBytes and B ShiftRows. Tonight: C MixColumns, first the column ring '
+      'and then its matrix; D AddRoundKey; the key schedule; round 10; and decryption.'),
+], section='AES ENCRYPTION', minutes=2,
+    take='Tonight starts from the four bytes 63 53 E0 8C that MixColumns will combine.',
+    notes='A two-minute re-entry after the week. Read the table down to ShiftRows and point at the last row: '
+          'these four bytes are the input to MixColumns. The next slides build the column ring that defines it.')
+resume['aes_focus'] = 'mix'
+
+second_evening_a = [resume] + column_ring + pick(
+    'The folded product is a circulant matrix',
+    'Where do the MixColumns weights come from?',
+    'Read the MixColumns matrix one row at a time',
+    'Work the first output byte by hand',
+    'Finish the first output column',
+    'Your turn with the second column',
+    'Check your byte in the full mixed state',
+    'How much difference does one changed byte make?',
+    'Finish round 1 with its round key',
+    'Trace column 0 from the plaintext to round 2',
+)
+
+second_evening_b = pick(
+    'Where did the first round key come from?',
+    'Rotate one word and substitute its four bytes',
+    'Add the round constant to the first byte',
+    'Generate the first two words of K₁',
+    'Your turn · finish the first round key',
+    'Read the four completed key columns',
+    'Follow the block to the last round',
+    'Finish round 10 with the last key',
+    'Decrypt the last round we just encrypted',
+    'Reverse the operations in each round',
+    'Which column multipliers can be undone?',
+    'Undo the mixing of the first column',
+    'Your turn · recover four plaintext bytes',
+    'Check the return to plaintext',
+    'How can we check an AES implementation?',
+    'What makes this keyed permutation work?',
+)
+
+# Invertibility is taught where decryption needs it, just before InvMixColumns.
+for item in second_evening_b:
+    if item['title'] == 'Which column multipliers can be undone?':
+        item['section'] = 'ENCRYPTION AND DECRYPTION'
+        item['aes_focus'] = 'inv_mix'
+        assert item['blocks'][2][0] == 'p' and 'is a unit' in item['blocks'][2][1]
+        item['blocks'][2] = P('The only irreducible factor of p is y + 1. Since B(1) is nonzero, this factor does not '
+                              'divide B. Thus the AES column multiplier is a unit, with inverse '
+                              'B⁻¹(y) = 0E + 09y + 0Dy² + 0By³ (derived in the appendix).')
+    if item['title'] == 'Finish round 10 with the last key':
+        item['notes'] += (' If time is short tonight, stop here: the ciphertext matches the published answer, '
+                          'and decryption can open the next class.')
+
+# Optional on the second evening: kept in the appendix for self-study.
+optional = pick('Why this mixing is called maximum distance separable',
+                'Recover the inverse column multiplier',
+                'Track the coefficient of B through Euclid',
+                'Check the inverse by multiplying back')
+optional_keys = pick('Why does the key schedule use a round constant?',
+                     'How many words does each AES version need?',
+                     'One expansion rule covers all three key sizes',
+                     'How does a processor perform the round?')
+for item in optional:
+    if item['title'] == 'Check the inverse by multiplying back':
+        item['blocks'][0] = P('The inverse multiplier is B⁻¹(y) = 0E + 09y + 0Dy² + 0By³, derived by the extended '
+                              'Euclidean algorithm on the two previous pages. Multiply it by B and fold as for a state column.')
+moved_to_appendix = optional + optional_keys
+
+taught_tonight = {s['title'] for s in second_evening_a + second_evening_b} | {s['title'] for s in moved_to_appendix}
+remaining = [s['title'] for s in rounds.slides[resume_at:] + keys.slides if s['title'] not in taught_tonight]
+assert not remaining, remaining
 
 add_session('From the toy SPN to AES byte arithmetic', '18:30', '19:30', opening + field.slides)
 add_break(1, '19:30', '19:45', 'We found the byte that undoes multiplication by 05.',
           'After the break we will see how that inverse becomes an entry in the AES substitution table.')
-add_session('A complete first round of AES-128', '19:45', '20:45', rounds.slides)
-add_break(2, '20:45', '21:00', 'We have followed all 16 bytes through the first round.',
-          'After the break we will derive its round key and work back from the ciphertext.')
-add_session('Key expansion, decryption and implementation', '21:00', '22:00', keys.slides)
+add_session('Round 1: the initial XOR, SubBytes and ShiftRows', '19:45', '20:45', first_evening_rounds)
+add_session('Recap, then MixColumns from the column ring to its matrix; finish round 1', '18:30', '19:30',
+            second_evening_a, evening=2)
+add_break(2, '19:30', '19:45', 'We have followed all 16 bytes through the first round.',
+          'After the break we will derive its round key, reach the ciphertext and decrypt it.', evening=2)
+add_session('Key expansion, the last round, decryption and implementation', '19:45', '20:30',
+            second_evening_b, evening=2)
 MAIN_COUNT = len(slides)
-assert [b['minutes'] for b in plan] == [60, 15, 60, 15, 60], plan
+assert [b['minutes'] for b in plan] == [60, 15, 60, 60, 15, 45], plan
 
 reference = [
     byte_table('Forward S-box'),
     byte_table('Inverse S-box', True),
     checkpoints(0, 5),
     checkpoints(6, 10),
-] + field.appendix + rounds.appendix + keys.appendix
+] + field.appendix + rounds.appendix + optional + optional_keys + keys.appendix
 
 appendix_focus = {
     'Forward S-box': 'sbox_ref',

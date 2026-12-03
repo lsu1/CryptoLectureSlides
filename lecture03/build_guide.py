@@ -110,7 +110,7 @@ def get_story(slides, main_count, plan):
             teaching_minutes += row['minutes']
             teaching_estimate += row['estimate']
             estimate_label = f"{row['estimate']:g} min"
-        rows.append([f"{row['start']}–{row['end']}", pages, row['label'], estimate_label])
+        rows.append([f"Evening {row.get('evening', 1)} · {row['start']}–{row['end']}", pages, row['label'], estimate_label])
     excess = teaching_estimate - teaching_minutes
     if excess > 0:
         difference = f'{excess:g} minutes beyond the classroom allocation'
@@ -125,10 +125,12 @@ def get_story(slides, main_count, plan):
              'reference tables and additional working.'),
         para('Class timetable and full teaching estimates', 'section'),
         table(['Class time', 'Slides', 'Material', 'Full teaching'], rows,
-              [90, 58, BODY_WIDTH - 233, 85]),
+              [120, 50, BODY_WIDTH - 255, 85]),
         Spacer(1, 6),
-        para(f'The booked session runs from {plan[0]["start"]} to {plan[-1]["end"]}, with '
-             f'{teaching_minutes} teaching minutes and {break_minutes} minutes of breaks. '
+        para(f'The lecture is taught over two evenings. The first evening ended at slide '
+             f'{max(r["last"] for r in plan if r.get("evening", 1) == 1)}; '
+             f'the second evening continues with a recap slide and takes two hours with one break. In total the '
+             f'timetable allows {teaching_minutes} teaching minutes and {break_minutes} minutes of breaks. '
              f'Allowing time to explain every main slide and work the examples gives an '
              f'estimated <b>{teaching_estimate:g} teaching minutes</b>, '
              f'{difference}. '

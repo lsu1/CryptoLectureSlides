@@ -4,17 +4,20 @@
 
 This instructor-review edition follows one AES-128 block from the plaintext to the ciphertext and back. It includes the mathematical development from the reference lecture alongside the worked encryption. Slides 5 and 6 map the four stages of encryption and the operations within a round. Select a stage or operation to open a worked example. Select the strip above a calculation to return to its overview.
 
-| Scheduled time | Slides | Material | Estimated time to teach in full |
+Lecture 3 is taught over two evenings. The first evening covered slides 1–51. The second evening opens with a recap slide (52) and follows a two-hour core path with one break.
+
+| Evening · time | Slides | Material | Estimated time to teach in full |
 | --- | --- | --- | --- |
-| 18:30–19:30 | 1–41 | Meet AES, load the state, calculate integer GCDs and modular inverses, and build the byte field with polynomial examples. | 104 min |
-| 19:30–19:45 | 42 | Break | 15 min |
-| 19:45–20:45 | 43–74 | Trace the first round. Construct an S-box entry, rotate rows, derive and invert the MixColumns matrix, and XOR the round key. | 106 min |
-| 20:45–21:00 | 75 | Break | 15 min |
-| 21:00–22:00 | 76–94 | Expand the key, reach the final ciphertext, decrypt the example and check an implementation. | 60 min |
+| 1 · 18:30–19:30 | 1–41 | Meet AES, load the state, calculate integer GCDs and modular inverses, and build the byte field with polynomial examples. | 104 min |
+| 1 · 19:30–19:45 | 42 | Break | 15 min |
+| 1 · 19:45–20:45 | 43–51 | Trace the first round: the initial key XOR, construct an S-box entry, rotate rows. | 27 min |
+| 2 · 18:30–19:30 | 52–70 | Recap; build the column ring, derive and compute MixColumns, see how it diffuses a change; finish round 1. | 65 min |
+| 2 · 19:30–19:45 | 71 | Break | 15 min |
+| 2 · 19:45–20:30 | 72–87 | Derive round key 1, reach the ciphertext, show that MixColumns can be undone, decrypt the example and run the known-answer test. | 51 min |
 
-The class has 180 teaching minutes. Working through every main slide and exercise is estimated at 270 teaching minutes. The break slides mark the scheduled classroom breaks. The full sequence is available for the instructor to review before choosing what to teach live.
+The second evening is a core path. Six slides moved to the appendix for self-study: why MixColumns is MDS (A9), the extended Euclidean derivation and check of the inverse column multiplier (A10–A12), why the key schedule uses a round constant, the AES-192/256 expansion rule (A13–A15) and how a processor performs the round (A16). Invertibility (slide 82) is taught just before InvMixColumns, where decryption needs it. If time runs short, stop after slide 79 (the ciphertext); decryption can open the next class.
 
-Appendix slides 95–105 contain the forward and inverse S-boxes, all eleven round keys and round-end states for the AES-128 example, additional worked algebra, the decryption loop and an implementation comparison. The PDF bookmarks list each appendix entry. Links beside slide footers open the corresponding reference.
+Appendix slides 88–106 contain the forward and inverse S-boxes, all eleven round keys and round-end states for the AES-128 example, the optional slides above, additional worked algebra, the decryption loop and an implementation comparison. The PDF bookmarks list each appendix entry. Links beside slide footers open the corresponding reference.
 
 ## Sources
 

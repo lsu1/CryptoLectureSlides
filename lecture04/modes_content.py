@@ -473,7 +473,7 @@ final = [
         section='CIPHERTEXT STEALING', mode='Final block',
         take='The Tail of Eₖ(Pₙ₋₁) fills Pₙ; the Head is sent as the short last block.', minutes=2.5),
     slide('ECB stealing example: “NOG”', [
-        P('P₁ = 4E4F is the full block (Pₙ₋₁), P₂ = 47 is the 8-bit partial block (Pₙ, M = 8).'),
+        P('P₁ = 4E4F is the full block (Pₙ₋₁), P₂ = 47 is the 8-bit final block (Pₙ).'),
         C('ENCRYPT', aligned([(f'Eₖ(4E4F) = {h(ECTS["e"])}', f'Head = {h(ECTS["head"], 2)}, Tail = {h(ECTS["tail"], 2)}'),
                               (f'Dₙ = Pₙ ∥ Tail = {h(ECTS["d"])}', f'Cₙ₋₁ = Eₖ({h(ECTS["d"])}) = {h(ECTS["c_prev"])}'),
                               (f'Cₙ = Head = {h(ECTS["head"], 2)}', f'ciphertext: {h(ECTS["c_prev"])} {h(ECTS["c_last"], 2)}')]), 17),
@@ -485,7 +485,7 @@ final = [
         section='CIPHERTEXT STEALING', mode='Final block',
         take='X = B ∥ C; A ∥ 0 is XORed with X and encrypted; Y and B are sent.', minutes=2.5),
     slide('CBC stealing example: “NOG”', [
-        P(f'IV = {h(iv)} plays the role of Cₙ₋₂. Pₙ₋₁ = 4E4F, A = 47 (M = 8).'),
+        P(f'IV = {h(iv)} plays the role of Cₙ₋₂. Pₙ₋₁ = 4E4F, A = 47 (8-bit final block).'),
         C('ENCRYPT', f'X = Eₖ(4E4F ⊕ {h(iv)}) = Eₖ({CBC_X[0]}) = {h(BCTS["x"])}   B = {h(BCTS["b"], 2)}, C = {h(BCTS["c"], 2)}\n'
                      f'Y = Eₖ((A ∥ 00) ⊕ X) = Eₖ({h(BCTS["a_pad"])} ⊕ {h(BCTS["x"])}) = Eₖ({h(BCTS["y_in"])}) = {h(BCTS["y"])}\n'
                      f'ciphertext: Cₙ₋₁ = Y = {h(BCTS["y"])}, Cₙ = B = {h(BCTS["b"], 2)}', 16),

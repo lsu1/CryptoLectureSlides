@@ -30,7 +30,7 @@ ciphertext = ROUND_TRACE[10]['end']
 
 slides = [
     key_page('Where did the first round key come from?', [
-        P('Round 1 used the key D6AA74FD D2AF72FA DAA678F1 D6AB76FE. Both ends derive it from the same 16-byte secret key.'),
+        P('Round 1 used the key D6AA74FD D2AF72FA DAA678F1 D6AB76FE. The sender and the receiver each compute it from the same 16-byte secret key; round keys are never sent.'),
         C('SPLIT THE ORIGINAL KEY INTO FOUR WORDS OF FOUR BYTES EACH',
           'word       w[0]      w[1]      w[2]      w[3]\n'
           'bytes     00010203  04050607  08090A0B  0C0D0E0F'),

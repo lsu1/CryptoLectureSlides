@@ -1,5 +1,5 @@
 """AES key expansion, decryption and implementation for the final teaching hour."""
-from deck_schema import C, M, P, T, slide
+from deck_schema import C, M, P, T, Two, slide
 from aes_trace import ROUND_TRACE
 
 
@@ -192,13 +192,22 @@ slides = [
     ], focus='inverse_overview', detail='Decrypt · undo the encryption stages in reverse order', notes='Trace the right column from top to bottom. This grouping gives the same order as FIPS 197 INVCIPHER. There is no inverse column mixing for the last encryption round. The j subscript names whichever full round is being undone.', minutes=3),
 
     inverse_page('Undo the mixing of the first column', [
-        C('ROUND 1, AFTER REMOVING ITS KEY',
-          'mixed column    5F  72  64  15\ninverse row     0E  0B  0D  09'),
-        C('MULTIPLY CORRESPONDING BYTES IN THE AES FIELD',
-          '0E · 5F = 17    0B · 72 = 2B\n0D · 64 = E2    09 · 15 = BD'),
-        P('XOR the four products. 17 XOR 2B = 3C, then 3C XOR E2 = DE and DE XOR BD = <b>63</b>. This recovers the top byte before MixColumns.')
-    ], focus='inv_mix', detail='Undo round 1 · C InvMixColumns · column 0', take='The inverse matrix restores the full column 63 53 E0 8C. The appendix works through its field products.',
-       notes='The first mixed column appears in the round 1 trace. On the board, 09 times 15 is (08 times 15) XOR 15, giving A8 XOR 15 = BD.', minutes=4),
+        C('ROUND 1 · DECRYPTION RUNS THE ENCRYPTION STEPS BACKWARDS',
+          'encrypt   63 53 E0 8C   → MixColumns    →   5F 72 64 15   → ⊕ K₁\n'
+          'decrypt   63 53 E0 8C ? ← InvMixColumns ←   5F 72 64 15   ← ⊕ K₁ (done)', 17),
+        Two([M(r'\begin{pmatrix}{\color[HTML]{087E83}a_0}\\a_1\\a_2\\a_3\end{pmatrix}='
+               r'\begin{pmatrix}{\color[HTML]{087E83}\mathtt{0E}}&{\color[HTML]{087E83}\mathtt{0B}}&{\color[HTML]{087E83}\mathtt{0D}}&{\color[HTML]{087E83}\mathtt{09}}\\'
+               r'\mathtt{09}&\mathtt{0E}&\mathtt{0B}&\mathtt{0D}\\'
+               r'\mathtt{0D}&\mathtt{09}&\mathtt{0E}&\mathtt{0B}\\'
+               r'\mathtt{0B}&\mathtt{0D}&\mathtt{09}&\mathtt{0E}\end{pmatrix}'
+               r'\begin{pmatrix}\mathtt{5F}\\\mathtt{72}\\\mathtt{64}\\\mathtt{15}\end{pmatrix}')],
+            [C('TOP BYTE a₀: FIRST ROW × COLUMN, PAIRED BY POSITION',
+               '0E · 5F = 17\n0B · 72 = 2B\n0D · 64 = E2\n09 · 15 = BD', 17)]),
+        P('Each product is in the AES field, and the sum is XOR: 17 ⊕ 2B = 3C, 3C ⊕ E2 = DE, DE ⊕ BD = <b>63</b>. This is a₀, the top byte before MixColumns.')
+    ], focus='inv_mix', detail='Undo round 1 · C InvMixColumns · column 0', take='The other three rows give 53, E0 and 8C, restoring 63 53 E0 8C. The appendix works through every field product.',
+       notes='Start from the two-line recap: encryption ran left to right, decryption comes back right to left, and K₁ has already been removed. '
+             'Compare with the forward matrix d = M a from the MixColumns section; here a = M⁻¹ d, using the inverse row 0E 0B 0D 09. '
+             'Pair each coefficient in the first row with the byte in the same position. On the board, 09 times 15 is (08 times 15) XOR 15, giving A8 XOR 15 = BD.', minutes=4),
 
     inverse_page('Your turn · recover four plaintext bytes', [
         P('Decryption has reached the state just before round 1 mixed its columns. Undo ShiftRows and SubBytes, then undo the first key addition.'),

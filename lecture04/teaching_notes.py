@@ -199,6 +199,11 @@ NOTES = {
     'CBC stealing example: “NOG”':
         'With one full block, the IV plays the role of Cₙ₋₂. On decryption, Dₖ(Y) = (A ⊕ B) ∥ C reveals A and the stolen '
         'bits C, which rebuild X = B ∥ C.',
+    'Padding or stealing? Pros and cons':
+        'A synthesis of slides 45–60; every entry was met earlier tonight. Ask students to fill one cell before showing '
+        'the table, for example: what does each approach cost in ciphertext length? Padding grows the ciphertext by up to '
+        'a full block; stealing adds nothing but needs more than one block and a swapped final pair. Recall that CFB, OFB '
+        'and CTR avoid the question entirely, because their last block is only XORed.',
     'Summary':
         'Reference summary: the IV rule per mode and which modes have a partial-block problem. Use any remaining time '
         'for questions.',

@@ -152,6 +152,7 @@ table(['Reference pages', 'Topic', 'Slides in this deck'], [
     ['39–44', 'Bit padding, its removal and ECB weakness; PKCS#7 padding and validation',
      f'{at("Bit padding: append 1, then 0s")}–{at("Solution: remove the padding")}'],
     ['45–47', 'Ciphertext stealing for ECB and CBC', secs('CIPHERTEXT STEALING')],
+    ['39–47', 'Pros and cons of the three approaches (synthesis of these pages)', secs('FINAL BLOCK')],
     ['48', 'Summary', secs('SYNTHESIS')]], [80, 260, 159])
 p('No topic outside the reference has been added. The additions are worked numbers, three exercises and the '
   'appendix tables, all generated and checked by modes_examples.py.', 'small')

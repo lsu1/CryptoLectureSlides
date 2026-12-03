@@ -9,7 +9,7 @@
   },
   "page count": {
     "ok": true,
-    "detail": "65 pages, 65 records"
+    "detail": "66 pages, 66 records"
   },
   "fonts embedded": {
     "ok": true,
@@ -54,9 +54,9 @@
         "label": "OFB, CTR, comparison, padding and ciphertext stealing",
         "slides": [
           31,
-          61
+          62
         ],
-        "raw_minutes": 71.0
+        "raw_minutes": 73.5
       }
     ]
   },

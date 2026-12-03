@@ -492,6 +492,19 @@ final = [
         C('DECRYPT', f'Dₖ(Y) = {h(A_DEC)} = (A ⊕ B) ∥ C  →  A = {h(A_DEC >> 8, 2)} ⊕ {h(BCTS["b"], 2)} = 47, C = {h(BCTS["c"], 2)}\n'
                      f'X = B ∥ C = {h(BCTS["x"])}   Pₙ₋₁ = Dₖ(X) ⊕ IV = {CBC_X[0]} ⊕ {h(iv)} = 4E4F', 16)],
         section='CIPHERTEXT STEALING', mode='Final block', take='Decrypting Y returns C, the stolen bits needed to rebuild X.', minutes=3),
+    slide('Padding or stealing? Pros and cons', [
+        T(['Approach', 'Advantages', 'Disadvantages'], [
+            ['Bit padding', '• Works for messages of any bit length<br/>• Removal is unambiguous: a 1 bit is always appended',
+             '• Adds 1 bit up to a full extra block<br/>• With ECB, a short final block can be looked up in a dictionary'],
+            ['Byte padding (PKCS#7)', '• Simple for whole-byte data<br/>• The last byte gives the padding length'
+             '<br/>• Commonly used for secure Internet communication',
+             '• Adds 1 to 16 bytes (a full block if the last block is full)<br/>• The receiver must check every padding byte'],
+            ['Ciphertext stealing', '• Ciphertext length = plaintext length<br/>• Nothing to add, check or remove',
+             '• Needs more than one block of plaintext<br/>• The last two blocks are handled in swapped order, so it is '
+             'more complex<br/>• Sender and receiver must agree on the exact variant']],
+          [180, 338, 338])],
+        section='FINAL BLOCK', mode='Final block',
+        take='CFB, OFB and CTR need none of these. For ECB and CBC: padding is simple; stealing keeps the length.', minutes=2.5),
     slide('Summary', [
         T(['Mode', 'IV rule under one key', 'Final partial block'], [
             ['ECB', 'No IV. Not strong; parallel computation is possible', 'Padding or ciphertext stealing'],

@@ -366,7 +366,7 @@
     "take": "We study the full-block OFB mode.",
     "kind": "divider",
     "notes": "Re-anchor after the break: the same IV and the same toy cipher. Only the feedback changes.",
-    "minutes": 0.4225352112676056,
+    "minutes": 0.40816326530612246,
     "source": "",
     "mode": "",
     "n": 31
@@ -378,7 +378,7 @@
     "take": "Decryption is the same computation: Pᵢ = Cᵢ ⊕ Oᵢ, using Eₖ.",
     "kind": "normal",
     "notes": "The Oᵢ blocks are produced by encrypting the previous output; the plaintext is only XORed. Decryption is the same computation with Pᵢ and Cᵢ swapped.",
-    "minutes": 2.535211267605634,
+    "minutes": 2.4489795918367347,
     "source": "",
     "mode": "OFB",
     "n": 32
@@ -390,7 +390,7 @@
     "take": "The Oᵢ blocks can be computed before the message arrives.",
     "kind": "normal",
     "notes": "Point out that C₁ equals the CFB C₁ (1ECA), because both compute Eₖ(IV) ⊕ P₁. From block 2 the inputs differ: O₁ = 5085 here, C₁ = 1ECA in CFB.",
-    "minutes": 2.535211267605634,
+    "minutes": 2.4489795918367347,
     "source": "",
     "mode": "OFB",
     "n": 33
@@ -402,7 +402,7 @@
     "take": "CFB feeds back ciphertext; OFB feeds back the block-cipher output.",
     "kind": "normal",
     "notes": "From the reference figure pair: CFB feeds back ciphertext; OFB feeds back the cipher output. Since the Oᵢ do not depend on the plaintext, they can be computed in advance. Skippable if time is short.",
-    "minutes": 1.6901408450704225,
+    "minutes": 1.6326530612244898,
     "source": "",
     "mode": "OFB",
     "n": 34
@@ -414,7 +414,7 @@
     "take": "Knowing one plaintext recovers the corresponding portions of the other plaintexts.",
     "kind": "normal",
     "notes": "Recall the Lecture 02 pad-reuse slides: the same O₁, O₂, O₃ act as a reused pad. Work row 1: 1ECA ⊕ 17CA ⊕ 4E4F = 474F, “GO”.",
-    "minutes": 2.112676056338028,
+    "minutes": 2.0408163265306123,
     "source": "",
     "mode": "OFB",
     "n": 35
@@ -426,7 +426,7 @@
     "take": "Fully parallel and precomputable.",
     "kind": "divider",
     "notes": "Each position has its own counter block; nothing is fed back.",
-    "minutes": 0.4225352112676056,
+    "minutes": 0.40816326530612246,
     "source": "",
     "mode": "",
     "n": 36
@@ -438,7 +438,7 @@
     "take": "Decryption recomputes the same Eₖ outputs and XORs them with Cᵢ.",
     "kind": "normal",
     "notes": "Read the equation from the diagram. Decryption uses Eₖ again. Ask what can be computed before the message is known: all the Eₖ(IV ∥ i).",
-    "minutes": 2.535211267605634,
+    "minutes": 2.4489795918367347,
     "source": "",
     "mode": "CTR",
     "n": 37
@@ -450,7 +450,7 @@
     "take": "For AES-CTR the block-cipher input is a 64-bit IV (nonce) and a 64-bit counter.",
     "kind": "normal",
     "notes": "This is the reference format: 64-bit nonce and 64-bit counter for AES-CTR. The nonce changes per message; the counter restarts at 0 for each message. The toy version halves everything to 8 + 8 bits.",
-    "minutes": 2.535211267605634,
+    "minutes": 2.4489795918367347,
     "source": "",
     "mode": "CTR",
     "n": 38
@@ -462,7 +462,7 @@
     "take": "The repeated “NO” is hidden because each position uses a different counter block.",
     "kind": "normal",
     "notes": "The counter blocks 7C00, 7C01, 7C02 differ, so the repeated “NO” is hidden. Ask whether block 3 could be computed first: yes.",
-    "minutes": 2.112676056338028,
+    "minutes": 2.0408163265306123,
     "source": "",
     "mode": "CTR",
     "n": 39
@@ -474,7 +474,7 @@
     "take": "The counter limit bounds the length of one message, not the number of messages.",
     "kind": "normal",
     "notes": "First establish why 2⁶⁴: a 64-bit counter takes 2⁶⁴ values, and one more block would repeat a counter block, which repeats an Eₖ output like a reused nonce. Then walk the table row by row: add exponents to multiply, subtract to divide. Exactly, 2²⁸ = 268,435,456 TB; the reference’s “256 million terabytes” counts 2²⁰ as a million. The toy counter allows only 256 blocks (512 bytes) per message.",
-    "minutes": 1.6901408450704225,
+    "minutes": 1.6326530612244898,
     "source": "",
     "mode": "CTR",
     "n": 40
@@ -486,7 +486,7 @@
     "take": "IV reuse in CTR mode leaks information about the plaintexts.",
     "kind": "normal",
     "notes": "The same nonce under the same key reproduces every counter block, hence the same Eₖ outputs, and the XOR cancels them. This is the same leak as OFB.",
-    "minutes": 2.112676056338028,
+    "minutes": 2.0408163265306123,
     "source": "",
     "mode": "CTR",
     "n": 41
@@ -498,7 +498,7 @@
     "take": "Hint: XOR the two ciphertext blocks first.",
     "kind": "normal",
     "notes": "Pairs, three minutes. Expected answer: Cᵢ ⊕ Cᵢ′ = 0900, 0900, 0900; XOR with 4E4F, 4E4F, 474F gives 474F, 474F, 4E4F, “GOGONO”. No key or Eₖ value is needed.",
-    "minutes": 2.535211267605634,
+    "minutes": 2.4489795918367347,
     "source": "",
     "mode": "CTR",
     "n": 42
@@ -510,7 +510,7 @@
     "take": "For the same key, all the IVs must be different, in every mode except ECB.",
     "kind": "normal",
     "notes": "Stress the conclusion from the reference comparison: for the same key, all IVs must be different in every mode except ECB, which has none.",
-    "minutes": 1.267605633802817,
+    "minutes": 1.2244897959183674,
     "source": "",
     "mode": "CTR",
     "n": 43
@@ -522,7 +522,7 @@
     "take": "CTR combines parallel computation with precomputation; ECB is the only mode without an IV.",
     "kind": "normal",
     "notes": "Ask students to justify each “serial” and “parallel” entry from the equations before revealing the table. Only CBC adds the unpredictability requirement.",
-    "minutes": 2.535211267605634,
+    "minutes": 2.4489795918367347,
     "source": "",
     "mode": "",
     "n": 44
@@ -534,7 +534,7 @@
     "take": "Three answers: bit padding, byte padding, ciphertext stealing.",
     "kind": "divider",
     "notes": "Ask: if the message is not a whole number of blocks, which modes care? Collect answers before slide 46.",
-    "minutes": 0.4225352112676056,
+    "minutes": 0.40816326530612246,
     "source": "",
     "mode": "",
     "n": 45
@@ -546,7 +546,7 @@
     "take": "Only ECB and CBC need a way to handle the final partial block.",
     "kind": "normal",
     "notes": "In CFB, OFB and CTR the last block is only XORed, so it can be shorter. In ECB and CBC it enters Eₖ, which requires a full block.",
-    "minutes": 2.535211267605634,
+    "minutes": 2.4489795918367347,
     "source": "",
     "mode": "Final block",
     "n": 46
@@ -558,7 +558,7 @@
     "take": "The unused bits of the last Eₖ output are discarded.",
     "kind": "normal",
     "notes": "Uses the leading 8 bits of the last Eₖ output: 47 ⊕ C6 = 81. Skippable if time is short; it is an illustration of the previous slide.",
-    "minutes": 1.6901408450704225,
+    "minutes": 1.6326530612244898,
     "source": "",
     "mode": "Final block",
     "n": 47
@@ -570,7 +570,7 @@
     "take": "Padding always adds at least something; stealing adds nothing.",
     "kind": "normal",
     "notes": "The three techniques named in the reference. Padding lengthens the ciphertext; ciphertext stealing keeps it the same length as the plaintext.",
-    "minutes": 1.6901408450704225,
+    "minutes": 1.6326530612244898,
     "source": "",
     "mode": "Final block",
     "n": 48
@@ -582,7 +582,7 @@
     "take": "A full extra block is added when the message already fills its last block.",
     "kind": "normal",
     "notes": "Both reference examples: a 123-bit partial block gets 10000; a message that already fills its last block gets an extra block, 1 followed by 127 zeros. Ask why the extra block is needed: the next slide answers.",
-    "minutes": 2.112676056338028,
+    "minutes": 2.0408163265306123,
     "source": "",
     "mode": "Final block",
     "n": 49
@@ -594,7 +594,7 @@
     "take": "A 1 bit is always appended, so the padding can be removed unambiguously.",
     "kind": "normal",
     "notes": "Removal works because the padding always contains a 1 bit. Without the extra block, a message ending in 1000… could not be distinguished from padding. Skippable if time is short.",
-    "minutes": 1.6901408450704225,
+    "minutes": 1.6326530612244898,
     "source": "",
     "mode": "Final block",
     "n": 50
@@ -606,7 +606,7 @@
     "take": "Insecure for ECB mode, which is weak anyway; secure for CBC mode.",
     "kind": "normal",
     "notes": "One final byte X gives only 256 possible padded blocks X ∥ 80, so a known-plaintext dictionary decrypts last blocks. In CBC the padded block is first XORed with the previous ciphertext block, which appears random. The reference adds that ECB is weak anyway.",
-    "minutes": 2.535211267605634,
+    "minutes": 2.4489795918367347,
     "source": "",
     "mode": "Final block",
     "n": 51
@@ -618,7 +618,7 @@
     "take": "Padding length 1 to 16 is written into every padding byte.",
     "kind": "normal",
     "notes": "PKCS#7 is specified in RFC 5652. Every padding byte states the padding length. “MEET AT NOON.” is 13 bytes, so 03 03 03 is appended; a full last block gets sixteen 10 bytes (0x10 = 16).",
-    "minutes": 2.535211267605634,
+    "minutes": 2.4489795918367347,
     "source": "",
     "mode": "Final block",
     "n": 52
@@ -630,7 +630,7 @@
     "take": "Check every padding byte, not only the last one.",
     "kind": "normal",
     "notes": "The receiver must check every padding byte, not only the last one. 0x10 means a full padding block; 0x01–0x0F gives the number of bytes to remove.",
-    "minutes": 2.112676056338028,
+    "minutes": 2.0408163265306123,
     "source": "",
     "mode": "Final block",
     "n": 53
@@ -642,7 +642,7 @@
     "take": "Read the last byte first, then check that many bytes.",
     "kind": "normal",
     "notes": "Individual, two minutes. Students should read the last byte, then check that many bytes.",
-    "minutes": 2.112676056338028,
+    "minutes": 2.0408163265306123,
     "source": "",
     "mode": "Final block",
     "n": 54
@@ -654,7 +654,7 @@
     "take": "Case (c) is the padding block added after a message that filled its last block.",
     "kind": "normal",
     "notes": "(a) valid, remove 5; (b) invalid, since the last byte says 3 but the preceding bytes are 2E 02; (c) valid, the whole padding block; (d) valid, remove 1.",
-    "minutes": 1.267605633802817,
+    "minutes": 1.2244897959183674,
     "source": "",
     "mode": "Final block",
     "n": 55
@@ -666,7 +666,7 @@
     "take": "No padding bits are added to the ciphertext.",
     "kind": "normal",
     "notes": "Goal: ciphertext length equals plaintext length. Requirements from the reference: ECB stealing needs more than one block; NIST requires more than one block for CBC stealing.",
-    "minutes": 1.267605633802817,
+    "minutes": 1.2244897959183674,
     "source": "",
     "mode": "Final block",
     "n": 56
@@ -678,7 +678,7 @@
     "take": "The Tail of Eₖ(Pₙ₋₁) fills Pₙ; the Head is sent as the short last block.",
     "kind": "normal",
     "notes": "Follow the reference figure. Encrypt Pₙ₋₁, split the result into Head (M bits) and Tail, append Tail to Pₙ, and encrypt that to obtain Cₙ₋₁. The Head itself becomes the short Cₙ. Note the crossing: the order of the last two ciphertext blocks is swapped.",
-    "minutes": 2.112676056338028,
+    "minutes": 2.0408163265306123,
     "source": "",
     "mode": "Final block",
     "n": 57
@@ -690,7 +690,7 @@
     "take": "Three plaintext bytes, three ciphertext bytes.",
     "kind": "normal",
     "notes": "Three plaintext bytes give three ciphertext bytes, C884 8A. For decryption, first decrypt C884 to recover Pₙ and the Tail, then rebuild Head ∥ Tail = 8A02 and decrypt it.",
-    "minutes": 2.112676056338028,
+    "minutes": 2.0408163265306123,
     "source": "",
     "mode": "Final block",
     "n": 58
@@ -702,7 +702,7 @@
     "take": "X = B ∥ C; A ∥ 0 is XORed with X and encrypted; Y and B are sent.",
     "kind": "normal",
     "notes": "Follow the reference figure. X = Eₖ(Pₙ₋₁ ⊕ Cₙ₋₂) = B ∥ C. The partial block A is zero-padded and XORed with X. Its encryption Y is sent as Cₙ₋₁, and B (M bits) is sent as Cₙ.",
-    "minutes": 2.112676056338028,
+    "minutes": 2.0408163265306123,
     "source": "",
     "mode": "Final block",
     "n": 59
@@ -714,10 +714,22 @@
     "take": "Decrypting Y returns C, the stolen bits needed to rebuild X.",
     "kind": "normal",
     "notes": "With one full block, the IV plays the role of Cₙ₋₂. On decryption, Dₖ(Y) = (A ⊕ B) ∥ C reveals A and the stolen bits C, which rebuild X = B ∥ C.",
-    "minutes": 2.535211267605634,
+    "minutes": 2.4489795918367347,
     "source": "",
     "mode": "Final block",
     "n": 60
+  },
+  {
+    "title": "Padding or stealing? Pros and cons",
+    "section": "FINAL BLOCK",
+    "sub": "",
+    "take": "CFB, OFB and CTR need none of these. For ECB and CBC: padding is simple; stealing keeps the length.",
+    "kind": "normal",
+    "notes": "A synthesis of slides 45–60; every entry was met earlier tonight. Ask students to fill one cell before showing the table, for example: what does each approach cost in ciphertext length? Padding grows the ciphertext by up to a full block; stealing adds nothing but needs more than one block and a swapped final pair. Recall that CFB, OFB and CTR avoid the question entirely, because their last block is only XORed.",
+    "minutes": 2.0408163265306123,
+    "source": "",
+    "mode": "Final block",
+    "n": 61
   },
   {
     "title": "Summary",
@@ -726,10 +738,10 @@
     "take": "A block cipher is secure only within a mode, and a mode only with the right IVs.",
     "kind": "normal",
     "notes": "Reference summary: the IV rule per mode and which modes have a partial-block problem. Use any remaining time for questions.",
-    "minutes": 2.112676056338028,
+    "minutes": 2.0408163265306123,
     "source": "",
     "mode": "",
-    "n": 61
+    "n": 62
   },
   {
     "title": "A1 / The toy block cipher from Lecture 02",
@@ -741,7 +753,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 62
+    "n": 63
   },
   {
     "title": "A2 / Every Eₖ lookup used in this lecture",
@@ -753,7 +765,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 63
+    "n": 64
   },
   {
     "title": "A3 / The running example in all five modes",
@@ -765,7 +777,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 64
+    "n": 65
   },
   {
     "title": "A4 / How the ECB picture was made",
@@ -777,6 +789,6 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 65
+    "n": 66
   }
 ]

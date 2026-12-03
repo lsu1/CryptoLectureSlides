@@ -107,7 +107,14 @@ def drawblocks(c, blocks, x, y, w, number):
                         cell = str(cell).replace('∥', '||')
                     st = ParagraphStyle('cell', fontName=face, fontSize=fs, leading=fs * 1.24,
                                         textColor=WHITE if i == 0 else INK)
-                    cells.append(Paragraph(escape(str(cell)).replace('&lt;b&gt;', '<b>').replace('&lt;/b&gt;', '</b>'), st))
+                    markup = (escape(str(cell)).replace('&lt;b&gt;', '<b>').replace('&lt;/b&gt;', '</b>'))
+                    if i and markup.startswith('• '):
+                        # Bulleted cell: one paragraph per bullet, with a hanging indent for wrapped lines.
+                        hang = ParagraphStyle('bullet', parent=st, leftIndent=fs * .75, firstLineIndent=-fs * .75,
+                                              spaceAfter=fs * .15)
+                        cells.append([Paragraph(part, hang) for part in markup.split('&lt;br/&gt;')])
+                    else:
+                        cells.append(Paragraph(markup.replace('&lt;br/&gt;', '<br/>'), st))
                 data.append(cells)
             if fs < MIN_TABLE:
                 issues.append((number, 'table text too small', fs))

@@ -335,7 +335,8 @@ slides = [
           'Output difference      01  03  02  01', 19),
         M(r'\operatorname{wt}(\Delta)+\operatorname{wt}(\mathrm{MixColumns}(\Delta))\geq 5'
           r'\qquad (\Delta\ne 0)'),
-        P('Here wt counts nonzero bytes. Our example attains 1 + 4 = 5. This minimum is the branch number.'),
+        P('Here wt counts nonzero bytes. The smallest possible total over all nonzero Δ is the branch number. '
+          'For MixColumns it is 5, the best possible for a 4-byte column, and our example reaches it: 1 + 4 = 5.'),
     ], notes='Invite the class to predict how many output bytes must change if two input bytes change (at least three). If time permits, trace how the next SubBytes and ShiftRows distribute four active bytes from one column into four columns.',
         minutes=5),
 

@@ -38,6 +38,22 @@ slides = [
         P('The double bar joins words in order. In round j, column c uses w[4j + c], top byte first. For round 1, columns 0 through 3 use words 4 through 7.')
     ], detail='Read the original key', notes='Keep the four original words visible. Ask which word will be XORed into the second column at the initial key addition. Answer w[1].', minutes=3),
 
+    key_page('AES-128 key expansion at a glance', [
+        T(['Step', 'Rule for round key Kⱼ, j = 1, …, 10'], [
+            ['Start', 'K₀ is the key itself: words w[0], w[1], w[2], w[3]'],
+            ['1  Transform the last word', 't = SubWord(RotWord(w[4j − 1])) ⊕ Rcon[j]'],
+            ['2  First new word', 'w[4j] = w[4j − 4] ⊕ t'],
+            ['3  Three more words', 'w[i] = w[i − 4] ⊕ w[i − 1]   for i = 4j + 1, 4j + 2, 4j + 3'],
+        ], [290, 566]),
+        C('FOR K₁ (j = 1): EACH NEW WORD IS THE WORD ABOVE IT XOR ONE MORE WORD',
+          'K₀   w[0]      w[1]      w[2]      w[3] → t\n'
+          '     ⊕ t       ⊕ w[4]    ⊕ w[5]    ⊕ w[6]\n'
+          'K₁   w[4]      w[5]      w[6]      w[7]', 17),
+    ], detail='Overview · K₀ to K₁₀', take='Repeat steps 1–3 for j = 1, …, 10 to get K₁ to K₁₀: 44 words in all.',
+       notes='Show the whole rule before the steps. Only the first word of each round key uses the transformed word t; '
+             'the other three are plain XORs of the word four places back and the word just made. The next slides work '
+             'step 1 (RotWord, SubWord, Rcon), then steps 2 and 3, for K₁.', minutes=3),
+
     key_page('Rotate one word and substitute its four bytes', [
         C('BEGIN WITH THE LAST WORD OF THE ORIGINAL KEY',
           'w[3]      0C 0D 0E 0F\nRotWord   0D 0E 0F 0C'),

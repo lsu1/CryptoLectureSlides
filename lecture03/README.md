@@ -13,11 +13,11 @@ Lecture 3 is taught over two evenings. The first evening covered slides 1–51. 
 | 1 · 19:45–20:45 | 43–51 | Trace the first round: the initial key XOR, construct an S-box entry, rotate rows. | 27 min |
 | 2 · 18:30–19:30 | 52–70 | Recap; build the column ring, derive and compute MixColumns, see how it diffuses a change; finish round 1. | 65 min |
 | 2 · 19:30–19:45 | 71 | Break | 15 min |
-| 2 · 19:45–20:30 | 72–87 | Derive round key 1, reach the ciphertext, show that MixColumns can be undone, decrypt the example and run the known-answer test. | 51 min |
+| 2 · 19:45–20:30 | 72–88 | See the key-expansion algorithm, then derive round key 1, reach the ciphertext, show that MixColumns can be undone, decrypt the example and run the known-answer test. | 54 min |
 
-The second evening is a core path. Six slides moved to the appendix for self-study: why MixColumns is MDS (A9), the extended Euclidean derivation and check of the inverse column multiplier (A10–A12), why the key schedule uses a round constant, the AES-192/256 expansion rule (A13–A15) and how a processor performs the round (A16). Invertibility (slide 82) is taught just before InvMixColumns, where decryption needs it. If time runs short, stop after slide 79 (the ciphertext); decryption can open the next class.
+The second evening is a core path. Six slides moved to the appendix for self-study: why MixColumns is MDS (A9), the extended Euclidean derivation and check of the inverse column multiplier (A10–A12), why the key schedule uses a round constant, the AES-192/256 expansion rule (A13–A15) and how a processor performs the round (A16). Invertibility (slide 83) is taught just before InvMixColumns, where decryption needs it. If time runs short, stop after slide 80 (the ciphertext); decryption can open the next class.
 
-Appendix slides 88–106 contain the forward and inverse S-boxes, all eleven round keys and round-end states for the AES-128 example, the optional slides above, additional worked algebra, the decryption loop and an implementation comparison. The PDF bookmarks list each appendix entry. Links beside slide footers open the corresponding reference.
+Appendix slides 89–107 contain the forward and inverse S-boxes, all eleven round keys and round-end states for the AES-128 example, the optional slides above, additional worked algebra, the decryption loop and an implementation comparison. The PDF bookmarks list each appendix entry. Links beside slide footers open the corresponding reference.
 
 ## Sources
 

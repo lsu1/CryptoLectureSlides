@@ -572,8 +572,7 @@ appendix = [
         B('A 192 × 144 padlock in three flat colours, stored as RGB: 3 bytes per pixel, 82,944 bytes.'),
         B('Split into 5,184 AES-128 blocks of 16 bytes. Only 55 of them are distinct.'),
         B('Key 00 01 02 … 0F (the Lecture 03 key). CBC uses the IV 5A3C repeated to 16 bytes.'),
-        B('The encrypted bytes are drawn back as pixels, without any further processing.'),
-        P('Regenerate it with <font face="Mono">python build_lecture.py</font>; the code is ecb_picture() in modes_examples.py.')],
+        B('The encrypted bytes are drawn back as pixels, without any further processing.')],
         section='APPENDIX', minutes=0),
 ]
 for i, s in enumerate(appendix, 1):

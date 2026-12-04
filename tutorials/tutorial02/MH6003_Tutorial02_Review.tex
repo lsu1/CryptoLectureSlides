@@ -69,7 +69,7 @@
 \begin{document}
 
 %% ---------------------------------------------------------------- Q1
-\topic{1}{Load the state and add the first key}{AES-128 places each 16-byte input in a $4\times4$ state before the first round. Use the test vector below from FIPS~197.}
+\topic{1}{Load the state and add the first key}{AES-128 places each 16-byte input in a $4\times4$ state before the first round. Use the plaintext and key below.}
 \begin{data}
 \begin{tabular}{@{}ll@{}}Plaintext & \bits{32 43 F6 A8 88 5A 30 8D 31 31 98 A2 E0 37 07 34}\\
 Key & \bits{2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C}\end{tabular}\par
@@ -102,7 +102,7 @@ For the top-left cell, $\bits{32}\oplus\bits{2B}$ gives \bits{0011 0010} $\oplus
 \newpage
 
 %% ---------------------------------------------------------------- Q2
-\topic{2}{Substitute the bytes, then shift the rows}{The state below is the input to round 2 of the same FIPS~197 example. Round 2 begins with SubBytes and then ShiftRows.}
+\topic{2}{Substitute the bytes, then shift the rows}{The state below is the input to round 2 when the plaintext of Question 1 is encrypted with its key. Round 2 begins with SubBytes and then ShiftRows.}
 \begin{data}
 \begin{center}
 \begin{tabular}{c}\gridlabel{Round 2 input}\\[2pt]
@@ -131,7 +131,7 @@ Row $r$ of column 0 receives the byte that was in column $r$. The highlighted di
 \newpage
 
 %% ---------------------------------------------------------------- Q3
-\topic{3}{Undo the last round}{The same FIPS~197 example ends with the ciphertext below. The last round key $K_{10}$ is also given. Decryption starts by undoing round 10.}
+\topic{3}{Undo the last round}{Encrypting the plaintext of Question 1 with its key gives the ciphertext below. The last round key $K_{10}$ is also given. Decryption starts by undoing round 10.}
 \begin{data}
 \begin{tabular}{@{}ll@{}}Ciphertext & \bits{39 25 84 1D 02 DC 09 FB DC 11 85 97 19 6A 0B 32}\\
 Round key $K_{10}$ & \bits{D0 14 F9 A8 C9 EE 25 89 E1 3F 0C C8 B6 63 0C A6}\end{tabular}\par
@@ -172,7 +172,7 @@ Check: row \bits{E}, column \bits{B} of Table R1 gives $S(\bits{EB})=\bits{E9}$.
 \newpage
 
 %% ---------------------------------------------------------------- Q4
-\topic{4}{Mix one column}{After ShiftRows in round 1 of the FIPS~197 example, column 1 of the state holds the four bytes below. MixColumns replaces them with four new bytes.}
+\topic{4}{Mix one column}{When the plaintext of Question 1 is encrypted, column 1 of the state after ShiftRows in round 1 holds the four bytes below. MixColumns replaces them with four new bytes.}
 \begin{data}
 Input column, top to bottom: $a_0,a_1,a_2,a_3=$ \bits{E0 B4 52 AE}.
 \[\mixmatrix\]
@@ -208,7 +208,7 @@ $d_3$ & \bits{03 01 01 02} & \bits{3B} $\oplus$ \bits{B4} $\oplus$ \bits{52} $\o
 \newpage
 
 %% ---------------------------------------------------------------- Q5
-\topic{5}{Derive the first round key}{The FIPS~197 example uses the key below. The sender and the receiver each derive the round keys from it with the AES-128 key schedule.}
+\topic{5}{Derive the first round key}{The key below is the key of Question 1. The sender and the receiver each derive the round keys from it with the AES-128 key schedule.}
 \begin{data}
 \begin{tabular}{@{}lcccc@{}}Key words & $w[0]$ & $w[1]$ & $w[2]$ & $w[3]$\\
  & \bits{2B 7E 15 16} & \bits{28 AE D2 A6} & \bits{AB F7 15 88} & \bits{09 CF 4F 3C}\end{tabular}\par

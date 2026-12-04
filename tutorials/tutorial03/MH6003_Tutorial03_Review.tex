@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tabularx,booktabs,array}
+\usepackage[table]{xcolor}
+\usepackage[left=22mm,right=22mm,top=22mm,bottom=22mm,headheight=23pt,headsep=14pt,footskip=26pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\usepackage{tcolorbox}
+\input{glyphtounicode}
+\pdfgentounicode=1
+% Compile this file or MH6003_Tutorial03_Questions.tex from this directory.
+\newif\ifshowsolutions
+\ifdefined\QuestionsOnly
+  \newcommand{\editionlabel}{Practice questions}
+\else
+  \showsolutionstrue
+  \newcommand{\editionlabel}{Questions and worked solutions}
+\fi
+\hypersetup{hidelinks,pdftitle={MH6003 Cryptography - Tutorial 3 (Lecture 4)},pdfauthor={MH6003 Cryptography},pdfsubject={\editionlabel}}
+\definecolor{ink}{HTML}{132B3C}
+\definecolor{teal}{HTML}{076E73}
+\definecolor{pale}{HTML}{EDF4F3}
+\definecolor{linecol}{HTML}{BCCDCB}
+\definecolor{muted}{HTML}{465E6A}
+\color{ink}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\emergencystretch}{8pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries MH6003\enspace\textcolor{teal}{/}\enspace Cryptography}
+\fancyhead[R]{\small Tutorial 3\enspace\textcolor{teal}{/}\enspace Lecture 4 (Modes of operation)}
+\fancyfoot[R]{\footnotesize\color{muted}\editionlabel\quad\textbar\quad\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linecol}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\topic}[3]{%
+  \pdfbookmark[1]{#1. #2}{q#1}%
+  {\small\bfseries\color{teal}QUESTION #1 OF 5}\par
+  {\raggedright\fontsize{24}{28}\selectfont\bfseries #2\par}
+  {\color{muted}#3\par}\vspace{5pt}}
+\newcommand{\task}[2]{\par\noindent\hangindent=1.8em\hangafter=1\makebox[1.8em][l]{\bfseries\color{teal}(#1)}#2\par}
+\newcommand{\solution}{\par\vspace{1.5cm}{\color{teal}\large\bfseries Worked solution}\par\vspace{2pt}}
+\newcommand{\continued}[2]{%
+  {\small\bfseries\color{teal}QUESTION #1 OF 5\quad\textbar\quad WORKED SOLUTION}\par
+  {\raggedright\fontsize{24}{28}\selectfont\bfseries #2\par}\vspace{6pt}}
+\newcommand{\step}[2]{\par\textbf{(#1) #2}\par}
+\newcommand{\bits}[1]{\mbox{\texttt{#1}}}
+\newtcolorbox{data}{colback=pale,colframe=linecol,boxrule=0.45pt,arc=1mm,left=9pt,right=9pt,top=5pt,bottom=5pt,before skip=5pt,after skip=5pt}
+\newcommand{\answer}[1]{\par\vspace{3pt}{\color{teal}\bfseries #1}\par}
+\newcommand{\EK}{E_K}
+\newcommand{\DK}{D_K}
+\begin{document}
+
+%% ---------------------------------------------------------------- Q1
+\topic{1}{One repeated block, two modes}{The message below repeats its first block. Encrypt it in two modes and compare what an eavesdropper sees.}
+\begin{data}
+Message ``OKOKNO'', two ASCII characters per 16-bit block (Table R2). IV $=\bits{A5C3}$.\par
+$\EK$ is the toy block cipher from the lecture with a fixed key. Look up $\EK(x)$ in Table R1 on the last page. To find $\DK(y)$, locate $y$ in the $\EK(x)$ column and read $x$.
+\[\text{ECB: } C_i=\EK(P_i)\qquad\quad
+\text{CBC: } C_0=IV,\quad C_i=\EK(P_i\oplus C_{i-1}),\quad P_i=\DK(C_i)\oplus C_{i-1}\]
+\end{data}
+\task{a}{Write the three plaintext blocks in hexadecimal and encrypt them in ECB mode. What can an eavesdropper learn without the key?}
+\task{b}{Encrypt the same blocks in CBC mode. Show the XOR for block 1 in binary. Is the repeated block still visible?}
+\task{c}{Decrypt your CBC block $C_3$ using Table R1 backwards. Which ciphertext blocks did you need, and can the receiver decrypt all three blocks at the same time?}
+\ifshowsolutions
+\newpage
+\continued{1}{One repeated block, two modes}
+\step{a}{Each block is encrypted on its own.}
+From Table R2, ``OK'' is \bits{4F4B} and ``NO'' is \bits{4E4F}, so $P_1,P_2,P_3=\bits{4F4B},\bits{4F4B},\bits{4E4F}$. Table R1 gives $\EK(\bits{4F4B})=\bits{EC4E}$ and $\EK(\bits{4E4F})=\bits{8A02}$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Block $i$ & 1 & 2 & 3\\\midrule
+$P_i$ & \bits{4F4B} & \bits{4F4B} & \bits{4E4F}\\
+$C_i=\EK(P_i)$ & \bits{EC4E} & \bits{EC4E} & \bits{8A02}\\\bottomrule
+\end{tabular}
+\end{center}
+Since $C_1=C_2$, the eavesdropper learns that $P_1=P_2$, without knowing the key or the blocks themselves.
+\step{b}{XOR each block with the previous ciphertext block before encrypting.}
+For block 1, write both values in binary:
+\[\bits{4F4B}\oplus\bits{A5C3}=\bits{0100 1111 0100 1011}\oplus\bits{1010 0101 1100 0011}=\bits{1110 1010 1000 1000}=\bits{EA88}.\]
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+$i$ & $P_i$ & $C_{i-1}$ & $P_i\oplus C_{i-1}$ & $C_i=\EK(P_i\oplus C_{i-1})$\\\midrule
+1 & \bits{4F4B} & \bits{A5C3} (IV) & \bits{EA88} & \bits{56D3}\\
+2 & \bits{4F4B} & \bits{56D3} & \bits{1998} & \bits{F7DD}\\
+3 & \bits{4E4F} & \bits{F7DD} & \bits{B992} & \bits{6CD1}\\\bottomrule
+\end{tabular}
+\end{center}
+The two equal plaintext blocks meet different feedback values, so the cipher inputs \bits{EA88} and \bits{1998} differ and $C_1\neq C_2$. The repetition is hidden.
+\step{c}{Undo the cipher, then undo the XOR.}
+Table R1 has $\EK(\bits{B992})=\bits{6CD1}$, so $\DK(\bits{6CD1})=\bits{B992}$. Then
+\[P_3=\DK(C_3)\oplus C_2=\bits{B992}\oplus\bits{F7DD}=\bits{4E4F}=\text{``NO''}.\]
+Only $C_2$ and $C_3$ were needed. Every $P_i$ needs just $C_i$ and $C_{i-1}$, and the receiver has all of them, so decryption can run in parallel. Encryption cannot: $C_2$ needs $C_1$ first.
+\answer{ECB gives \bits{EC4E EC4E 8A02} and reveals $P_1=P_2$. CBC gives \bits{56D3 F7DD 6CD1} and hides it.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q2
+\topic{2}{Pad the last block, then check the padding}{When a message does not fill its last block, ECB and CBC need padding or ciphertext stealing. Practise both padding rules.}
+\begin{data}
+\textbf{PKCS\#7} (16-byte AES blocks). Pad the last block to 16 bytes. Every padding byte equals the number of padding bytes. If the last block is already full, append a whole extra block of sixteen \bits{10} bytes.\par
+\textbf{Bit padding.} Append one 1 bit, then as many 0 bits as needed to fill the block. If the last block is already full, the padding is a whole extra block. To remove it, delete the trailing 0 bits and then the first 1 bit.
+\end{data}
+\task{a}{A 21-byte message is encrypted with AES. In which of the five modes must the last block be padded or stolen? With PKCS\#7, write the 16 bytes of the padded last block, using \bits{m} for a message byte. What is appended to a 32-byte message?}
+\task{b}{Each line is the end of a decrypted message. Is its PKCS\#7 padding valid? If so, how many bytes are removed?\\
+(i) \bits{\ldots\ 54 2E 04 04 04 04}\qquad (ii) \bits{\ldots\ 4E 4F 02 03 03}\\
+(iii) \bits{\ldots\ 4E 4F 00}\qquad\qquad\quad\ \ (iv) \bits{\ldots\ 3F 02 02}}
+\task{c}{The toy cipher has 16-bit blocks. With bit padding, pad a final partial block holding the five bits \bits{10110}, and remove the padding from the decrypted last block \bits{0110 1000 0000 0000}. In ECB mode, why is bit padding unsafe when the last block holds a single byte?}
+\ifshowsolutions
+\newpage
+\continued{2}{Pad the last block, then check the padding}
+\step{a}{Only the modes that put the last block through the cipher need it.}
+In ECB and CBC the last block is an input to $\EK$, which needs a full block, so these two modes need padding or ciphertext stealing. CFB, OFB and CTR only XOR the last block with a cipher output, so they need neither.\par
+A 21-byte message fills one block and leaves $21-16=5$ bytes, so 11 bytes of padding are needed, each equal to 11, or \bits{0B}:
+\[\bits{m m m m m 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B}\]
+A 32-byte message fills two blocks exactly, so a third block of sixteen \bits{10} bytes is appended.
+\step{b}{Read the last byte, then check that many bytes.}
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+Case & Last byte & Check & Result\\\midrule
+(i) & \bits{04} & The last four bytes are all \bits{04} & Valid, remove 4\\
+(ii) & \bits{03} & The last three are \bits{02 03 03}, not \bits{03 03 03} & Invalid\\
+(iii) & \bits{00} & Padding adds 1 to 16 bytes, so no padding byte is \bits{00} & Invalid\\
+(iv) & \bits{02} & The last two bytes are both \bits{02} & Valid, remove 2\\\bottomrule
+\end{tabular}
+\end{center}
+\step{c}{Append a 1, then fill with 0s.}
+The block has $16-5=11$ free bits: one 1 bit and ten 0 bits.
+\[\bits{10110}\;\|\;\bits{1}\;\|\;\bits{0000000000}=\bits{1011 0100 0000 0000}=\bits{B400}.\]
+For \bits{0110 1000 0000 0000}, deleting the eleven trailing 0s leaves \bits{0110 1}. Deleting that final 1 leaves the message bits \bits{0110}.\par
+With one message byte $X$, the padded block is $X\,\|\,\bits{1000 0000}$, so there are only 256 possible last blocks. In ECB the same block always gives the same ciphertext. An attacker who learns the encryptions of these 256 blocks can build a dictionary and read $X$ from any last ciphertext block. In CBC the padded block is first XORed with the previous ciphertext block, which defeats the dictionary.
+\answer{Only ECB and CBC need it. The 21-byte message ends in eleven \bits{0B} bytes. Cases (i) and (iv) are valid. The five bits pad to \bits{B400}, and the decrypted block holds the bits \bits{0110}.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q3
+\topic{3}{Feed back the ciphertext or the output}{CFB and OFB both XOR the plaintext with an output of $\EK$. They differ in what they feed back into $\EK$.}
+\begin{data}
+Message ``OKGO'' in 16-bit blocks (Table R2). IV $=\bits{C0DE}$. Look up $\EK$ in Table R1.
+\[\text{CFB: } C_0=IV,\quad C_i=\EK(C_{i-1})\oplus P_i\qquad\quad
+\text{OFB: } O_0=IV,\quad O_i=\EK(O_{i-1}),\quad C_i=P_i\oplus O_i\]
+\end{data}
+\task{a}{Encrypt the message in CFB mode.}
+\task{b}{Encrypt the same message in OFB mode with the same key and IV. Why is $C_1$ the same in both modes while $C_2$ differs? Which outputs of $\EK$ can each mode compute before the plaintext arrives?}
+\task{c}{The sender reuses the key and the IV in CFB mode for a second message, whose ciphertext is \bits{65C0 83D4}. An eavesdropper knows the first message is ``OKGO''. Without the key, what can she learn about the second message?}
+\ifshowsolutions
+\solution
+\step{a}{Encrypt the previous ciphertext block, then XOR.}
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+$i$ & Input $C_{i-1}$ & $\EK(C_{i-1})$ & $P_i$ & $C_i$\\\midrule
+1 & \bits{C0DE} (IV) & \bits{2A8B} & \bits{4F4B} & \bits{65C0}\\
+2 & \bits{65C0} & \bits{CD9B} & \bits{474F} & \bits{8AD4}\\\bottomrule
+\end{tabular}
+\end{center}
+\step{b}{Encrypt the previous output block, then XOR.}
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+$i$ & Input $O_{i-1}$ & $O_i=\EK(O_{i-1})$ & $P_i$ & $C_i=P_i\oplus O_i$\\\midrule
+1 & \bits{C0DE} (IV) & \bits{2A8B} & \bits{4F4B} & \bits{65C0}\\
+2 & \bits{2A8B} & \bits{D5C2} & \bits{474F} & \bits{928D}\\\bottomrule
+\end{tabular}
+\end{center}
+Both modes compute $C_1=\EK(IV)\oplus P_1$, so $C_1=\bits{65C0}$ in both. For block 2, CFB feeds back the ciphertext $C_1=\bits{65C0}$, while OFB feeds back the output $O_1=\bits{2A8B}$. The inputs to $\EK$ differ, so $C_2$ differs.\par
+In OFB, $O_1$ and $O_2$ depend only on $K$ and the IV, so both can be computed before the message arrives. In CFB only $\EK(IV)$ can be precomputed. The next input, $C_1$, depends on $P_1$.
+\step{c}{Equal first ciphertext blocks give equal masks for block 2.}
+Both messages start with the same mask $\EK(IV)$, so $C_1\oplus C_1'=P_1\oplus P_1'$. Here $C_1'=C_1=\bits{65C0}$, so $P_1'=P_1=$ ``OK''.\par
+Because $C_1'=C_1$, block 2 of both messages also uses the same mask, $\EK(C_1)$. Hence
+\[P_2\oplus P_2'=C_2\oplus C_2'=\bits{8AD4}\oplus\bits{83D4}=\bits{0900},\qquad P_2'=\bits{474F}\oplus\bits{0900}=\bits{4E4F}=\text{``NO''}.\]
+\answer{CFB gives \bits{65C0 8AD4}, and OFB gives \bits{65C0 928D}. With the reused IV, the eavesdropper recovers the second message, ``OKNO'', without the key.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q4
+\topic{4}{Encrypt with CTR, then reuse the nonce}{CTR mode encrypts a fresh counter block for every position. Encrypt a 5-byte message, then see what a repeated nonce gives away.}
+\begin{data}
+Message ``GOOKN'' (5 bytes, Table R2). Nonce $=\bits{3B}$. The toy counter block is the 8-bit nonce followed by an 8-bit counter, which starts at \bits{00} for every message. Block $i$ therefore uses the counter block $\text{nonce}\,\|\,(i-1)$: \bits{3B00}, \bits{3B01}, \bits{3B02}, \ldots
+\[C_i=P_i\oplus\EK(\text{counter block } i),\qquad P_i=C_i\oplus\EK(\text{counter block } i)\]
+A final partial block of 8 bits is XORed with the leading byte of its $\EK$ output. The other byte is discarded.
+\end{data}
+\task{a}{Encrypt ``GOOKN''. How long is the ciphertext?}
+\task{b}{A second 5-byte message was encrypted under the same key and the same nonce. Its ciphertext is \bits{24 3C A4 E3 96}. Recover it without any lookup of $\EK$.}
+\task{c}{With an 8-bit counter, how long can one message be? Why must every message under one key use a different nonce, even though the counter restarts at \bits{00}?}
+\ifshowsolutions
+\newpage
+\continued{4}{Encrypt with CTR, then reuse the nonce}
+\step{a}{Encrypt each counter block and XOR.}
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+$i$ & Counter block & $\EK$(counter block) & $P_i$ & $C_i$\\\midrule
+1 & \bits{3B00} & \bits{6B77} & \bits{474F} ``GO'' & \bits{2C38}\\
+2 & \bits{3B01} & \bits{EAAC} & \bits{4F4B} ``OK'' & \bits{A5E7}\\
+3 & \bits{3B02} & \bits{D1A7}, leading byte \bits{D1} & \bits{4E} ``N'' & \bits{9F}\\\bottomrule
+\end{tabular}
+\end{center}
+For the partial block, $\bits{4E}\oplus\bits{D1}=\bits{0100 1110}\oplus\bits{1101 0001}=\bits{1001 1111}=\bits{9F}$. The ciphertext \bits{2C 38 A5 E7 9F} has 5 bytes, the same length as the plaintext. CTR needs no padding.
+\step{b}{The repeated keystream cancels.}
+The same nonce gives the same counter blocks and the same $\EK$ outputs, so $C\oplus C'=P\oplus P'$ byte by byte.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Byte & 1 & 2 & 3 & 4 & 5\\\midrule
+$C$ (first message) & \bits{2C} & \bits{38} & \bits{A5} & \bits{E7} & \bits{9F}\\
+$C'$ (second message) & \bits{24} & \bits{3C} & \bits{A4} & \bits{E3} & \bits{96}\\
+$C\oplus C'$ & \bits{08} & \bits{04} & \bits{01} & \bits{04} & \bits{09}\\
+$\oplus\ P$ ``GOOKN'' & \bits{47} & \bits{4F} & \bits{4F} & \bits{4B} & \bits{4E}\\\midrule
+$P'$ & \bits{4F} & \bits{4B} & \bits{4E} & \bits{4F} & \bits{47}\\
+ASCII & O & K & N & O & G\\\bottomrule
+\end{tabular}
+\end{center}
+\step{c}{Count the counter values, then look at the pairs.}
+An 8-bit counter takes the 256 values \bits{00} to \bits{FF}. One message can therefore have at most 256 blocks, or 512 bytes, before a counter block would repeat.\par
+The counter restarts at \bits{00} for each message, so two messages under one key differ in their counter blocks only through the nonce. With a repeated nonce they use the same counter blocks and the same keystream, which is exactly the leak in part (b).
+\answer{The ciphertext is \bits{2C 38 A5 E7 9F}, and the second message is ``OKNOG''. One message is at most 256 blocks (512 bytes) long.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q5
+\topic{5}{Test a vote through a predictable IV}{A voting server encrypts every message in CBC mode under one key $K$. Its IV is not secret, and it simply increases by 1 for every new message.}
+\begin{data}
+A victim sent a two-block message $P_1\,P_2$. Block $P_2$ is the vote, ``OK'' or ``NO''. Eve observed
+\[IV=\bits{7E10},\qquad C_1=\bits{1CF0},\qquad C_2=\bits{23BB}.\]
+Eve may send her own messages to the server, which encrypts them under $K$ and returns the ciphertext. This is a chosen-plaintext attack. Her next two messages will use the IVs \bits{7E11} and then \bits{7E12}. Primed symbols ($P_1'$, $C_1'$, $IV'$) belong to Eve's messages. CBC encrypts block 1 as $C_1'=\EK(P_1'\oplus IV')$. Look up $\EK$ in Table R1.
+\end{data}
+\task{a}{The victim's block 2 entered $\EK$ as $P_2\oplus C_1$. For a guess $G$ of the vote, find the first block $P_1'$ that Eve should submit so that her block enters $\EK$ as $G\oplus C_1$. How does the returned $C_1'$ tell her whether $P_2=G$?}
+\task{b}{Test $G=$ ``NO'' with $IV'=\bits{7E11}$, then $G=$ ``OK'' with $IV''=\bits{7E12}$. For each test, give the submitted block, the input to $\EK$ and the returned block. How did the victim vote?}
+\task{c}{Did Eve need the key? Explain why a random, unpredictable IV stops this test.}
+\ifshowsolutions
+\newpage
+\continued{5}{Test a vote through a predictable IV}
+\step{a}{Make the server repeat the victim's cipher input.}
+The server feeds $P_1'\oplus IV'$ into $\EK$. Setting this equal to $G\oplus C_1$ gives
+\[P_1'\oplus IV'=G\oplus C_1\quad\Longrightarrow\quad P_1'=G\oplus C_1\oplus IV'.\]
+Eve can compute this block, because $G$ is her guess, $C_1$ is public and she predicts $IV'$. The server returns $C_1'=\EK(G\oplus C_1)$, while the victim's block was $C_2=\EK(P_2\oplus C_1)$. A block cipher gives equal outputs only for equal inputs, so $C_1'=C_2$ exactly when $G=P_2$.
+\step{b}{Run the two tests.}
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}\toprule
+Test & Guess $G$ & Next IV & Submitted $P_1'=G\oplus C_1\oplus IV'$ & Input $G\oplus C_1$ & Returned $C_1'$\\\midrule
+1 & ``NO'' \bits{4E4F} & \bits{7E11} & \bits{2CAE} & \bits{52BF} & \bits{EEAC}\\
+2 & ``OK'' \bits{4F4B} & \bits{7E12} & \bits{2DA9} & \bits{53BB} & \bits{23BB}\\\bottomrule
+\end{tabular}
+\end{center}
+For test 1, $\bits{4E4F}\oplus\bits{1CF0}=\bits{52BF}$ and $\bits{52BF}\oplus\bits{7E11}=\bits{2CAE}$. The server computes $\bits{2CAE}\oplus\bits{7E11}=\bits{52BF}$ and returns $\EK(\bits{52BF})=\bits{EEAC}\neq C_2$, so the vote is not ``NO''.\par
+For test 2, $\bits{4F4B}\oplus\bits{1CF0}=\bits{53BB}$ and $\bits{53BB}\oplus\bits{7E12}=\bits{2DA9}$. The server returns $\EK(\bits{53BB})=\bits{23BB}=C_2$, so $P_2=$ ``OK''.
+\step{c}{The attack needs a known IV, not the key.}
+Eve used only public values ($C_1$, $C_2$ and the predicted IVs) and the server's own encryptions. She never learned $K$.\par
+If the IV is random and unpredictable, Eve must fix $P_1'$ before she knows $IV'$. She can only guess it: if she uses $\tilde{I}$ in place of $IV'$, the server's input becomes $G\oplus C_1\oplus\tilde{I}\oplus IV'$. This equals $G\oplus C_1$ only if her guess $\tilde{I}$ was exactly right, which happens with probability $2^{-16}$ for the toy block and $2^{-128}$ for AES. Otherwise the returned block tells her nothing about $P_2$.
+\answer{The second test matches $C_2$, so the victim voted ``OK''. Eve never needed $K$. An unpredictable IV is what stops the test.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Reference
+\pdfbookmark[1]{Reference tables}{ref}
+{\small\bfseries\color{teal}REFERENCE}\par
+{\raggedright\fontsize{24}{28}\selectfont\bfseries Toy cipher lookups and ASCII\par}
+{\color{muted}$\EK$ is the 16-bit toy block cipher from Lectures 2 and 4, with one fixed key throughout. The table lists every lookup that the questions need, and a few more. It is sorted by the input $x$.\par}
+\vspace{6pt}
+\textbf{Table R1. Values of $\EK(x)$.} To find $\DK(y)$, locate $y$ in an $\EK(x)$ column and read the $x$ beside it.
+\begin{center}
+{\renewcommand{\arraystretch}{1.12}
+\begin{tabular}[t]{@{}cc@{}}\toprule
+$x$ & $E_K(x)$\\\midrule
+\bits{1998} & \bits{F7DD}\\
+\bits{2A8B} & \bits{D5C2}\\
+\bits{3B00} & \bits{6B77}\\
+\bits{3B01} & \bits{EAAC}\\
+\bits{3B02} & \bits{D1A7}\\
+\bits{3B03} & \bits{1EC2}\\
+\bits{474B} & \bits{85BD}\\
+\bits{4B4F} & \bits{E762}\\
+\bits{4E4F} & \bits{8A02}\\
+\bits{4F4B} & \bits{EC4E}\\\bottomrule
+\end{tabular}\hspace{3.5em}\begin{tabular}[t]{@{}cc@{}}\toprule
+$x$ & $E_K(x)$\\\midrule
+\bits{4F4E} & \bits{7C9E}\\
+\bits{52BF} & \bits{EEAC}\\
+\bits{53BB} & \bits{23BB}\\
+\bits{65C0} & \bits{CD9B}\\
+\bits{7E10} & \bits{3A8B}\\
+\bits{B992} & \bits{6CD1}\\
+\bits{C0DE} & \bits{2A8B}\\
+\bits{C0DF} & \bits{AA0B}\\
+\bits{EA88} & \bits{56D3}\\\bottomrule
+\end{tabular}}
+\end{center}
+\vspace{8pt}
+\textbf{Table R2. ASCII codes used in the questions}
+\begin{center}
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Character & G & K & N & O\\
+ASCII (hex) & \bits{47} & \bits{4B} & \bits{4E} & \bits{4F}\\\bottomrule
+\end{tabular}}
+\end{center}
+Two characters form one 16-bit block, first character first. For example, ``GO'' is the block \bits{474F}.
+\end{document}

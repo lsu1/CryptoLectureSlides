@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tabularx,booktabs,array}
+\usepackage[table]{xcolor}
+\usepackage[left=22mm,right=22mm,top=22mm,bottom=22mm,headheight=23pt,headsep=14pt,footskip=26pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\usepackage{tcolorbox}
+\input{glyphtounicode}
+\pdfgentounicode=1
+% Compile this file or MH6003_Tutorial02_Questions.tex from this directory.
+\newif\ifshowsolutions
+\ifdefined\QuestionsOnly
+  \newcommand{\editionlabel}{Practice questions}
+\else
+  \showsolutionstrue
+  \newcommand{\editionlabel}{Questions and worked solutions}
+\fi
+\hypersetup{hidelinks,pdftitle={MH6003 Cryptography - Tutorial 2 (Lecture 3)},pdfauthor={MH6003 Cryptography},pdfsubject={\editionlabel}}
+\definecolor{ink}{HTML}{132B3C}
+\definecolor{teal}{HTML}{076E73}
+\definecolor{pale}{HTML}{EDF4F3}
+\definecolor{linecol}{HTML}{BCCDCB}
+\definecolor{muted}{HTML}{465E6A}
+\definecolor{mark}{HTML}{CFE5E3}
+\color{ink}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\emergencystretch}{8pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries MH6003\enspace\textcolor{teal}{/}\enspace Cryptography}
+\fancyhead[R]{\small Tutorial 2\enspace\textcolor{teal}{/}\enspace Lecture 3 (AES)}
+\fancyfoot[R]{\footnotesize\color{muted}\editionlabel\quad\textbar\quad\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linecol}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\topic}[3]{%
+  \pdfbookmark[1]{#1. #2}{q#1}%
+  {\small\bfseries\color{teal}QUESTION #1 OF 6}\par
+  {\raggedright\fontsize{24}{28}\selectfont\bfseries #2\par}
+  {\color{muted}#3\par}\vspace{5pt}}
+\newcommand{\bonustopic}[2]{%
+  \pdfbookmark[1]{Bonus. #1}{q7}%
+  {\small\bfseries\color{teal}BONUS QUESTION\quad\textbar\quad NOT TESTED}\par
+  {\raggedright\fontsize{24}{28}\selectfont\bfseries #1\par}
+  {\color{muted}#2\par}\vspace{5pt}}
+\newcommand{\task}[2]{\par\noindent\hangindent=1.8em\hangafter=1\makebox[1.8em][l]{\bfseries\color{teal}(#1)}#2\par}
+\newcommand{\solution}{\par\vspace{1.5cm}{\color{teal}\large\bfseries Worked solution}\par\vspace{2pt}}
+\newcommand{\continued}[2]{%
+  {\small\bfseries\color{teal}\ifnum#1=7 BONUS QUESTION\else QUESTION #1 OF 6\fi\quad\textbar\quad WORKED SOLUTION}\par
+  {\raggedright\fontsize{24}{28}\selectfont\bfseries #2\par}\vspace{6pt}}
+\newcommand{\step}[2]{\par\textbf{(#1) #2}\par}
+\newcommand{\bits}[1]{\texttt{#1}}
+\newtcolorbox{data}{colback=pale,colframe=linecol,boxrule=0.45pt,arc=1mm,left=9pt,right=9pt,top=5pt,bottom=5pt,before skip=5pt,after skip=5pt}
+\newcommand{\answer}[1]{\par\vspace{3pt}{\color{teal}\bfseries #1}\par}
+% A 4 x 4 AES state, one argument per row. \hl marks a cell.
+\newcommand{\stategrid}[4]{{\ttfamily\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}%
+  \begin{tabular}[t]{|c|c|c|c|}\arrayrulecolor{linecol}\hline #1\\\hline #2\\\hline #3\\\hline #4\\\hline\arrayrulecolor{black}\end{tabular}}}
+\newcommand{\hl}[1]{\cellcolor{mark}\textbf{#1}}
+\newcommand{\gridlabel}[1]{{\small\color{muted}#1}}
+\newcommand{\mixmatrix}{\begin{pmatrix}d_0\\d_1\\d_2\\d_3\end{pmatrix}=
+  \begin{pmatrix}\mathtt{02}&\mathtt{03}&\mathtt{01}&\mathtt{01}\\
+  \mathtt{01}&\mathtt{02}&\mathtt{03}&\mathtt{01}\\
+  \mathtt{01}&\mathtt{01}&\mathtt{02}&\mathtt{03}\\
+  \mathtt{03}&\mathtt{01}&\mathtt{01}&\mathtt{02}\end{pmatrix}
+  \begin{pmatrix}a_0\\a_1\\a_2\\a_3\end{pmatrix}}
+\begin{document}
+
+%% ---------------------------------------------------------------- Q1
+\topic{1}{Load the state and add the first key}{AES-128 places each 16-byte input in a $4\times4$ state before the first round. Use the test vector below from FIPS~197.}
+\begin{data}
+\begin{tabular}{@{}ll@{}}Plaintext & \bits{32 43 F6 A8 88 5A 30 8D 31 31 98 A2 E0 37 07 34}\\
+Key & \bits{2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C}\end{tabular}\par
+All bytes are hexadecimal. Number the input bytes $0,1,\ldots,15$ from the left, and number rows and columns from 0. AES fills the state one column at a time, from top to bottom:
+\[\mathrm{state}[r,c]=\mathrm{input}[4c+r].\]
+\end{data}
+\task{a}{Write the plaintext as a state. Give the row and column of input byte 9, and the input index of the byte in row 3, column 1.}
+\task{b}{Before round 1, AES XORs the state with round key $K_0$, which is the key itself loaded in the same way. Compute the full state after this AddRoundKey. Show one XOR in binary.}
+\ifshowsolutions
+\solution
+\step{a}{Fill each column from top to bottom.}
+The first four bytes \bits{32 43 F6 A8} fill column 0. The fifth byte, \bits{88}, starts column 1.
+\begin{center}
+\begin{tabular}{c}
+\gridlabel{Plaintext state}\\[2pt]
+\stategrid{32 & 88 & 31 & E0}{43 & 5A & 31 & 37}{F6 & 30 & 98 & 07}{A8 & 8D & A2 & 34}
+\end{tabular}
+\end{center}
+Input byte 9 has $r=9\bmod 4=1$ and $c=\lfloor 9/4\rfloor=2$. It is the second \bits{31}, in row 1, column 2. The byte in row 3, column 1 has input index $4\cdot1+3=7$. It is \bits{8D}.
+\step{b}{XOR the bytes in matching cells.}
+For the top-left cell, $\bits{32}\oplus\bits{2B}$ gives \bits{0011 0010} $\oplus$ \bits{0010 1011} $=$ \bits{0001 1001}, which is \bits{19}.
+\begin{center}
+\begin{tabular}{ccccc}
+\gridlabel{Plaintext} & & \gridlabel{Round key $K_0$} & & \gridlabel{After AddRoundKey}\\[2pt]
+\stategrid{32 & 88 & 31 & E0}{43 & 5A & 31 & 37}{F6 & 30 & 98 & 07}{A8 & 8D & A2 & 34} & \raisebox{-30pt}{$\oplus$} & \stategrid{2B & 28 & AB & 09}{7E & AE & F7 & CF}{15 & D2 & 15 & 4F}{16 & A6 & 88 & 3C} & \raisebox{-30pt}{$=$} & \stategrid{19 & A0 & 9A & E9}{3D & F4 & C6 & F8}{E3 & E2 & 8D & 48}{BE & 2B & 2A & 08}
+\end{tabular}
+\end{center}
+\answer{Read down the columns, the state after the initial AddRoundKey is \bits{193DE3BE A0F4E22B 9AC68D2A E9F84808}.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q2
+\topic{2}{Substitute the bytes, then shift the rows}{The state below is the input to round 2 of the same FIPS~197 example. Round 2 begins with SubBytes and then ShiftRows.}
+\begin{data}
+\begin{center}
+\begin{tabular}{c}\gridlabel{Round 2 input}\\[2pt]
+\stategrid{A4 & 68 & 6B & 02}{9C & 9F & 5B & 6A}{7F & 35 & EA & 50}{F2 & 2B & 43 & 49}
+\end{tabular}
+\end{center}
+SubBytes replaces each byte $a$ by $S(a)$ from Table R1 on the last page. The first hex digit of $a$ selects the row and the second selects the column. ShiftRows rotates row $r$ to the left by $r$ cells, wrapping around at the left edge.
+\end{data}
+\task{a}{Apply SubBytes to all 16 bytes. Explain how you read the entry for the top-left byte \bits{A4}.}
+\task{b}{Apply ShiftRows to your answer. Which four bytes now form column 0, and from which columns did they come?}
+\ifshowsolutions
+\solution
+\step{a}{Look up each byte by its two hex digits.}
+For \bits{A4}, go to row \bits{A} and column \bits{4} of Table R1. The entry is \bits{49}, so $S(\bits{A4})=\bits{49}$. Each output stays in the cell of its input. The full result is the left-hand state in part (b).
+\step{b}{Rotate row $r$ left by $r$ cells.}
+Row 0 stays in place. Row 1 moves one cell left, so \bits{DE DB 39 02} becomes \bits{DB 39 02 DE}. Rows 2 and 3 move two and three cells.
+\begin{center}
+\begin{tabular}{ccc}
+\gridlabel{After SubBytes} & & \gridlabel{After ShiftRows}\\[2pt]
+\stategrid{\hl{49} & 45 & 7F & 77}{DE & \hl{DB} & 39 & 02}{D2 & 96 & \hl{87} & 53}{89 & F1 & 1A & \hl{3B}} & \raisebox{-30pt}{$\longrightarrow$} & \stategrid{\hl{49} & 45 & 7F & 77}{\hl{DB} & 39 & 02 & DE}{\hl{87} & 53 & D2 & 96}{\hl{3B} & 89 & F1 & 1A}
+\end{tabular}
+\end{center}
+Row $r$ of column 0 receives the byte that was in column $r$. The highlighted diagonal on the left becomes column 0 on the right.
+\answer{Column 0 is \bits{49 DB 87 3B}: \bits{49} from column 0, \bits{DB} from column 1, \bits{87} from column 2 and \bits{3B} from column 3.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q3
+\topic{3}{Undo the last round}{The same FIPS~197 example ends with the ciphertext below. The last round key $K_{10}$ is also given. Decryption starts by undoing round 10.}
+\begin{data}
+\begin{tabular}{@{}ll@{}}Ciphertext & \bits{39 25 84 1D 02 DC 09 FB DC 11 85 97 19 6A 0B 32}\\
+Round key $K_{10}$ & \bits{D0 14 F9 A8 C9 EE 25 89 E1 3F 0C C8 B6 63 0C A6}\end{tabular}\par
+Load both strings into states as in Question 1. Round 10 applied SubBytes, ShiftRows and then AddRoundKey with $K_{10}$. It has no MixColumns. InvShiftRows rotates row $r$ to the right by $r$ cells. The inverse S-box $S^{-1}$ is Table R2 on the last page.
+\end{data}
+\task{a}{Write the ciphertext and $K_{10}$ as states, and XOR them to undo AddRoundKey.}
+\task{b}{Apply InvShiftRows to the result.}
+\task{c}{Apply the inverse S-box to column 0 only, and check one byte with the S-box in Table R1. Why does undoing round 10 need no InvMixColumns?}
+\ifshowsolutions
+\solution
+\step{a}{XOR the key into each cell.}
+XOR undoes itself, so the same key addition removes $K_{10}$. For the top-left cell, $\bits{39}\oplus\bits{D0}=\bits{E9}$.
+\begin{center}
+\begin{tabular}{ccccc}
+\gridlabel{Ciphertext} & & \gridlabel{Round key $K_{10}$} & & \gridlabel{After the XOR}\\[2pt]
+\stategrid{39 & 02 & DC & 19}{25 & DC & 11 & 6A}{84 & 09 & 85 & 0B}{1D & FB & 97 & 32} & \raisebox{-30pt}{$\oplus$} & \stategrid{D0 & C9 & E1 & B6}{14 & EE & 3F & 63}{F9 & 25 & 0C & 0C}{A8 & 89 & C8 & A6} & \raisebox{-30pt}{$=$} & \stategrid{\hl{E9} & CB & 3D & AF}{31 & 32 & 2E & \hl{09}}{7D & 2C & \hl{89} & 07}{B5 & \hl{72} & 5F & 94}
+\end{tabular}
+\end{center}
+\step{b}{Rotate row $r$ right by $r$ cells.}
+\begin{minipage}[t]{0.68\linewidth}\vspace{0pt}
+Row 1, \bits{31 32 2E 09}, becomes \bits{09 31 32 2E}. Row 3 moves three cells right, which is the same as one cell left. The cells highlighted in part (a) move into column 0.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}\vspace{0pt}\centering
+\gridlabel{After InvShiftRows}\\[2pt]
+\stategrid{\hl{E9} & CB & 3D & AF}{\hl{09} & 31 & 32 & 2E}{\hl{89} & 07 & 7D & 2C}{\hl{72} & 5F & 94 & B5}
+\end{minipage}
+\step{c}{Look up column 0 in the inverse table.}
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Byte $a$ in column 0 & \bits{E9} & \bits{09} & \bits{89} & \bits{72}\\
+Row, column of Table R2 & E, 9 & 0, 9 & 8, 9 & 7, 2\\
+$S^{-1}(a)$ & \bits{EB} & \bits{40} & \bits{F2} & \bits{1E}\\\bottomrule
+\end{tabular}
+\end{center}
+Check: row \bits{E}, column \bits{B} of Table R1 gives $S(\bits{EB})=\bits{E9}$. Decryption undoes only what encryption applied, in reverse order. Round 10 skipped MixColumns, so there is no InvMixColumns step.
+\answer{Column 0 of the state before round 10 is \bits{EB 40 F2 1E}.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q4
+\topic{4}{Mix one column}{After ShiftRows in round 1 of the FIPS~197 example, column 1 of the state holds the four bytes below. MixColumns replaces them with four new bytes.}
+\begin{data}
+Input column, top to bottom: $a_0,a_1,a_2,a_3=$ \bits{E0 B4 52 AE}.
+\[\mixmatrix\]
+Each output byte is the XOR of four products. Here $\mathtt{01}\cdot a=a$ and $\mathtt{03}\cdot a=(\mathtt{02}\cdot a)\oplus a$. For $\mathtt{02}\cdot a=\mathrm{xtime}(a)$, shift $a$ left by one bit. If a 1 leaves the byte, XOR the result with \bits{1B}. This is reduction by $m(x)=x^8+x^4+x^3+x+1$, hex \bits{11B}.
+\end{data}
+\task{a}{For each input byte $a$, compute $\mathtt{02}\cdot a$ and $\mathtt{03}\cdot a$. Which of the four doublings need the reduction step?}
+\task{b}{Compute the four output bytes $d_0,d_1,d_2,d_3$. List the four products for each row before you XOR them.}
+\ifshowsolutions
+\solution
+\step{a}{Double each byte, then add the byte itself.}
+\begin{center}
+\begin{tabular}{@{}lllll@{}}\toprule
+$a$ & Bits & Shifted, 9 bits & $\mathtt{02}\cdot a$ & $\mathtt{03}\cdot a$\\\midrule
+\bits{E0} & \bits{1110 0000} & \bits{1 1100 0000} & \bits{C0} $\oplus$ \bits{1B} $=$ \bits{DB} & \bits{DB} $\oplus$ \bits{E0} $=$ \bits{3B}\\
+\bits{B4} & \bits{1011 0100} & \bits{1 0110 1000} & \bits{68} $\oplus$ \bits{1B} $=$ \bits{73} & \bits{73} $\oplus$ \bits{B4} $=$ \bits{C7}\\
+\bits{52} & \bits{0101 0010} & \bits{0 1010 0100} & \bits{A4} & \bits{A4} $\oplus$ \bits{52} $=$ \bits{F6}\\
+\bits{AE} & \bits{1010 1110} & \bits{1 0101 1100} & \bits{5C} $\oplus$ \bits{1B} $=$ \bits{47} & \bits{47} $\oplus$ \bits{AE} $=$ \bits{E9}\\\bottomrule
+\end{tabular}
+\end{center}
+The bytes \bits{E0}, \bits{B4} and \bits{AE} start with a 1. Their shifts leave the byte, so drop the ninth bit and XOR with \bits{1B}.
+\step{b}{Pick the products named by each matrix row.}
+\begin{center}
+\begin{tabular}{@{}lllll@{}}\toprule
+Output & Weights & Four products & Partial XORs & Byte\\\midrule
+$d_0$ & \bits{02 03 01 01} & \bits{DB} $\oplus$ \bits{C7} $\oplus$ \bits{52} $\oplus$ \bits{AE} & \bits{1C}, \bits{4E} & \bits{E0}\\
+$d_1$ & \bits{01 02 03 01} & \bits{E0} $\oplus$ \bits{73} $\oplus$ \bits{F6} $\oplus$ \bits{AE} & \bits{93}, \bits{65} & \bits{CB}\\
+$d_2$ & \bits{01 01 02 03} & \bits{E0} $\oplus$ \bits{B4} $\oplus$ \bits{A4} $\oplus$ \bits{E9} & \bits{54}, \bits{F0} & \bits{19}\\
+$d_3$ & \bits{03 01 01 02} & \bits{3B} $\oplus$ \bits{B4} $\oplus$ \bits{52} $\oplus$ \bits{47} & \bits{8F}, \bits{DD} & \bits{9A}\\\bottomrule
+\end{tabular}
+\end{center}
+\answer{MixColumns turns \bits{E0 B4 52 AE} into \bits{E0 CB 19 9A}.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q5
+\topic{5}{Derive the first round key}{The FIPS~197 example uses the key below. The sender and the receiver each derive the round keys from it with the AES-128 key schedule.}
+\begin{data}
+\begin{tabular}{@{}lcccc@{}}Key words & $w[0]$ & $w[1]$ & $w[2]$ & $w[3]$\\
+ & \bits{2B 7E 15 16} & \bits{28 AE D2 A6} & \bits{AB F7 15 88} & \bits{09 CF 4F 3C}\end{tabular}\par
+Round key $K_j$ is the four words $w[4j],\,w[4j+1],\,w[4j+2],\,w[4j+3]$. For $j=1,\ldots,10$:
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+1\quad Transform the last word & $t=\mathrm{SubWord}(\mathrm{RotWord}(w[4j-1]))\oplus\mathrm{Rcon}[j]$\\
+2\quad First new word & $w[4j]=w[4j-4]\oplus t$\\
+3\quad Three more words & $w[i]=w[i-4]\oplus w[i-1]$ for $i=4j+1,\,4j+2,\,4j+3$\\\bottomrule
+\end{tabular}
+\end{center}
+RotWord turns $[a_0,a_1,a_2,a_3]$ into $[a_1,a_2,a_3,a_0]$. SubWord applies the S-box (Table R1) to each of the four bytes. $\mathrm{Rcon}[j]$ is the word $[c_j,\bits{00},\bits{00},\bits{00}]$, with first bytes
+\begin{center}
+{\ttfamily\begin{tabular}{@{}l*{10}{c}@{}}\rmfamily $j$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\rmfamily $c_j$ & 01 & 02 & 04 & 08 & 10 & 20 & 40 & 80 & 1B & 36\end{tabular}}
+\end{center}
+\end{data}
+\task{a}{Compute $t$ for $j=1$. Show RotWord, SubWord and the XOR with $\mathrm{Rcon}[1]$ separately.}
+\task{b}{Compute $w[4]$, $w[5]$, $w[6]$ and $w[7]$, and write round key $K_1$.}
+\task{c}{Which word and which round constant does step 1 use for $K_2$? Compute $w[8]$.}
+\ifshowsolutions
+\newpage
+\continued{5}{Derive the first round key}
+\step{a}{Transform $w[3]$ in three steps.}
+RotWord moves the first byte of $w[3]=\bits{09 CF 4F 3C}$ to the end. SubWord then looks up each byte. For example, \bits{CF} is row \bits{C}, column \bits{F} of Table R1, which holds \bits{8A}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+$\mathrm{RotWord}(w[3])$ & \bits{CF 4F 3C 09}\\
+SubWord & \bits{8A 84 EB 01}\\
+$\oplus\ \mathrm{Rcon}[1]$ & \bits{01 00 00 00}\\\midrule
+$t$ & \bits{8B 84 EB 01}\\\bottomrule
+\end{tabular}
+\end{center}
+Only the first byte changes in the last step: $\bits{8A}\oplus\bits{01}=\bits{8B}$.
+\step{b}{Each new word is the word four places back XOR one more word.}
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+New word & Word four places back & XOR with & Result\\\midrule
+$w[4]$ & $w[0]=\bits{2B 7E 15 16}$ & $t=\bits{8B 84 EB 01}$ & \bits{A0 FA FE 17}\\
+$w[5]$ & $w[1]=\bits{28 AE D2 A6}$ & $w[4]=\bits{A0 FA FE 17}$ & \bits{88 54 2C B1}\\
+$w[6]$ & $w[2]=\bits{AB F7 15 88}$ & $w[5]=\bits{88 54 2C B1}$ & \bits{23 A3 39 39}\\
+$w[7]$ & $w[3]=\bits{09 CF 4F 3C}$ & $w[6]=\bits{23 A3 39 39}$ & \bits{2A 6C 76 05}\\\bottomrule
+\end{tabular}
+\end{center}
+Only $w[4]$ uses $t$. Each later word uses the word just computed.
+\step{c}{For $j=2$, transform $w[7]$ and use $\mathrm{Rcon}[2]$.}
+Step 1 now uses the last word of $K_1$, $w[4j-1]=w[7]$, and the constant $\mathrm{Rcon}[2]=\bits{02 00 00 00}$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+$\mathrm{RotWord}(w[7])$ & \bits{6C 76 05 2A}\\
+SubWord & \bits{50 38 6B E5}\\
+$\oplus\ \mathrm{Rcon}[2]$ & \bits{02 00 00 00}\\\midrule
+$t$ & \bits{52 38 6B E5}\\
+$w[8]=w[4]\oplus t$ & \bits{A0 FA FE 17} $\oplus$ \bits{52 38 6B E5} $=$ \bits{F2 C2 95 F2}\\\bottomrule
+\end{tabular}
+\end{center}
+\answer{$K_1=\bits{A0FAFE17 88542CB1 23A33939 2A6C7605}$, and the first word of $K_2$ is $w[8]=\bits{F2C295F2}$.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q6
+\topic{6}{Build one S-box entry from its inverse}{Each S-box entry comes from two fixed steps. First find the multiplicative inverse of the input byte, then apply an affine transformation to it. Construct the entry for the input \bits{0A}.}
+\begin{data}
+A byte is a polynomial with bit coefficients: bit $i$ is the coefficient of $x^i$. For example, $\bits{0A}=\bits{0000 1010}$ is $x^3+x$. Adding polynomials is XOR.\par
+Products are reduced by $m(x)=x^8+x^4+x^3+x+1$, hex \bits{11B}. The inverse of a byte $a$ is the byte $d$ with $a\cdot d=\bits{01}$.\par
+The affine step turns the inverse $d$ into the S-box entry
+\[S(a)=d\oplus R(d)\oplus R^2(d)\oplus R^3(d)\oplus R^4(d)\oplus\bits{63},\]
+where $R$ rotates a byte left by one bit, moving the leftmost bit to the right end, and $R^k$ applies $R$ $k$ times.
+\end{data}
+\task{a}{Divide $m(x)$ by $x^3+x$ using polynomial long division, with XOR in place of subtraction. Show each shifted copy of $x^3+x$ and each remainder. Read the quotient as a byte $d$, and explain why $d$ is the inverse of \bits{0A}.}
+\task{b}{Check that $\bits{0A}\cdot d=\bits{01}$ using xtime. Which byte is the inverse of $d$?}
+\task{c}{Apply the affine step to $d$ to find $S(\bits{0A})$. Compare your answer with row 0, column \bits{A} of Table R1.}
+\ifshowsolutions
+\newpage
+\continued{6}{Build one S-box entry from its inverse}
+\step{a}{Cancel the leading term of $m(x)$ until the degree drops below 3.}
+Each row multiplies $x^3+x$ by the power of $x$ that matches the leading term, then XORs.
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+Current polynomial & Leading-term match & Shifted divisor & Remainder after XOR\\\midrule
+\bits{11B} $=x^8+x^4+x^3+x+1$ & $x^{8-3}=x^5$ & \bits{140} $=x^8+x^6$ & \bits{05B} $=x^6+x^4+x^3+x+1$\\
+\bits{05B} & $x^{6-3}=x^3$ & \bits{050} $=x^6+x^4$ & \bits{00B} $=x^3+x+1$\\
+\bits{00B} & $x^{3-3}=1$ & \bits{00A} $=x^3+x$ & \bits{001} $=1$\\\bottomrule
+\end{tabular}
+\end{center}
+The remainder 1 has degree below 3, so the division stops. The three matches add to the quotient $x^5+x^3+1$:
+\[m(x)=(x^5+x^3+1)(x^3+x)+1.\]
+Add 1 to both sides. Since $1\oplus1=0$, this gives $(x^5+x^3+1)(x^3+x)=m(x)+1$. Reducing modulo $m(x)$ removes $m(x)$ and leaves 1, so the quotient is the inverse. Its bits from $x^7$ down to $x^0$ are \bits{0010 1001}, so $d=\bits{29}$.
+\step{b}{Write $\bits{0A}=\bits{08}\oplus\bits{02}$ and double 29 three times.}
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+$\bits{02}\cdot\bits{29}$ & \bits{0010 1001} shifts to \bits{0101 0010} & \bits{52}\\
+$\bits{04}\cdot\bits{29}$ & \bits{0101 0010} shifts to \bits{1010 0100} & \bits{A4}\\
+$\bits{08}\cdot\bits{29}$ & \bits{1010 0100} shifts to \bits{1 0100 1000}; $\bits{48}\oplus\bits{1B}$ & \bits{53}\\\bottomrule
+\end{tabular}
+\end{center}
+So $\bits{0A}\cdot\bits{29}=(\bits{08}\cdot\bits{29})\oplus(\bits{02}\cdot\bits{29})=\bits{53}\oplus\bits{52}=\bits{01}$. Read the same product the other way: \bits{0A} is the inverse of \bits{29}.
+\step{c}{Rotate $d=\bits{29}$ four times and XOR everything with \bits{63}.}
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Term & Bits & Hex & Running XOR\\\midrule
+$d$ & \bits{0010 1001} & \bits{29} & \bits{29}\\
+$R(d)$ & \bits{0101 0010} & \bits{52} & \bits{7B}\\
+$R^2(d)$ & \bits{1010 0100} & \bits{A4} & \bits{DF}\\
+$R^3(d)$ & \bits{0100 1001} & \bits{49} & \bits{96}\\
+$R^4(d)$ & \bits{1001 0010} & \bits{92} & \bits{04}\\
+Constant & \bits{0110 0011} & \bits{63} & \bits{67}\\\bottomrule
+\end{tabular}
+\end{center}
+In $R^3(d)$ the leftmost 1 of \bits{A4} wraps around to the right end. Table R1 has \bits{67} in row 0, column \bits{A}.
+\answer{The inverse of \bits{0A} is \bits{29}, and $S(\bits{0A})=\bits{67}$, matching the table.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q7
+\bonustopic{Follow one changed byte}{This bonus question is optional and will not be tested. Try it for fun if you would like a challenge. Two plaintexts differ in a single byte. Track where their states differ through round 1, then predict round 2 without computing it.}
+\begin{data}
+$P$ is the plaintext of Question 1, and $P'$ is the same except that input byte 5 is \bits{5B} instead of \bits{5A}. Both use the key of Question 1, so $K_0$ has byte 5 equal to \bits{AE}.\par
+For $P$, column 0 after ShiftRows in round 1 is \mbox{\bits{D4 BF 5D 30}}, and after MixColumns it is \mbox{\bits{04 66 81 E5}}.
+\[\mixmatrix\]
+MixColumns acts on differences: $\mathrm{MixColumns}(X)\oplus\mathrm{MixColumns}(Y)=\mathrm{MixColumns}(X\oplus Y)$. Its branch number is 5: for every nonzero column difference $\Delta$, $\mathrm{wt}(\Delta)+\mathrm{wt}(\mathrm{MixColumns}(\Delta))\ge5$, where wt counts nonzero bytes.
+\end{data}
+\task{a}{Find the row and column of the changed byte. Compute it after the initial AddRoundKey and after SubBytes, for both plaintexts, and the difference $\delta$ after SubBytes. Where does ShiftRows move it?}
+\task{b}{Use the input difference $(\bits{00},\delta,\bits{00},\bits{00})$ to find the output difference of MixColumns and the new mixed column for $P'$. Check its top byte directly with the matrix.}
+\task{c}{How many of the 16 state bytes differ at the end of round 1? Explain, without calculating round 2, why all 16 bytes differ at the end of round 2.}
+\ifshowsolutions
+\newpage
+\continued{7}{Follow one changed byte}
+\step{a}{Follow the byte through the first two operations.}
+Input byte 5 sits in row $5\bmod4=1$ and column $\lfloor5/4\rfloor=1$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & $P$ & $P'$ & Table R1 cell\\\midrule
+Input byte 5 & \bits{5A} & \bits{5B} & \\
+After XOR with \bits{AE} & \bits{F4} & \bits{F5} & \\
+After SubBytes & \bits{BF} & \bits{E6} & row F, columns 4 and 5\\\bottomrule
+\end{tabular}
+\end{center}
+The difference is $\delta=\bits{BF}\oplus\bits{E6}=\bits{1011 1111}\oplus\bits{1110 0110}=\bits{0101 1001}=\bits{59}$. ShiftRows moves row 1 one cell left, from column 1 to column 0. The two states now differ only in row 1 of column 0: \mbox{\bits{D4 BF 5D 30}} against \mbox{\bits{D4 E6 5D 30}}.
+\step{b}{Only the second matrix column meets the nonzero byte.}
+With input difference $(\bits{00},\bits{59},\bits{00},\bits{00})$, each output row multiplies \bits{59} by its second weight, which is \bits{03}, \bits{02}, \bits{01}, \bits{01} from top to bottom. Here $\bits{02}\cdot\bits{59}=\bits{B2}$, since \bits{0101 1001} shifts to \bits{1011 0010} without reduction, and $\bits{03}\cdot\bits{59}=\bits{B2}\oplus\bits{59}=\bits{EB}$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Row & 0 & 1 & 2 & 3\\\midrule
+Mixed column for $P$ & \bits{04} & \bits{66} & \bits{81} & \bits{E5}\\
+Output difference & \bits{EB} & \bits{B2} & \bits{59} & \bits{59}\\
+Mixed column for $P'$ & \bits{EF} & \bits{D4} & \bits{D8} & \bits{BC}\\\bottomrule
+\end{tabular}
+\end{center}
+Direct check of the top byte for $P'$: $\bits{02}\cdot\bits{D4}=\bits{B3}$ and $\bits{03}\cdot\bits{E6}=\bits{D7}\oplus\bits{E6}=\bits{31}$. Then $\bits{B3}\oplus\bits{31}\oplus\bits{5D}\oplus\bits{30}=\bits{EF}$, as predicted.
+\step{c}{Count the differences, then follow them into round 2.}
+Columns 1, 2 and 3 are identical for $P$ and $P'$ after round-1 MixColumns. AddRoundKey XORs the same $K_1$ into both states, so every difference survives and no new one appears. Four bytes differ at the end of round 1: all of column 0.
+
+In round 2, SubBytes maps different bytes to different bytes, because the S-box has an inverse. Exactly the four bytes of column 0 still differ. ShiftRows sends row $r$ of column 0 to column $(0-r)\bmod4$: rows 0, 1, 2 and 3 go to columns 0, 3, 2 and 1. Each column now has exactly one differing byte. By the branch number, a difference of weight 1 gives an output difference of weight at least 4, so all four bytes of every column differ after MixColumns. The final AddRoundKey keeps all 16 differences.
+\answer{After round 1, 4 bytes differ. After round 2, all 16 bytes differ.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Reference
+\pdfbookmark[1]{Reference tables}{ref}
+{\small\bfseries\color{teal}REFERENCE}\par
+{\raggedright\fontsize{24}{28}\selectfont\bfseries AES lookup tables\par}
+{\color{muted}The first hex digit of the input selects the row. The second selects the column. Table R1 gives $S(\bits{53})=\bits{ED}$, and Table R2 gives $S^{-1}(\bits{ED})=\bits{53}$.\par}
+\vspace{6pt}
+\textbf{Table R1. The S-box $S(a)$, used by SubBytes and SubWord}
+\begin{center}
+{\ttfamily\setlength{\tabcolsep}{3.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c|*{16}{c}@{}}
+ & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F}\\\hline
+\textbf{0} & 63 & 7C & 77 & 7B & F2 & 6B & 6F & C5 & 30 & 01 & 67 & 2B & FE & D7 & AB & 76\\
+\textbf{1} & CA & 82 & C9 & 7D & FA & 59 & 47 & F0 & AD & D4 & A2 & AF & 9C & A4 & 72 & C0\\
+\textbf{2} & B7 & FD & 93 & 26 & 36 & 3F & F7 & CC & 34 & A5 & E5 & F1 & 71 & D8 & 31 & 15\\
+\textbf{3} & 04 & C7 & 23 & C3 & 18 & 96 & 05 & 9A & 07 & 12 & 80 & E2 & EB & 27 & B2 & 75\\
+\textbf{4} & 09 & 83 & 2C & 1A & 1B & 6E & 5A & A0 & 52 & 3B & D6 & B3 & 29 & E3 & 2F & 84\\
+\textbf{5} & 53 & D1 & 00 & ED & 20 & FC & B1 & 5B & 6A & CB & BE & 39 & 4A & 4C & 58 & CF\\
+\textbf{6} & D0 & EF & AA & FB & 43 & 4D & 33 & 85 & 45 & F9 & 02 & 7F & 50 & 3C & 9F & A8\\
+\textbf{7} & 51 & A3 & 40 & 8F & 92 & 9D & 38 & F5 & BC & B6 & DA & 21 & 10 & FF & F3 & D2\\
+\textbf{8} & CD & 0C & 13 & EC & 5F & 97 & 44 & 17 & C4 & A7 & 7E & 3D & 64 & 5D & 19 & 73\\
+\textbf{9} & 60 & 81 & 4F & DC & 22 & 2A & 90 & 88 & 46 & EE & B8 & 14 & DE & 5E & 0B & DB\\
+\textbf{A} & E0 & 32 & 3A & 0A & 49 & 06 & 24 & 5C & C2 & D3 & AC & 62 & 91 & 95 & E4 & 79\\
+\textbf{B} & E7 & C8 & 37 & 6D & 8D & D5 & 4E & A9 & 6C & 56 & F4 & EA & 65 & 7A & AE & 08\\
+\textbf{C} & BA & 78 & 25 & 2E & 1C & A6 & B4 & C6 & E8 & DD & 74 & 1F & 4B & BD & 8B & 8A\\
+\textbf{D} & 70 & 3E & B5 & 66 & 48 & 03 & F6 & 0E & 61 & 35 & 57 & B9 & 86 & C1 & 1D & 9E\\
+\textbf{E} & E1 & F8 & 98 & 11 & 69 & D9 & 8E & 94 & 9B & 1E & 87 & E9 & CE & 55 & 28 & DF\\
+\textbf{F} & 8C & A1 & 89 & 0D & BF & E6 & 42 & 68 & 41 & 99 & 2D & 0F & B0 & 54 & BB & 16\\
+\end{tabular}}
+\end{center}
+\vspace{8pt}
+\textbf{Table R2. The inverse S-box $S^{-1}(a)$, used by InvSubBytes}
+\begin{center}
+{\ttfamily\setlength{\tabcolsep}{3.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}c|*{16}{c}@{}}
+ & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F}\\\hline
+\textbf{0} & 52 & 09 & 6A & D5 & 30 & 36 & A5 & 38 & BF & 40 & A3 & 9E & 81 & F3 & D7 & FB\\
+\textbf{1} & 7C & E3 & 39 & 82 & 9B & 2F & FF & 87 & 34 & 8E & 43 & 44 & C4 & DE & E9 & CB\\
+\textbf{2} & 54 & 7B & 94 & 32 & A6 & C2 & 23 & 3D & EE & 4C & 95 & 0B & 42 & FA & C3 & 4E\\
+\textbf{3} & 08 & 2E & A1 & 66 & 28 & D9 & 24 & B2 & 76 & 5B & A2 & 49 & 6D & 8B & D1 & 25\\
+\textbf{4} & 72 & F8 & F6 & 64 & 86 & 68 & 98 & 16 & D4 & A4 & 5C & CC & 5D & 65 & B6 & 92\\
+\textbf{5} & 6C & 70 & 48 & 50 & FD & ED & B9 & DA & 5E & 15 & 46 & 57 & A7 & 8D & 9D & 84\\
+\textbf{6} & 90 & D8 & AB & 00 & 8C & BC & D3 & 0A & F7 & E4 & 58 & 05 & B8 & B3 & 45 & 06\\
+\textbf{7} & D0 & 2C & 1E & 8F & CA & 3F & 0F & 02 & C1 & AF & BD & 03 & 01 & 13 & 8A & 6B\\
+\textbf{8} & 3A & 91 & 11 & 41 & 4F & 67 & DC & EA & 97 & F2 & CF & CE & F0 & B4 & E6 & 73\\
+\textbf{9} & 96 & AC & 74 & 22 & E7 & AD & 35 & 85 & E2 & F9 & 37 & E8 & 1C & 75 & DF & 6E\\
+\textbf{A} & 47 & F1 & 1A & 71 & 1D & 29 & C5 & 89 & 6F & B7 & 62 & 0E & AA & 18 & BE & 1B\\
+\textbf{B} & FC & 56 & 3E & 4B & C6 & D2 & 79 & 20 & 9A & DB & C0 & FE & 78 & CD & 5A & F4\\
+\textbf{C} & 1F & DD & A8 & 33 & 88 & 07 & C7 & 31 & B1 & 12 & 10 & 59 & 27 & 80 & EC & 5F\\
+\textbf{D} & 60 & 51 & 7F & A9 & 19 & B5 & 4A & 0D & 2D & E5 & 7A & 9F & 93 & C9 & 9C & EF\\
+\textbf{E} & A0 & E0 & 3B & 4D & AE & 2A & F5 & B0 & C8 & EB & BB & 3C & 83 & 53 & 99 & 61\\
+\textbf{F} & 17 & 2B & 04 & 7E & BA & 77 & D6 & 26 & E1 & 69 & 14 & 63 & 55 & 21 & 0C & 7D\\
+\end{tabular}}
+\end{center}
+\end{document}

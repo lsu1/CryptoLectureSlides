@@ -1,0 +1,96 @@
+{
+  "worked examples": {
+    "ok": true,
+    "detail": ""
+  },
+  "glyph coverage": {
+    "ok": true,
+    "detail": []
+  },
+  "page count": {
+    "ok": true,
+    "detail": "87 pages, 87 records"
+  },
+  "fonts embedded": {
+    "ok": true,
+    "detail": []
+  },
+  "text inside margins": {
+    "ok": true,
+    "detail": []
+  },
+  "minimum body size 12 pt": {
+    "ok": true,
+    "detail": []
+  },
+  "session plan": {
+    "ok": true,
+    "detail": [
+      {
+        "kind": "teaching",
+        "start": "0:00",
+        "minutes": 60,
+        "label": "Brute force and the meet-in-the-middle attack",
+        "slides": [
+          1,
+          25
+        ],
+        "raw_minutes": 58.0
+      },
+      {
+        "kind": "break",
+        "start": "1:00",
+        "minutes": 15,
+        "label": "Break 1",
+        "slides": [
+          26,
+          26
+        ]
+      },
+      {
+        "kind": "teaching",
+        "start": "1:15",
+        "minutes": 60,
+        "label": "Algebraic attacks and statistical attacks*",
+        "slides": [
+          27,
+          52
+        ],
+        "raw_minutes": 57.0
+      },
+      {
+        "kind": "break",
+        "start": "2:15",
+        "minutes": 15,
+        "label": "Break 2",
+        "slides": [
+          53,
+          53
+        ]
+      },
+      {
+        "kind": "teaching",
+        "start": "2:30",
+        "minutes": 60,
+        "label": "The birthday problem, the birthday attack and Pollard’s rho method",
+        "slides": [
+          54,
+          83
+        ],
+        "raw_minutes": 58.5
+      }
+    ]
+  },
+  "part estimates near 60 minutes": {
+    "ok": true,
+    "detail": [
+      58.0,
+      57.0,
+      58.5
+    ]
+  },
+  "layout issues": {
+    "ok": true,
+    "detail": ""
+  }
+}

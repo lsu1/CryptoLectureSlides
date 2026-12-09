@@ -192,7 +192,11 @@ table(['Checkpoint', 'Verified values'], [
     ['Toy S-box statistics', f'Δx = {hx(X.TOY_DIFF_IN, 1)} → Δy = {hx(X.TOY_DIFF_OUT, 1)} for 8 of 16 inputs '
      f'(row {X.TOY_DIFF_ROW}). Masks {hx(X.TOY_LIN_A, 1)} → {hx(X.TOY_LIN_B, 1)}: x₃ = y₃ ⊕ y₂ ⊕ y₁ ⊕ y₀ for '
      f'{X.TOY_LIN_COUNT} of 16 inputs, so the complement holds for {16 - X.TOY_LIN_COUNT}.'],
-    ['AES S-box', 'Largest difference count 4 of 256 (2⁻⁶); largest linear deviation 16 of 256 from 128 (0.5 ± 2⁻⁴).'],
+    ['AES S-box', 'Largest difference count 4 of 256 (2⁻⁶); largest linear deviation 16 of 256 from 128 (0.5 ± 2⁻⁴). '
+     'Slide example: Δx = 01, Δy = 1F holds for x = 00, 01, BC, BD (S(00) ⊕ S(01) = 63 ⊕ 7C = 1F).'],
+    ['One-round linear equation', 'c = S(p ⊕ k⁰) ⊕ k¹ with the toy S-box: k⁰₃ ⊕ k¹₃ ⊕ k¹₂ ⊕ k¹₁ ⊕ k¹₀ ⊕ 1 = '
+     'p₃ ⊕ c₃ ⊕ c₂ ⊕ c₁ ⊕ c₀ holds for exactly 14 of 16 plaintexts under each of the 256 keys. The toy approximation '
+     'is one of 4 that tie for the largest bias.'],
     ['DES characteristic (A3)', f'(14/64)² = {X.DES_CHAR_PROB:.4f}.'],
     ['Birthday values', ', '.join(f'Q = {q}: {100 * p:.1f}%' for q, p, _ in X.BIRTHDAY_ROWS if q in (10, 20, 23, 30, 50, 57))
      + f'. Four people: p′ = {X.FOUR_PEOPLE:.5f}. 23 people: 253 pairs, 253/365 = 0.693.'],
@@ -234,7 +238,11 @@ p('<b>Statistical attacks (not tested).</b> The 3-round DES characteristic is th
   'the appendix (A3 and A4) to make room for the algebraic example; the main slides still quote their headline '
   'figures. The 2⁴⁷ chosen plaintexts and 2⁴³ '
   'known plaintexts are the reference’s figures. The AES S-box values 2⁻⁶ and 0.5 ± 2⁻⁴ are recomputed from the '
-  'Lecture 03 S-box. The bound (2⁻⁶)²⁵ = 2⁻¹⁵⁰ combines the reference’s two facts, and its link to the MixColumns '
+  'Lecture 03 S-box; the slide shows how the 4/256 count is made. The key-recovery steps on the right-pair slide '
+  '(guess last-round key bits, undo the round, count) spell out the reference’s one-line statement. The one-round '
+  'example of a linear equation is new: it is exact for the toy cipher, while the many-round bias rule (the '
+  'piling-up lemma) assumes the S-box approximations are independent, and the 2⁻⁷⁶ AES figure is the resulting '
+  'bound, not a measured bias. The bound (2⁻⁶)²⁵ = 2⁻¹⁵⁰ combines the reference’s two facts, and its link to the MixColumns '
   'branch number appears in the notes only. The 1/x² ≈ 2,800 pairs for the 5-round approximation is an '
   'order-of-magnitude illustration of the reference’s 1/x² rule.')
 p('<b>Birthday approximation.</b> The exact values match the reference’s table. Appendix '

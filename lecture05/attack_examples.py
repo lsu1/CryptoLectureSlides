@@ -296,6 +296,25 @@ def aes_sbox_extremes():
     return dmax, lmax
 
 
+AES_DIFF_EXAMPLE = (0x01, 0x1F, [x for x in range(256) if AES_SBOX[x] ^ AES_SBOX[x ^ 0x01] == 0x1F])
+TOY_LIN_BEST = [(a, b) for a in range(1, 16) for b in range(1, 16) if abs(lat_count(S, a, b, 16) - 8) == TOY_LIN[0]]
+
+
+def parity(v):
+    return bin(v).count('1') & 1
+
+
+def one_round_linear_counts():
+    """c = S(p xor k0) xor k1: how many of the 16 plaintexts satisfy
+    k0_3 + k1_3 + k1_2 + k1_1 + k1_0 + 1 = p_3 + c_3 + c_2 + c_1 + c_0, for each of the 256 keys."""
+    counts = set()
+    for k0 in range(16):
+        for k1 in range(16):
+            left = (k0 >> 3 & 1) ^ parity(k1) ^ 1
+            counts.add(sum(left == ((p >> 3 & 1) ^ parity(S[p ^ k0] ^ k1)) for p in range(16)))
+    return counts
+
+
 DES_CHARACTERISTIC = [  # from the reference deck's figure (Biham and Shamir's 3-round characteristic)
     ('Plaintext difference', '00808200 60000000', ''),
     ('Round 1: F input 60000000', 'F output 00808200', '14/64'),
@@ -416,12 +435,17 @@ def verify():
     assert gf2_rank([eq[0] for eq in ALG_SYSTEM]) == 6 and ALG_SOLUTIONS == [alg_values(ALG_KEY)]
     assert max(TWO_PAIR_RANKS) == 5          # two pairs never determine all six unknowns
     assert [round(math.log2(n), 1) for _, n in DEGREE_ROWS] == [7.0, 13.0, 23.4, 40.5, 54.6]
+    assert DEGREE_ROWS[1][1] == math.comb(128, 1) + math.comb(128, 2) == 128 + 8128
     # statistical
     assert TOY_DIFF_MAX == 8 and TOY_DIFF_OUT == 0x2 and TOY_DIFF_ROW[TOY_DIFF_OUT] == 8
     assert sum(TOY_DIFF_ROW) == 16 and len(TOY_DIFF_PAIRS) == 8
     assert abs(TOY_LIN_COUNT - 8) == 6
     dmax, lmax = aes_sbox_extremes()
     assert dmax == 4 and lmax == 16          # 4/256 = 2^-6 and 0.5 +- 16/256 = 0.5 +- 2^-4
+    assert AES_DIFF_EXAMPLE[2] == [0x00, 0x01, 0xBC, 0xBD] and AES_SBOX[0] == 0x63 and AES_SBOX[1] == 0x7C
+    assert (TOY_LIN_A, TOY_LIN_B, TOY_LIN_COUNT) == (8, 15, 2) and len(TOY_LIN_BEST) == 4
+    assert one_round_linear_counts() == {14}           # holds for 14 of 16 plaintexts under every key
+    assert 2 * (3 / 8) ** 2 == 9 / 32 and 24 - 4 * 25 == -76
     assert 25 * 6 == 150
     # birthday
     assert FIRST_HALF == 23 and FIRST_99 == 57 and PAIRS_23 == 253

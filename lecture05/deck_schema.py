@@ -23,3 +23,4 @@ def T(headers, rows, widths=None, mono=(), hi=()):
 def Two(left, right, ratio=.5): return ('two', left, right, ratio)
 def D(name, **options): return ('diagram', name, options)
 def Space(points): return ('space', points)
+def Note(text): return ('note', text)  # small print, 14 pt, muted

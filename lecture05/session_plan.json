@@ -27,9 +27,9 @@
     "label": "Algebraic attacks and statistical attacks*",
     "slides": [
       27,
-      55
+      56
     ],
-    "raw_minutes": 60.0
+    "raw_minutes": 60.5
   },
   {
     "kind": "break",
@@ -37,8 +37,8 @@
     "minutes": 15,
     "label": "Break 2",
     "slides": [
-      56,
-      56
+      57,
+      57
     ]
   },
   {
@@ -47,8 +47,8 @@
     "minutes": 60,
     "label": "The birthday problem, the birthday attack and Pollard’s rho method",
     "slides": [
-      57,
-      86
+      58,
+      87
     ],
     "raw_minutes": 58.5
   }

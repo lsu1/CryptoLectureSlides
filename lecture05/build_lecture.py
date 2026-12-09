@@ -134,6 +134,8 @@ def drawblocks(c, blocks, x, y, w, number):
             y -= draw_diagram(c, b[1], b[2], x, y, w) + 12
         elif typ == 'space':
             y -= b[1]
+        elif typ == 'note':
+            y = para(c, b[1], x, y, w, 14, MUTED) - 10
         else:
             raise ValueError(typ)
         layout.append(dict(slide=number, type=typ, top=start, bottom=y + 13))

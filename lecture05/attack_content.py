@@ -8,7 +8,7 @@ attacks are marked * and are not tested, as in the reference.
 from copy import deepcopy
 import math
 
-from deck_schema import slide, P, B, C, M, T, Two, D
+from deck_schema import Note, slide, P, B, C, M, T, Two, D
 import attack_examples as X
 from attack_examples import h
 
@@ -469,7 +469,8 @@ algebraic = [
           '128 key bits had equations using every monomial up to degree d:'),
         T(['Degree d', 'Monomials N (unknowns)', 'Solving time (N to the 2.37)', 'Versus 2¹²⁸'], DEGREE_TABLE,
           [120, 320, 270, 146], hi=((5, 2), (5, 3))),
-        P('Our toy had 3 key bits and degree 2: only 6 monomials.')],
+        Note('How N is counted: a degree-i monomial picks i of the 128 key bits, so N = C(128, 1) + C(128, 2) + … + '
+             'C(128, d). For d\u00a0=\u00a02: N\u00a0=\u00a0128 + (128 × 127)/2 = 128 + 8,128 = 8,256. (Our toy: C(3,\u00a01) + C(3,\u00a02) = 6.)')],
         section='ALGEBRAIC ATTACKS', mode='Algebraic',
         take='The number of monomials explodes with the degree: high degree and dense equations are the defence.',
         minutes=2, notes='A strong cipher must push N so high that the linear system costs more than brute force. This '
@@ -523,14 +524,21 @@ statistical = [
     s('From one S-box to the whole cipher', [
         M(r'\Delta P\to\Delta_1\to\Delta_2\to\Delta_3\to\cdots\to\Delta_{r-1}\to\Delta C\qquad'
           r'\text{with probability }p>2^{-n}'),
-        B('Suppose a difference propagates through the rounds in this way. A pair that follows the path is a right pair.'),
-        B('After observing about 1/p ciphertext pairs, we expect to find about one right pair with Cᵢ ⊕ Cᵢ′ = ΔC.'),
-        B('For a right pair we know the differences inside the cipher, so we can attack the first and the last rounds to '
-          'recover key bits.')],
+        B('A right pair follows the path. The key cancels from a difference, (x ⊕ k) ⊕ (x′ ⊕ k) = x ⊕ x′, so for a '
+          'right pair we know every difference inside the cipher, but not the values.'),
+        B('About 1/p chosen pairs give one right pair. Its difference entering the last round is Δᵣ₋₁.'),
+        C('RECOVER LAST-ROUND KEY BITS',
+          '1. Guess the key bits entering the active last-round S-boxes\n'
+          '2. Undo the last round on both ciphertexts C and C′\n'
+          '3. Keep the guess that most often gives the difference Δᵣ₋₁', 17)],
         section='STATISTICAL ATTACKS · NOT TESTED', mode='Statistical*',
-        take='The more likely the path, the fewer chosen plaintexts the attack needs.', minutes=2.5,
+        take='Right pairs all vote for the correct guess; wrong pairs scatter. The first round works the same way from the plaintexts.',
+        minutes=3,
         notes='The probability of a multi-round path is roughly the product of the S-box probabilities along it. That is '
-              'why both the S-box and the number of S-boxes matter.'),
+              'why both the S-box and the number of S-boxes matter. Only the key bits entering the active S-boxes are '
+              'guessed, for example 6 bits per DES S-box, so the search is small. We do not know which pairs are right; '
+              'counting handles that, because right pairs always vote for the correct guess and wrong pairs spread their '
+              'votes. The same test with a guessed first-round key starts from the plaintexts and checks for Δ₁.'),
     s('Example: a 3-round DES characteristic', [
         T(['Step', 'Difference', 'Probability'], [[a, b, c] for a, b, c in X.DES_CHARACTERISTIC], [330, 356, 170],
           mono=(1,)),
@@ -548,7 +556,11 @@ statistical = [
         T(['Defence', 'In AES'], [
             ['Strong S-box: a small maximal differential probability', '4/256 = 2⁻⁶ (the toy S-box: 8/16 = 2⁻¹)'],
             ['Diffusion: force the difference through many S-boxes', 'ShiftRows + MixColumns: at least 25 S-boxes in 4 '
-             'rounds']], [430, 426])],
+             'rounds']], [430, 426]),
+        Note('Where 4/256 comes from: using the AES S-box of Lecture 03, for each input difference Δx and output '
+             'difference Δy count the inputs x (of 256) with S(x) ⊕ S(x ⊕ Δx) = Δy. The largest count, over all '
+             'Δx ≠ 0 and all Δy, is 4. Example: Δx\u00a0=\u00a001, Δy\u00a0=\u00a01F holds for x = 00, 01, BC, BD, since '
+             'S(00) ⊕ S(01) = 63 ⊕ 7C = 1F.')],
         section='STATISTICAL ATTACKS · NOT TESTED', mode='Statistical*',
         take='So every 4-round AES path has probability at most (2⁻⁶)²⁵ = 2⁻¹⁵⁰.', minutes=3,
         notes='The AES maximum 4/256 is computed from the Lecture 03 S-box in attack_examples.py. The 25 S-boxes come from '
@@ -577,8 +589,28 @@ statistical = [
           '0.5 ± 2⁻⁴.')],
         section='STATISTICAL ATTACKS · NOT TESTED', mode='Statistical*',
         take='The toy S-box has a huge bias of 0.375; the AES S-box keeps every bias within 2⁻⁴.', minutes=3,
-        notes=f'This is the strongest approximation of the toy S-box: input mask {h(X.TOY_LIN_A, 1)}, output mask '
-              f'{h(X.TOY_LIN_B, 1)}. The AES bound, at most 16 of 256 away from 128, is computed in attack_examples.py.'),
+        notes=f'This is one of the four strongest approximations of the toy S-box (each holds for 2 or 14 of the 16 '
+              f'inputs): input mask {h(X.TOY_LIN_A, 1)}, output mask {h(X.TOY_LIN_B, 1)}. The attacker would search all '
+              f'15 × 15 choices of input and output bits. The S-box values are those of Lecture 02. The AES bound, at '
+              f'most 16 of 256 away from 128, is computed in attack_examples.py.'),
+    s('From the S-box to a cipher equation', [
+        P('Put the toy S-box in a one-round cipher with two 4-bit keys:'),
+        M(r'c=S(p\oplus k^0)\oplus k^1,\qquad x=p\oplus k^0,\qquad y=c\oplus k^1'),
+        C('THREE STEPS · THE S-BOX STEP IS FROM THE PREVIOUS SLIDE',
+          '1. S-box       x₃ ⊕ y₃ ⊕ y₂ ⊕ y₁ ⊕ y₀ = 1     (14 of 16 inputs)\n'
+          '2. Substitute  (p₃ ⊕ k⁰₃) ⊕ (c₃ ⊕ k¹₃) ⊕ (c₂ ⊕ k¹₂) ⊕ (c₁ ⊕ k¹₁) ⊕ (c₀ ⊕ k¹₀) = 1\n'
+          '3. Sort        k⁰₃ ⊕ k¹₃ ⊕ k¹₂ ⊕ k¹₁ ⊕ k¹₀ ⊕ 1 = p₃ ⊕ c₃ ⊕ c₂ ⊕ c₁ ⊕ c₀', 16),
+        P('Key bits on the left, known bits on the right: probability 14/16 = 0.5 + 3/8, under every one of the 256 '
+          'keys. The key bits separate because the key is only ever XORed in.'),
+        Note('Over many rounds, intermediate bits cancel (z ⊕ z = 0) and the biases multiply: m S-boxes give '
+             '2ᵐ⁻¹ x₁x₂⋯xₘ. For AES, 25 S-boxes with bias at most 2⁻⁴ give at most 2²⁴ × 2⁻¹⁰⁰ = 2⁻⁷⁶, so 1/x² ≈ 2¹⁵².')],
+        section='STATISTICAL ATTACKS · NOT TESTED', mode='Statistical*',
+        take='Approximate each S-box and let the XORs do the rest: the key bits collect on one side.', minutes=2,
+        notes='Check step 2 against the slide before: x₃ = p₃ ⊕ k⁰₃ and yᵢ = cᵢ ⊕ k¹ᵢ. In GF(2), moving a term to the '
+              'other side is the same as XORing it onto both sides. The bias rule (the piling-up lemma) treats the S-box '
+              'approximations as independent, which is an assumption. Two toy S-boxes would give 2 × (3/8)² = 9/32. '
+              '2¹⁵² pairs is more than brute force needs. attack_examples.py checks that the equation '
+              'holds for exactly 14 of the 16 plaintexts under each of the 256 keys.'),
     s('Example: linear cryptanalysis of DES', [
         P('A 5-round DES linear approximation, holding with probability p = 0.519:'),
         C('PH, PL, CH, CL: LEFT AND RIGHT HALVES OF P AND C · Kᵢ: ROUND KEY i · BIT POSITIONS IN BRACKETS',
@@ -904,8 +936,10 @@ PART2_MINUTES = {
     'Brute force finds the solution': 2, 'Solve the linear system modulo 17': 3,
     'Exercise: check the other three equations': 1.5, 'Solution: check the other three equations': 1,
     'A cipher is a system of equations': 2, 'Exercise: add 3 + 2 with the equations': 1.5,
-    'Solution: add 3 + 2 with the equations': 1, 'Two powerful statistical attacks': 1.5,
-    'Linear cryptanalysis: approximate with XOR': 2.5,
+    'Solution: add 3 + 2 with the equations': 1,
+    'Linear cryptanalysis: approximate with XOR': 2.5, 'Two powerful statistical attacks': 1,
+    'A difference through one toy S-box': 2.5, 'A linear approximation of the toy S-box': 2.5,
+    'Attacks on block ciphers: summary': 1.5,
 }
 for item in algebraic + statistical:
     item['minutes'] = PART2_MINUTES.get(item['title'], item['minutes'])

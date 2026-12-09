@@ -672,11 +672,15 @@ birthday = [
         B('For each pair, the probability that their birthdays are the same is 1/365.'),
         B('The expected number of matching pairs is 253/365 ≈ 0.693, so even 23 people make a shared birthday '
           'reasonably likely.'),
-        B('0.693 is not the probability of at least one match: the pair events overlap and are not independent. If '
-          'A = B and B ≠ C, then A ≠ C with probability 1.')],
+        B(f'0.693 is an average count, not a probability: some groups have two or more matching pairs. The probability '
+          f'of at least one match is {X.birthday(23):.3f} (computed on the next slides).')],
         section='BIRTHDAY PROBLEM', mode='Birthday', take='The number of pairs grows like n², which is why matches come early.',
         minutes=3, notes='The expected-count argument is the same one used for brute force and the meet-in-the-middle '
-                         'attack. For the exact probability we need a different calculation.'),
+                         'attack. For the exact probability we need a different calculation. A group with two matching '
+                         'pairs adds 2 to the average but counts only once in the probability, so the average is larger. '
+                         'If asked about dependence: the pair events are not independent (if A = B and B ≠ C, then A ≠ C '
+                         'with probability 1), but treating them as independent still gives 1 − (364/365)²⁵³ ≈ 0.500, '
+                         'close to the exact value.'),
     s('Compute the probability that all birthdays differ', [
         P('It is easier to compute the probability p′ that all n birthdays are distinct. Then p = 1 − p′.'),
         T(['People', 'The newest person must avoid', 'p′, all birthdays distinct'], [

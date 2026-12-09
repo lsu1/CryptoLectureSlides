@@ -449,6 +449,7 @@ def verify():
     assert 25 * 6 == 150
     # birthday
     assert FIRST_HALF == 23 and FIRST_99 == 57 and PAIRS_23 == 253
+    assert round(birthday(23), 3) == 0.507 and abs(1 - (364 / 365) ** 253 - 0.500) < 0.001
     assert abs(PAIRS_23 / 365 - 0.693) < 0.001
     assert [round(100 * birthday(q), 1) for q in (10, 20, 23, 30, 50, 57)] == [11.7, 41.1, 50.7, 70.6, 97.0, 99.0]
     assert abs(HALF_FACTOR - 1.18) < 0.005 and abs(q_for(0.5, 365) - 22.49) < 0.01

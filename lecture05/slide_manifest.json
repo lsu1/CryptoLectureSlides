@@ -713,7 +713,7 @@
     "sub": "",
     "take": "The number of pairs grows like n², which is why matches come early.",
     "kind": "normal",
-    "notes": "The expected-count argument is the same one used for brute force and the meet-in-the-middle attack. For the exact probability we need a different calculation.",
+    "notes": "The expected-count argument is the same one used for brute force and the meet-in-the-middle attack. For the exact probability we need a different calculation. A group with two matching pairs adds 2 to the average but counts only once in the probability, so the average is larger. If asked about dependence: the pair events are not independent (if A = B and B ≠ C, then A ≠ C with probability 1), but treating them as independent still gives 1 − (364/365)²⁵³ ≈ 0.500, close to the exact value.",
     "minutes": 2.5641025641025643,
     "source": "",
     "mode": "Birthday",

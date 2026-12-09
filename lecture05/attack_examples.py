@@ -181,6 +181,78 @@ def gf2_monomials(variables, degree):
     return sum(math.comb(variables, i) for i in range(1, degree + 1))
 
 
+# ------------------------------------------------------------ toy algebraic attack
+# A 3-bit cipher c = S3(p XOR k) XOR k with a degree-2 S-box. Bits are written x2 x1 x0 (x2 leftmost).
+S3 = [0, 3, 6, 1, 5, 4, 2, 7]       # y0 = x0+x2+x1x2, y1 = x1+x0+x2x0, y2 = x2+x1+x0x1 over GF(2)
+ALG_KEY = 0b110
+ALG_PLAINTEXTS = [0b000, 0b001, 0b111]
+
+
+def bit(v, i):
+    return (v >> i) & 1
+
+
+def s3_anf(x):
+    x0, x1, x2 = bit(x, 0), bit(x, 1), bit(x, 2)
+    return (x0 ^ x2 ^ (x1 & x2)) | (x1 ^ x0 ^ (x2 & x0)) << 1 | (x2 ^ x1 ^ (x0 & x1)) << 2
+
+
+def alg_encrypt(k, p):
+    return S3[p ^ k] ^ k
+
+
+ALG_PAIRS = [(p, alg_encrypt(ALG_KEY, p)) for p in ALG_PLAINTEXTS]
+# Unknowns in order: k0, k1, k2, u = k0k1, v = k0k2, w = k1k2.
+UNKNOWNS = ['k₀', 'k₁', 'k₂', 'u', 'v', 'w']
+
+
+def alg_equations(p, c):
+    """The three linear equations (coefficients over the unknowns, right-hand side) from one known pair."""
+    p0, p1, p2 = bit(p, 0), bit(p, 1), bit(p, 2)
+    c0, c1, c2 = bit(c, 0), bit(c, 1), bit(c, 2)
+    return [  # c_i = S_i(p XOR k) XOR k_i, expanded; the k_i from the last XOR cancels
+        ((0, p2, 1 ^ p1, 0, 0, 1), c0 ^ p0 ^ p2 ^ (p1 & p2)),
+        ((1 ^ p2, 0, p0, 0, 1, 0), c1 ^ p1 ^ p0 ^ (p0 & p2)),
+        ((p1, 1 ^ p0, 0, 1, 0, 0), c2 ^ p2 ^ p1 ^ (p0 & p1)),
+    ]
+
+
+ALG_SYSTEM = [eq for p, c in ALG_PAIRS for eq in alg_equations(p, c)]
+
+
+def gf2_rank(rows):
+    rows = [list(r) for r in rows]; rank = 0
+    for col in range(len(rows[0])):
+        piv = next((i for i in range(rank, len(rows)) if rows[i][col]), None)
+        if piv is None:
+            continue
+        rows[rank], rows[piv] = rows[piv], rows[rank]
+        for i in range(len(rows)):
+            if i != rank and rows[i][col]:
+                rows[i] = [a ^ b for a, b in zip(rows[i], rows[rank])]
+        rank += 1
+    return rank
+
+
+def alg_values(k):
+    k0, k1, k2 = bit(k, 0), bit(k, 1), bit(k, 2)
+    return (k0, k1, k2, k0 & k1, k0 & k2, k1 & k2)
+
+
+def eq_text(coef, rhs):
+    terms = [n for n, a in zip(UNKNOWNS, coef) if a]
+    return ' ⊕ '.join(terms) + f' = {rhs}'
+
+
+ALG_SOLUTIONS = [v for v in itertools.product((0, 1), repeat=6)
+                 if all(sum(a & b for a, b in zip(coef, v)) % 2 == rhs for coef, rhs in ALG_SYSTEM)]
+TWO_PAIR_RANKS = sorted({gf2_rank([eq[0] for a in pair for eq in alg_equations(a, alg_encrypt(ALG_KEY, a))])
+                         for pair in itertools.combinations(range(8), 2)})
+
+
+DEGREE_ROWS = [(d, gf2_monomials(128, d)) for d in (1, 2, 4, 8, 12)]
+
+
 # ---------------------------------------------------------------- statistical attacks
 def ddt(box, size):
     table = [[0] * size for _ in range(size)]
@@ -335,6 +407,15 @@ def verify():
             d2, d1, d0 = adder(a >> 1, a & 1, b >> 1, b & 1)
             assert 4 * d2 + 2 * d1 + d0 == a + b
     assert ADDER_EXAMPLE['bits'] == (1, 0, 1)
+    assert all(S3[x] == s3_anf(x) for x in range(8)) and sorted(S3) == list(range(8))
+    for k in range(8):                       # the expanded equations hold for every key and plaintext
+        for p in range(8):
+            for coef, rhs in alg_equations(p, alg_encrypt(k, p)):
+                assert sum(a & b for a, b in zip(coef, alg_values(k))) % 2 == rhs
+    assert ALG_PAIRS == [(0b000, 0b100), (0b001, 0b001), (0b111, 0b101)]
+    assert gf2_rank([eq[0] for eq in ALG_SYSTEM]) == 6 and ALG_SOLUTIONS == [alg_values(ALG_KEY)]
+    assert max(TWO_PAIR_RANKS) == 5          # two pairs never determine all six unknowns
+    assert [round(math.log2(n), 1) for _, n in DEGREE_ROWS] == [7.0, 13.0, 23.4, 40.5, 54.6]
     # statistical
     assert TOY_DIFF_MAX == 8 and TOY_DIFF_OUT == 0x2 and TOY_DIFF_ROW[TOY_DIFF_OUT] == 8
     assert sum(TOY_DIFF_ROW) == 16 and len(TOY_DIFF_PAIRS) == 8
@@ -369,6 +450,8 @@ def summary():
         mitm_candidates=[(h(a, 1), h(b, 1)) for a, b in CANDIDATES], mitm_survivors=[(h(a, 1), h(b, 1)) for a, b in SURVIVORS],
         pairs_needed={name: pairs_needed(k, n) for name, k, n in CIPHERS},
         algebraic=dict(solution=BRUTE_SOLUTIONS_5, z=Z, hand=HAND),
+        toy_algebraic=dict(sbox=S3, key=format(ALG_KEY, '03b'), pairs=[(format(p, '03b'), format(c, '03b')) for p, c in ALG_PAIRS],
+                           equations=[eq_text(c, r) for c, r in ALG_SYSTEM]),
         toy_differential=dict(input=h(TOY_DIFF_IN, 1), output=h(TOY_DIFF_OUT, 1), count=TOY_DIFF_ROW[TOY_DIFF_OUT],
                               row=TOY_DIFF_ROW),
         toy_linear=dict(input_mask=h(TOY_LIN_A, 1), output_mask=h(TOY_LIN_B, 1), count=TOY_LIN_COUNT),

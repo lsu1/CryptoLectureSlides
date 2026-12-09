@@ -102,8 +102,7 @@ teaching = sum(r['minutes'] for r in SESSION_PLAN if r['kind'] == 'teaching')
 breaks = [r for r in SESSION_PLAN if r['kind'] == 'break']
 raw = [r['raw_minutes'] for r in SESSION_PLAN if r['kind'] == 'teaching']
 OPTIONAL = ['The same counts at toy size', 'Exercise: count the attack in general', 'Solution: count the attack in general',
-            'Example: a 3-round DES characteristic', 'Example: linear cryptanalysis of DES', 'Exercise: four people',
-            'Solution: four people']
+            'Exercise: four people', 'Solution: four people']
 saved = sum(slides[at(t) - 1]['minutes'] for t in OPTIONAL)
 SECTION_NAMES = {'POLLARD’S RHO': 'Pollard’s rho method', 'STATISTICAL ATTACKS · NOT TESTED': 'Statistical attacks* · not tested'}
 
@@ -124,11 +123,14 @@ h('Teaching approach')
 p('The lecture combines the two supplied reference decks. Part 1 measures brute force and the meet-in-the-middle '
   'attack with one counting rule: the expected number of wrong keys is the number of wrong keys times the chance '
   'that one passes. Part 2 writes a cipher as equations, solves the reference’s overdetermined system by '
-  'linearization, and then motivates S-box and diffusion design with the statistical attacks. As in the reference, '
+  'linearization, breaks a 3-bit toy cipher the same way over GF(2), counts how the monomials grow with the degree, '
+  'and then motivates S-box and diffusion design with the statistical attacks. As in the reference, '
   'the statistical attacks are marked with an asterisk and are not tested. Part 3 derives the birthday bound and '
   'uses it to find collisions, first directly and then with Pollard’s rho method.')
-p('Three small examples carry the numbers. The toy cipher T, built from the Lecture 02 S-box, is a stand-in for DES '
-  'and Double DES. The reference’s five equations modulo 17 have the single solution (5, 7). The function '
+p('Four small examples carry the numbers. The toy cipher T, built from the Lecture 02 S-box, is a stand-in for DES '
+  'and Double DES. The reference’s five equations modulo 17 have the single solution (5, 7). The 3-bit cipher '
+  'c = S(p ⊕ k) ⊕ k, with a degree-2 S-box, gives nine GF(2) equations from three known pairs; linearized over six '
+  'unknowns they give the key 110. The function '
   'g(x) = S(x) ⊕ x is a 4-bit analogue of the reference’s AES-128(a, x) ⊕ x, small enough to trace by hand. Its '
   'collision g(2) = g(7) = F is found twice: by the direct attack, and by the tortoise and the hare.')
 h('Pacing')
@@ -160,13 +162,16 @@ table(['Reference pages', 'Topic', 'Slides in this deck'], [
     ['L8: 5–10', 'Brute force on DES and AES-256; one pair versus two', secs('BRUTE FORCE')],
     ['L8: 11–17', 'Meet in the middle on Double DES: tables, sorting, counts, cost', secs('MEET IN THE MIDDLE')],
     ['L8: 18–25', 'Algebraic equations, linearization, GF(2), the adder, defences', secs('ALGEBRAIC ATTACKS')],
-    ['L8: 26–38', 'Statistical attacks* (not tested): differential, linear; summary', secs('STATISTICAL ATTACKS · NOT TESTED')],
+    ['L8: 26–38', 'Statistical attacks* (not tested): differential, linear; summary',
+     secs('STATISTICAL ATTACKS · NOT TESTED') + f', appendix {at("A3 / Example: a 3-round DES characteristic")}–'
+     f'{at("A4 / Example: linear cryptanalysis of DES")}'],
     ['L9: 1–12', 'Cover, outline, reading; the birthday problem and its approximation',
-     secs('BIRTHDAY PROBLEM') + f', appendix {at("A3 / How close is the approximation?")}'],
+     secs('BIRTHDAY PROBLEM') + f', appendix {at("A5 / How close is the approximation?")}'],
     ['L9: 13–18', 'The birthday attack, its cost, the memory problem', secs('BIRTHDAY ATTACK')],
     ['L9: 19–25', 'The tortoise-and-hare algorithm and Pollard’s rho method', secs('POLLARD’S RHO')],
     ['L9: 26', 'Summary', secs('SUMMARY')]], [80, 270, 149])
 p('No topic outside the two references has been added. The additions are worked numbers, the toy cipher T, the '
+  '3-bit algebraic example, the monomial count behind the reference’s “high degree, many monomials” defence, the '
   'function g, seven exercises and the appendix pages, all generated and checked by attack_examples.py.', 'small')
 h('Worked checkpoints')
 cand = ', '.join(f'({hx(a, 1)}, {hx(b, 1)})' for a, b in X.CANDIDATES)
@@ -179,11 +184,16 @@ table(['Checkpoint', 'Verified values'], [
     ['Linearization mod 17', f'z = {X.Z}: z₄ = 5 from (9) − (7); z₂ − z₅ ≡ {X.HAND["a"]}, z₂ + 4z₅ ≡ {X.HAND["b"]}, '
      f'5z₅ ≡ 1, z₅ = 7. (x, y) = (5, 7) is the only solution of all five equations.'],
     ['GF(2) adder', '3 + 2: D₂D₁D₀ = 101. All 16 inputs checked.'],
+    ['Toy algebraic attack', f'S = {" ".join(format(v, "03b") for v in X.S3)}; key 110; pairs '
+     + ', '.join(f'({p_:03b}, {c_:03b})' for p_, c_ in X.ALG_PAIRS) + '. The nine equations have rank 6 and the single '
+     'solution k₀ = 0, k₁ = 1, k₂ = 1 with u = 0, v = 0, w = 1. The expanded equations hold for all 64 key–plaintext '
+     f'combinations; any two pairs give rank {max(X.TWO_PAIR_RANKS)} at most.'],
+    ['Monomial count', 'Sum of C(128, i) for 1 ≤ i ≤ d: ' + ', '.join(f'd = {d}: {n:,}' for d, n in X.DEGREE_ROWS) + '.'],
     ['Toy S-box statistics', f'Δx = {hx(X.TOY_DIFF_IN, 1)} → Δy = {hx(X.TOY_DIFF_OUT, 1)} for 8 of 16 inputs '
      f'(row {X.TOY_DIFF_ROW}). Masks {hx(X.TOY_LIN_A, 1)} → {hx(X.TOY_LIN_B, 1)}: x₃ = y₃ ⊕ y₂ ⊕ y₁ ⊕ y₀ for '
      f'{X.TOY_LIN_COUNT} of 16 inputs, so the complement holds for {16 - X.TOY_LIN_COUNT}.'],
     ['AES S-box', 'Largest difference count 4 of 256 (2⁻⁶); largest linear deviation 16 of 256 from 128 (0.5 ± 2⁻⁴).'],
-    ['DES characteristic', f'(14/64)² = {X.DES_CHAR_PROB:.4f}.'],
+    ['DES characteristic (A3)', f'(14/64)² = {X.DES_CHAR_PROB:.4f}.'],
     ['Birthday values', ', '.join(f'Q = {q}: {100 * p:.1f}%' for q, p, _ in X.BIRTHDAY_ROWS if q in (10, 20, 23, 30, 50, 57))
      + f'. Four people: p′ = {X.FOUR_PEOPLE:.5f}. 23 people: 253 pairs, 253/365 = 0.693.'],
     ['Square-root rule', f'√(2 ln 2) = {X.HALF_FACTOR:.3f}; 1.18 × √365 = {X.q_for(.5, 365):.1f}.'],
@@ -209,14 +219,26 @@ p('<b>Meet-in-the-middle cost.</b> The breakdown follows the reference: 2⁵⁶ 
 p('<b>Linearization.</b> The five equations are the reference’s. They have exactly one solution modulo 17, (5, 7), '
   'which brute force over all 289 pairs confirms. The elimination order on the slide was chosen to keep the '
   'arithmetic short. The matrix-multiplication exponents 2.80 and 2.37 are quoted as in the reference.')
+p('<b>The 3-bit algebraic example.</b> The example is new. Its S-box is the 3-bit map yᵢ = xᵢ ⊕ (NOT xᵢ₊₁)·xᵢ₊₂, a '
+  'permutation of degree 2, so each output bit has one product term. Adding the key before and after the S-box '
+  'stops students from simply inverting S. Two known pairs never suffice (rank at most 5 for every key and pair of '
+  'plaintexts), which is why the slides use three and call the nine-equation system overdetermined. The final XOR '
+  'with k cancels one key bit in each equation; that is algebra, not a weakness to dwell on. Brute force over 8 keys '
+  'is of course faster at this size; the point is the method.')
+p('<b>Why the degree matters.</b> The table assumes a dense system: every monomial of degree at most d in 128 key '
+  'bits appears, so N = C(128, 1) + … + C(128, d), and the solving time is N^2.37. Real '
+  'ciphers do not give dense systems of a fixed degree, and an attack would also need about N independent equations. '
+  'Present it as an illustration of the reference’s defence, not as an estimate for AES.')
 p('<b>Statistical attacks (not tested).</b> The 3-round DES characteristic is the one in the reference’s figure, '
-  'due to Biham and Shamir; its probability (14/64)² is computed on the slide. The 2⁴⁷ chosen plaintexts and 2⁴³ '
+  'due to Biham and Shamir; its probability (14/64)² is computed on appendix page A3. The two DES examples moved to '
+  'the appendix (A3 and A4) to make room for the algebraic example; the main slides still quote their headline '
+  'figures. The 2⁴⁷ chosen plaintexts and 2⁴³ '
   'known plaintexts are the reference’s figures. The AES S-box values 2⁻⁶ and 0.5 ± 2⁻⁴ are recomputed from the '
   'Lecture 03 S-box. The bound (2⁻⁶)²⁵ = 2⁻¹⁵⁰ combines the reference’s two facts, and its link to the MixColumns '
   'branch number appears in the notes only. The 1/x² ≈ 2,800 pairs for the 5-round approximation is an '
   'order-of-magnitude illustration of the reference’s 1/x² rule.')
 p('<b>Birthday approximation.</b> The exact values match the reference’s table. Appendix '
-  f'{at("A3 / How close is the approximation?")} compares them with 1 − e^(−Q(Q − 1)/(2M)). The constant 1.18 is '
+  f'{at("A5 / How close is the approximation?")} compares them with 1 − e^(−Q(Q − 1)/(2M)). The constant 1.18 is '
   '√(2 ln 2) = 1.177.')
 p('<b>Pollard’s rho.</b> A collision appears only if the start x₀ is not already on the cycle (a ≥ 1); the notes say '
   'to choose another start otherwise. The reference states u = O(√M); the slides describe both the tail and the '
@@ -231,8 +253,10 @@ for t in slides[MAIN_COUNT:]:
     desc = {
         'A1': 'The definition of the toy cipher T and the Lecture 02 S-box.',
         'A2': 'Every step of the elimination modulo 17, with the consistency check.',
-        'A3': 'Exact birthday probabilities next to the exponential approximation, for M = 365.',
-        'A4': 'The values of g and both rho sequences, with their entry points, lengths and collisions.',
+        'A3': 'The 3-round DES characteristic and its probability (14/64)². Use it if students ask how a characteristic works.',
+        'A4': 'Matsui’s 5-round linear approximation of DES and the 1/x² data estimate.',
+        'A5': 'Exact birthday probabilities next to the exponential approximation, for M = 365.',
+        'A6': 'The values of g and both rho sequences, with their entry points, lengths and collisions.',
     }[t['title'][:2]]
     story.append(KeepTogether([Paragraph(f'{n}. {escape(t["title"])}', styles['notehead']),
                                Paragraph(desc, styles['note'])]))

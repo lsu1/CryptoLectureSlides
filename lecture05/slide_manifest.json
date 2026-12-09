@@ -318,7 +318,7 @@
     "take": "Brute force is one way to solve equations; linearization is another.",
     "kind": "divider",
     "notes": "This part needs only arithmetic modulo a prime and the GF(2) operations from Lecture 03.",
-    "minutes": 0.5263157894736842,
+    "minutes": 0.5,
     "source": "",
     "mode": "",
     "n": 27
@@ -330,7 +330,7 @@
     "take": "Brute force works here only because p and the number of variables are small.",
     "kind": "normal",
     "notes": "GF(17) is arithmetic modulo 17, as in Lecture 03. These are the reference deck’s equations.",
-    "minutes": 2.1052631578947367,
+    "minutes": 2.0,
     "source": "",
     "mode": "Algebraic",
     "n": 28
@@ -342,7 +342,7 @@
     "take": "Linearization trades nonlinear equations for a larger linear system.",
     "kind": "normal",
     "notes": "The brute-force search is in attack_examples.py. Ask what happens with 100 variables: 17¹⁰⁰ candidates.",
-    "minutes": 2.6315789473684212,
+    "minutes": 2.0,
     "source": "",
     "mode": "Algebraic",
     "n": 29
@@ -354,7 +354,7 @@
     "take": "More equations than variables: the system is overdetermined.",
     "kind": "normal",
     "notes": "Equations (1) and (2) are the pair from before. All five hold for (5, 7); students check (3) to (5) in the exercise.",
-    "minutes": 2.1052631578947367,
+    "minutes": 2.0,
     "source": "",
     "mode": "Algebraic",
     "n": 30
@@ -366,7 +366,7 @@
     "take": "Five linear equations in five unknowns z₁ to z₅, modulo 17.",
     "kind": "normal",
     "notes": "The trick forgets that z₁ = z₄². That is why linearization needs at least as many equations as monomials.",
-    "minutes": 2.1052631578947367,
+    "minutes": 2.0,
     "source": "",
     "mode": "Algebraic",
     "n": 31
@@ -378,7 +378,7 @@
     "take": "Linear algebra replaced the search over all 289 pairs.",
     "kind": "normal",
     "notes": "Work the first line on the board: (9) − (7) cancels z₁, z₃ and z₅. Division by 5 means multiplying by its inverse 7 modulo 17. For z₃, use (7): 1 − 8 − 5 − 7 = −19 ≡ 15.",
-    "minutes": 3.6842105263157894,
+    "minutes": 3.0,
     "source": "",
     "mode": "Algebraic",
     "n": 32
@@ -390,7 +390,7 @@
     "take": "Hint: x² = 25, xy = 35 and y² = 49.",
     "kind": "normal",
     "notes": "The second question is the point: linearization created five unknowns, so it needs five equations.",
-    "minutes": 2.1052631578947367,
+    "minutes": 1.5,
     "source": "",
     "mode": "Algebraic",
     "n": 33
@@ -402,7 +402,7 @@
     "take": "Linearization needs as many equations as there are distinct monomials.",
     "kind": "normal",
     "notes": "All arithmetic is in attack_examples.py, which also confirms that (5, 7) is the only solution of the five equations.",
-    "minutes": 1.5789473684210527,
+    "minutes": 1.0,
     "source": "",
     "mode": "Algebraic",
     "n": 34
@@ -414,7 +414,7 @@
     "take": "The key bits are the unknowns; every known pair adds equations.",
     "kind": "normal",
     "notes": "For DES, each known pair gives 64 equations, one per ciphertext bit, in 56 unknown key bits.",
-    "minutes": 2.6315789473684212,
+    "minutes": 2.0,
     "source": "",
     "mode": "Algebraic",
     "n": 35
@@ -426,7 +426,7 @@
     "take": "XOR and AND are enough to express any digital computation.",
     "kind": "normal",
     "notes": "The column headings are the two inputs. The programming operators make the link to how ciphers are implemented.",
-    "minutes": 1.5789473684210527,
+    "minutes": 1.5,
     "source": "",
     "mode": "Algebraic",
     "n": 36
@@ -438,7 +438,7 @@
     "take": "Products of variables, from AND, are what make cipher equations nonlinear.",
     "kind": "normal",
     "notes": "The reference cites the Wikipedia page on adders. D₂ is the carry out of the top bit: either both top bits are 1, or the lower carry meets exactly one top 1.",
-    "minutes": 2.6315789473684212,
+    "minutes": 2.5,
     "source": "",
     "mode": "Algebraic",
     "n": 37
@@ -450,7 +450,7 @@
     "take": "Hint: A₁A₀ = 11 and B₁B₀ = 10.",
     "kind": "normal",
     "notes": "Students who finish early can try 3 + 3, which needs both carries.",
-    "minutes": 2.1052631578947367,
+    "minutes": 1.5,
     "source": "",
     "mode": "Algebraic",
     "n": 38
@@ -462,10 +462,58 @@
     "take": "A whole cipher can be written this way, one output bit at a time.",
     "kind": "normal",
     "notes": "For 3 + 3: D₀ = 0, D₁ = 1 ⊕ 1 ⊕ 1 = 1, D₂ = 1 ⊕ (1 & 0) = 1, giving 110 = 6.",
-    "minutes": 1.5789473684210527,
+    "minutes": 1.0,
     "source": "",
     "mode": "Algebraic",
     "n": 39
+  },
+  {
+    "title": "A toy cipher written as GF(2) equations",
+    "section": "ALGEBRAIC ATTACKS",
+    "sub": "",
+    "take": "Each S-box output bit has degree 2: it contains one AND of two input bits.",
+    "kind": "normal",
+    "notes": "As in the adder, x₁x₂ means x₁ AND x₂. Check one column with the equations: x = 001 gives y₀ = 1, y₁ = 1 and y₂ = 0, so S(001) = 011. Brute force would need only 8 trials here; the toy shows the method, whose cost grows in a different way.",
+    "minutes": 2.5,
+    "source": "",
+    "mode": "Algebraic",
+    "n": 40
+  },
+  {
+    "title": "One known pair gives three equations in the key",
+    "section": "ALGEBRAIC ATTACKS",
+    "sub": "",
+    "take": "Every known pair adds three more equations in the same three key bits.",
+    "kind": "normal",
+    "notes": "The final XOR with k cancels one key bit in each line. For other plaintexts, substitute x = p ⊕ k with the known p; the next slide lists the results.",
+    "minutes": 2.5,
+    "source": "",
+    "mode": "Algebraic",
+    "n": 41
+  },
+  {
+    "title": "Linearize: three pairs, nine equations, six unknowns",
+    "section": "ALGEBRAIC ATTACKS",
+    "sub": "",
+    "take": "Each product becomes a new unknown, just like z₁ to z₅ modulo 17.",
+    "kind": "normal",
+    "notes": "For every pair of plaintexts, two pairs leave only 5 independent equations; attack_examples.py checks this. The rows for 001 and 111 come from the same substitution with x = p ⊕ k. Equation (4) repeats (1): overdetermined systems often contain such repeats.",
+    "minutes": 2.5,
+    "source": "",
+    "mode": "Algebraic",
+    "n": 42
+  },
+  {
+    "title": "Solve over GF(2), then check",
+    "section": "ALGEBRAIC ATTACKS",
+    "sub": "",
+    "take": "Linearization found the key from three known pairs, without trying keys.",
+    "kind": "normal",
+    "notes": "Re-encrypt to confirm: S(000 ⊕ 110) ⊕ 110 = S(110) ⊕ 110 = 010 ⊕ 110 = 100, the known c. A real cipher needs the same steps with vastly more monomials, which the next two slides count.",
+    "minutes": 3.0,
+    "source": "",
+    "mode": "Algebraic",
+    "n": 43
   },
   {
     "title": "Defending against linearization",
@@ -473,11 +521,23 @@
     "sub": "",
     "take": "A strong cipher makes the linearized system too large to solve.",
     "kind": "normal",
-    "notes": "Our toy system had 2 variables and 5 monomials. A cipher with 128 key bits and high degree has so many monomials that the linear system is out of reach.",
-    "minutes": 2.6315789473684212,
+    "notes": "Our toy systems had 5 and 6 monomials. A cipher with 128 key bits and high degree has so many monomials that the linear system is out of reach; the next slide counts them.",
+    "minutes": 2.5,
     "source": "",
     "mode": "Algebraic",
-    "n": 40
+    "n": 44
+  },
+  {
+    "title": "Why the degree matters: count the monomials",
+    "section": "ALGEBRAIC ATTACKS",
+    "sub": "",
+    "take": "The number of monomials explodes with the degree: high degree and dense equations are the defence.",
+    "kind": "normal",
+    "notes": "A strong cipher must push N so high that the linear system costs more than brute force. This is an illustration, not a claim about a particular cipher: it assumes a dense system using every monomial up to degree d, and the Coppersmith–Winograd exponent. A real attack would also need about N independent equations, which for high degree means an enormous number of known pairs.",
+    "minutes": 2.0,
+    "source": "",
+    "mode": "Algebraic",
+    "n": 45
   },
   {
     "title": "04 / Statistical attacks*",
@@ -486,10 +546,10 @@
     "take": "Differential and linear cryptanalysis explain why S-boxes and diffusion matter.",
     "kind": "divider",
     "notes": "Tell the class clearly that this part is not assessed. It motivates the design choices of DES and AES that they have already studied.",
-    "minutes": 0.5263157894736842,
+    "minutes": 0.5,
     "source": "",
     "mode": "",
-    "n": 41
+    "n": 46
   },
   {
     "title": "Two powerful statistical attacks",
@@ -498,10 +558,10 @@
     "take": "IBM designed the DES S-boxes to resist an attack the public learned about only in 1990.",
     "kind": "normal",
     "notes": "The history explains why DES resists differential cryptanalysis so well: its designers knew the attack.",
-    "minutes": 2.1052631578947367,
+    "minutes": 1.5,
     "source": "",
     "mode": "Statistical*",
-    "n": 42
+    "n": 47
   },
   {
     "title": "Differential cryptanalysis: follow a difference",
@@ -510,10 +570,10 @@
     "take": "It is a chosen-plaintext attack: the attacker chooses both plaintexts of each pair.",
     "kind": "normal",
     "notes": "For a strong cipher with n-bit blocks, every output difference should appear with probability about 2⁻ⁿ, for any input difference. The key cancels in ΔP when it is XORed into both inputs.",
-    "minutes": 2.6315789473684212,
+    "minutes": 2.5,
     "source": "",
     "mode": "Statistical*",
-    "n": 43
+    "n": 48
   },
   {
     "title": "A difference through one toy S-box",
@@ -522,10 +582,10 @@
     "take": "A large count like this is the weakness that differential cryptanalysis exploits.",
     "kind": "normal",
     "notes": "The counts always sum to 16 and are even, because x and x ⊕ Δx give the same output difference. The inputs with output difference 2 are 0, 1, 3, 6, 8, A, B, D.",
-    "minutes": 3.1578947368421053,
+    "minutes": 3.0,
     "source": "",
     "mode": "Statistical*",
-    "n": 44
+    "n": 49
   },
   {
     "title": "From one S-box to the whole cipher",
@@ -534,22 +594,10 @@
     "take": "The more likely the path, the fewer chosen plaintexts the attack needs.",
     "kind": "normal",
     "notes": "The probability of a multi-round path is roughly the product of the S-box probabilities along it. That is why both the S-box and the number of S-boxes matter.",
-    "minutes": 2.6315789473684212,
+    "minutes": 2.5,
     "source": "",
     "mode": "Statistical*",
-    "n": 45
-  },
-  {
-    "title": "Example: a 3-round DES characteristic",
-    "section": "STATISTICAL ATTACKS · NOT TESTED",
-    "sub": "",
-    "take": "A good characteristic leaves some rounds with no active S-box at all.",
-    "kind": "normal",
-    "notes": "This is the characteristic in the reference deck’s figure, due to Biham and Shamir. Differences are in hex: left half, then right half. Round 1’s XOR with the left half cancels 00808200, so round 2 sees zero.",
-    "minutes": 2.6315789473684212,
-    "source": "",
-    "mode": "Statistical*",
-    "n": 46
+    "n": 50
   },
   {
     "title": "How DES and AES resist differential cryptanalysis",
@@ -558,10 +606,10 @@
     "take": "So every 4-round AES path has probability at most (2⁻⁶)²⁵ = 2⁻¹⁵⁰.",
     "kind": "normal",
     "notes": "The AES maximum 4/256 is computed from the Lecture 03 S-box in attack_examples.py. The 25 S-boxes come from the MixColumns branch number of 5 (Lecture 03): two rounds activate at least 5 S-boxes, four rounds at least 25. 2⁻¹⁵⁰ is far below the 2⁻¹²⁸ of a random 128-bit block.",
-    "minutes": 3.1578947368421053,
+    "minutes": 3.0,
     "source": "",
     "mode": "Statistical*",
-    "n": 47
+    "n": 51
   },
   {
     "title": "Linear cryptanalysis: approximate with XOR",
@@ -570,10 +618,10 @@
     "take": "Linear cryptanalysis is a known-plaintext attack: no chosen inputs are needed.",
     "kind": "normal",
     "notes": "The textbook’s version of the attack differs a little from this description, as the reference notes. A bias of x below 0.5 works too: then the parity is the opposite.",
-    "minutes": 3.1578947368421053,
+    "minutes": 2.5,
     "source": "",
     "mode": "Statistical*",
-    "n": 48
+    "n": 52
   },
   {
     "title": "A linear approximation of the toy S-box",
@@ -582,34 +630,22 @@
     "take": "The toy S-box has a huge bias of 0.375; the AES S-box keeps every bias within 2⁻⁴.",
     "kind": "normal",
     "notes": "This is the strongest approximation of the toy S-box: input mask 8, output mask F. The AES bound, at most 16 of 256 away from 128, is computed in attack_examples.py.",
-    "minutes": 3.1578947368421053,
+    "minutes": 3.0,
     "source": "",
     "mode": "Statistical*",
-    "n": 49
+    "n": 53
   },
   {
-    "title": "Example: linear cryptanalysis of DES",
-    "section": "STATISTICAL ATTACKS · NOT TESTED",
-    "sub": "",
-    "take": "With p = 0.519 the bias is x = 0.019, so about 1/x² ≈ 2,800 pairs reveal this key parity.",
-    "kind": "normal",
-    "notes": "The approximation is from the reference deck, after Matsui. The full attack on 16-round DES needs 2⁴³ known plaintexts.",
-    "minutes": 2.6315789473684212,
-    "source": "",
-    "mode": "Statistical*",
-    "n": 50
-  },
-  {
-    "title": "How AES resists linear cryptanalysis",
+    "title": "How DES and AES resist linear cryptanalysis",
     "section": "STATISTICAL ATTACKS · NOT TESTED",
     "sub": "",
     "take": "Important for block cipher design: the S-box (confusion) and diffusion.",
     "kind": "normal",
-    "notes": "Connect back to Lecture 02’s confusion and diffusion, and to the Lecture 03 MixColumns branch number.",
-    "minutes": 2.1052631578947367,
+    "notes": "Both statistical attacks are resisted in the same way: a strong S-box gives confusion, and good diffusion spreads it over many S-boxes. Connect back to Lecture 02’s confusion and diffusion, and to the Lecture 03 MixColumns branch number.",
+    "minutes": 2.0,
     "source": "",
     "mode": "Statistical*",
-    "n": 51
+    "n": 54
   },
   {
     "title": "Attacks on block ciphers: summary",
@@ -618,10 +654,10 @@
     "take": "* Statistical attacks will not be tested.",
     "kind": "normal",
     "notes": "Close the block-cipher half of the lecture. After the break the target changes from a key to a collision.",
-    "minutes": 2.1052631578947367,
+    "minutes": 2.0,
     "source": "",
     "mode": "",
-    "n": 52
+    "n": 55
   },
   {
     "title": "Break 2 / 15 minutes",
@@ -633,7 +669,7 @@
     "minutes": 15,
     "source": "",
     "mode": "",
-    "n": 53
+    "n": 56
   },
   {
     "title": "05 / The birthday problem",
@@ -645,7 +681,7 @@
     "minutes": 0.5128205128205128,
     "source": "",
     "mode": "",
-    "n": 54
+    "n": 57
   },
   {
     "title": "How many people until two share a birthday?",
@@ -657,7 +693,7 @@
     "minutes": 2.051282051282051,
     "source": "",
     "mode": "Birthday",
-    "n": 55
+    "n": 58
   },
   {
     "title": "Count pairs, not people",
@@ -669,7 +705,7 @@
     "minutes": 2.5641025641025643,
     "source": "",
     "mode": "Birthday",
-    "n": 56
+    "n": 59
   },
   {
     "title": "Compute the probability that all birthdays differ",
@@ -681,7 +717,7 @@
     "minutes": 2.051282051282051,
     "source": "",
     "mode": "Birthday",
-    "n": 57
+    "n": 60
   },
   {
     "title": "Exercise: four people",
@@ -693,7 +729,7 @@
     "minutes": 1.5384615384615385,
     "source": "",
     "mode": "Birthday",
-    "n": 58
+    "n": 61
   },
   {
     "title": "Solution: four people",
@@ -705,7 +741,7 @@
     "minutes": 1.0256410256410255,
     "source": "",
     "mode": "Birthday",
-    "n": 59
+    "n": 62
   },
   {
     "title": "The general birthday problem",
@@ -717,7 +753,7 @@
     "minutes": 2.051282051282051,
     "source": "",
     "mode": "Birthday",
-    "n": 60
+    "n": 63
   },
   {
     "title": "Values of p for M = 365",
@@ -729,19 +765,19 @@
     "minutes": 2.5641025641025643,
     "source": "",
     "mode": "Birthday",
-    "n": 61
+    "n": 64
   },
   {
     "title": "An approximation for large M",
     "section": "BIRTHDAY PROBLEM",
     "sub": "",
-    "take": "For M = 365 it stays within about one percentage point of the exact p (appendix A3).",
+    "take": "For M = 365 it stays within about one percentage point of the exact p (appendix A5).",
     "kind": "normal",
     "notes": "The higher terms x²/2! and smaller are negligible when i/M is tiny, which is the case for every factor when Q ≪ M.",
     "minutes": 2.5641025641025643,
     "source": "",
     "mode": "Birthday",
-    "n": 62
+    "n": 65
   },
   {
     "title": "Solve for Q: the square-root rule",
@@ -753,7 +789,7 @@
     "minutes": 2.051282051282051,
     "source": "",
     "mode": "Birthday",
-    "n": 63
+    "n": 66
   },
   {
     "title": "Birthday bounds for cryptographic sizes",
@@ -765,7 +801,7 @@
     "minutes": 1.5384615384615385,
     "source": "",
     "mode": "Birthday",
-    "n": 64
+    "n": 67
   },
   {
     "title": "06 / The birthday attack",
@@ -777,7 +813,7 @@
     "minutes": 0.5128205128205128,
     "source": "",
     "mode": "",
-    "n": 65
+    "n": 68
   },
   {
     "title": "What is a collision?",
@@ -789,7 +825,7 @@
     "minutes": 2.051282051282051,
     "source": "",
     "mode": "Birthday",
-    "n": 66
+    "n": 69
   },
   {
     "title": "Which functions have collisions?",
@@ -801,7 +837,7 @@
     "minutes": 2.5641025641025643,
     "source": "",
     "mode": "Birthday",
-    "n": 67
+    "n": 70
   },
   {
     "title": "The direct birthday attack",
@@ -813,7 +849,7 @@
     "minutes": 2.5641025641025643,
     "source": "",
     "mode": "Birthday",
-    "n": 68
+    "n": 71
   },
   {
     "title": "Exercise: attack g directly",
@@ -825,7 +861,7 @@
     "minutes": 2.051282051282051,
     "source": "",
     "mode": "Birthday",
-    "n": 69
+    "n": 72
   },
   {
     "title": "Solution: attack g directly",
@@ -837,7 +873,7 @@
     "minutes": 1.5384615384615385,
     "source": "",
     "mode": "Birthday",
-    "n": 70
+    "n": 73
   },
   {
     "title": "The memory problem",
@@ -849,7 +885,7 @@
     "minutes": 1.5384615384615385,
     "source": "",
     "mode": "Birthday",
-    "n": 71
+    "n": 74
   },
   {
     "title": "07 / Pollard’s rho method",
@@ -861,7 +897,7 @@
     "minutes": 0.5128205128205128,
     "source": "",
     "mode": "",
-    "n": 72
+    "n": 75
   },
   {
     "title": "Iterate the function: the sequence must cycle",
@@ -873,7 +909,7 @@
     "minutes": 2.5641025641025643,
     "source": "",
     "mode": "Rho",
-    "n": 73
+    "n": 76
   },
   {
     "title": "Where is the collision?",
@@ -885,7 +921,7 @@
     "minutes": 2.051282051282051,
     "source": "",
     "mode": "Rho",
-    "n": 74
+    "n": 77
   },
   {
     "title": "The tortoise and the hare",
@@ -897,7 +933,7 @@
     "minutes": 2.051282051282051,
     "source": "",
     "mode": "Rho",
-    "n": 75
+    "n": 78
   },
   {
     "title": "The three steps of the algorithm",
@@ -909,7 +945,7 @@
     "minutes": 2.051282051282051,
     "source": "",
     "mode": "Rho",
-    "n": 76
+    "n": 79
   },
   {
     "title": "Trace the example 2, 0, 6, 3, 1, 6, 3, 1, …",
@@ -921,7 +957,7 @@
     "minutes": 2.5641025641025643,
     "source": "",
     "mode": "Rho",
-    "n": 77
+    "n": 80
   },
   {
     "title": "Find the entry, the length and the collision",
@@ -933,7 +969,7 @@
     "minutes": 2.051282051282051,
     "source": "",
     "mode": "Rho",
-    "n": 78
+    "n": 81
   },
   {
     "title": "Exercise: Pollard’s rho on g",
@@ -945,7 +981,7 @@
     "minutes": 4.102564102564102,
     "source": "",
     "mode": "Rho",
-    "n": 79
+    "n": 82
   },
   {
     "title": "Solution: the sequence and step 1",
@@ -957,7 +993,7 @@
     "minutes": 2.5641025641025643,
     "source": "",
     "mode": "Rho",
-    "n": 80
+    "n": 83
   },
   {
     "title": "Solution: entry, length and collision",
@@ -969,7 +1005,7 @@
     "minutes": 2.051282051282051,
     "source": "",
     "mode": "Rho",
-    "n": 81
+    "n": 84
   },
   {
     "title": "Rho versus the direct birthday attack",
@@ -981,7 +1017,7 @@
     "minutes": 1.5384615384615385,
     "source": "",
     "mode": "Rho",
-    "n": 82
+    "n": 85
   },
   {
     "title": "Summary",
@@ -993,7 +1029,7 @@
     "minutes": 2.5641025641025643,
     "source": "",
     "mode": "",
-    "n": 83
+    "n": 86
   },
   {
     "title": "A1 / The 8-bit toy cipher T",
@@ -1005,7 +1041,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 84
+    "n": 87
   },
   {
     "title": "A2 / Solving the linear system: every step",
@@ -1017,10 +1053,34 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 85
+    "n": 88
   },
   {
-    "title": "A3 / How close is the approximation?",
+    "title": "A3 / Example: a 3-round DES characteristic",
+    "section": "APPENDIX",
+    "sub": "",
+    "take": "A good characteristic leaves some rounds with no active S-box at all.",
+    "kind": "normal",
+    "notes": "This is the characteristic in the reference deck’s figure, due to Biham and Shamir. Differences are in hex: left half, then right half. Round 1’s XOR with the left half cancels 00808200, so round 2 sees zero.",
+    "minutes": 0,
+    "source": "",
+    "mode": "",
+    "n": 89
+  },
+  {
+    "title": "A4 / Example: linear cryptanalysis of DES",
+    "section": "APPENDIX",
+    "sub": "",
+    "take": "With p = 0.519 the bias is x = 0.019, so about 1/x² ≈ 2,800 pairs reveal this key parity.",
+    "kind": "normal",
+    "notes": "The approximation is from the reference deck, after Matsui. The full attack on 16-round DES needs 2⁴³ known plaintexts.",
+    "minutes": 0,
+    "source": "",
+    "mode": "",
+    "n": 90
+  },
+  {
+    "title": "A5 / How close is the approximation?",
     "section": "APPENDIX",
     "sub": "",
     "take": "The approximation slightly underestimates p, but has the right shape.",
@@ -1029,10 +1089,10 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 86
+    "n": 91
   },
   {
-    "title": "A4 / Every value used in the rho examples",
+    "title": "A6 / Every value used in the rho examples",
     "section": "APPENDIX",
     "sub": "",
     "take": "",
@@ -1041,6 +1101,6 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 87
+    "n": 92
   }
 ]

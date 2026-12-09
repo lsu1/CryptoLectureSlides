@@ -6,6 +6,7 @@ Every number is taken from attack_examples.py, which computes and checks it. Sta
 attacks are marked * and are not tested, as in the reference.
 """
 from copy import deepcopy
+import math
 
 from deck_schema import slide, P, B, C, M, T, Two, D
 import attack_examples as X
@@ -286,6 +287,25 @@ lin_lines = (ARR + r'z_1+z_2+z_5&16&(6)&z_1+z_3+4z_4+z_5&16&(9)\\'
              r'2z_1+3z_2+z_5&9&(8)&\multicolumn{3}{l}{\pmod{17}}\end{array}')
 x5, y7 = X.BRUTE_SOLUTIONS_5[0]
 
+ALG_ROWS = []
+for i, (pt, ct) in enumerate(X.ALG_PAIRS):
+    eqs = X.alg_equations(pt, ct)
+    ALG_ROWS.append([f'({pt:03b}, {ct:03b})'] + [f'({3 * i + j + 1}) ' + X.eq_text(c, r) for j, (c, r) in enumerate(eqs)])
+assert [cell.split(') ', 1)[1] for row in ALG_ROWS for cell in row[1:]] == [X.eq_text(c, r) for c, r in X.ALG_SYSTEM]
+
+
+def sup(n):
+    return str(n).translate(str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹'))
+
+
+DEGREE_TABLE = []
+for d, n in X.DEGREE_ROWS:
+    e = math.log2(n); t = round(2.37 * e)
+    shown = f'{n:,}' if n < 10 ** 6 else f'{n / 10 ** math.floor(math.log10(n)):.1f} × 10{sup(math.floor(math.log10(n)))}'
+    DEGREE_TABLE.append([str(d), f'{shown} {"=" if n & (n - 1) == 0 else "≈"} 2{sup(round(e))}', f'≈ 2{sup(t)}',
+                         'more work' if t > 128 else 'less work'])
+
+
 algebraic = [
     divider('03 / Algebraic attacks', ['Write the cipher as equations in the key.', 'Then try to solve them.'],
             'Brute force is one way to solve equations; linearization is another.', 'ALGEBRAIC ATTACKS',
@@ -387,6 +407,52 @@ algebraic = [
         P('D = D₂D₁D₀ = 101, which is 5. The same equations give the correct sum for all 16 pairs of 2-bit inputs.')],
         section='ALGEBRAIC ATTACKS', mode='Algebraic', take='A whole cipher can be written this way, one output bit at a time.',
         minutes=1.5, notes='For 3 + 3: D₀ = 0, D₁ = 1 ⊕ 1 ⊕ 1 = 1, D₂ = 1 ⊕ (1 & 0) = 1, giving 110 = 6.'),
+    s('A toy cipher written as GF(2) equations', [
+        P('Now put the pieces together on a cipher small enough to break by hand. It has a 3-bit block p = p₂p₁p₀ and '
+          'a 3-bit key k = k₂k₁k₀, and one S-box with the key added before and after it:'),
+        M(r'c=S(p\oplus k)\oplus k'),
+        T(['x'] + [format(x, '03b') for x in range(8)], [['S(x)'] + [format(v, '03b') for v in X.S3]],
+          [152] + [88] * 8, mono=tuple(range(1, 9))),
+        M(r'S:\quad y_0=x_0\oplus x_2\oplus x_1x_2,\qquad y_1=x_1\oplus x_0\oplus x_0x_2,\qquad '
+          r'y_2=x_2\oplus x_1\oplus x_0x_1')],
+        section='ALGEBRAIC ATTACKS', mode='Algebraic', take='Each S-box output bit has degree 2: it contains one AND of two input bits.',
+        minutes=2.5, notes='As in the adder, x₁x₂ means x₁ AND x₂. Check one column with the equations: x = 001 gives '
+                           'y₀ = 1, y₁ = 1 and y₂ = 0, so S(001) = 011. Brute force would need only 8 trials here; the '
+                           'toy shows the method, whose cost grows in a different way.'),
+    s('One known pair gives three equations in the key', [
+        P('The attacker knows the pair p = 000, c = 100. With p = 000 the S-box input is x = k, so c = S(k) ⊕ k. Bit by bit:'),
+        C('SUBSTITUTE x = k INTO THE S-BOX EQUATIONS, THEN XOR WITH k',
+          'c₀ = (k₀ ⊕ k₂ ⊕ k₁k₂) ⊕ k₀  =  k₂ ⊕ k₁k₂  =  0\n'
+          'c₁ = (k₁ ⊕ k₀ ⊕ k₀k₂) ⊕ k₁  =  k₀ ⊕ k₀k₂  =  0\n'
+          'c₂ = (k₂ ⊕ k₁ ⊕ k₀k₁) ⊕ k₂  =  k₁ ⊕ k₀k₁  =  1', 18),
+        P('These are three equations in the key bits. They contain the products k₁k₂, k₀k₂ and k₀k₁, so they are '
+          'not linear.')],
+        section='ALGEBRAIC ATTACKS', mode='Algebraic', take='Every known pair adds three more equations in the same three key bits.',
+        minutes=2.5, notes='The final XOR with k cancels one key bit in each line. For other plaintexts, substitute '
+                           'x = p ⊕ k with the known p; the next slide lists the results.'),
+    s('Linearize: three pairs, nine equations, six unknowns', [
+        M(r'u=k_0k_1,\qquad v=k_0k_2,\qquad w=k_1k_2'),
+        T(['Known pair (p, c)', 'From bit c₀', 'From bit c₁', 'From bit c₂'], ALG_ROWS, [220, 212, 212, 212],
+          mono=(0, 1, 2, 3)),
+        P('Why three pairs? With the key added just before a degree-2 S-box, any two pairs give six equations that '
+          'never pin down all six unknowns. Nine equations for six unknowns: the system is overdetermined.')],
+        section='ALGEBRAIC ATTACKS', mode='Algebraic', take='Each product becomes a new unknown, just like z₁ to z₅ modulo 17.',
+        minutes=2.5, notes='For every pair of plaintexts, two pairs leave only 5 independent equations; '
+                           'attack_examples.py checks this. The rows for 001 and 111 come from the same substitution '
+                           'with x = p ⊕ k. Equation (4) repeats (1): overdetermined systems often contain such repeats.'),
+    s('Solve over GF(2), then check', [
+        C('SOLVE IN ORDER · EACH STEP USES ONE EQUATION',
+          '(6)  u = 0\n'
+          '(3)  k₁ ⊕ u = 1         →  k₁ = 1\n'
+          '(9)  k₀ ⊕ u = 0         →  k₀ = 0\n'
+          '(2)  k₀ ⊕ v = 0         →  v = 0\n'
+          '(5)  k₀ ⊕ k₂ ⊕ v = 1    →  k₂ = 1\n'
+          '(1)  k₂ ⊕ w = 0         →  w = 1', 17),
+        P('Check: (4), (7) and (8) also hold, and the products agree with the key bits: u = k₀k₁ = 0, v = k₀k₂ = 0 and '
+          'w = k₁k₂ = 1. So the key is k = k₂k₁k₀ = 110.')],
+        section='ALGEBRAIC ATTACKS', mode='Algebraic', take='Linearization found the key from three known pairs, without trying keys.',
+        minutes=3, notes='Re-encrypt to confirm: S(000 ⊕ 110) ⊕ 110 = S(110) ⊕ 110 = 010 ⊕ 110 = 100, the known c. A real '
+                         'cipher needs the same steps with vastly more monomials, which the next two slides count.'),
     s('Defending against linearization', [
         B('Linearization turns every distinct monomial into a new unknown, so the attacker needs about as many equations '
           'as there are monomials.'),
@@ -396,8 +462,20 @@ algebraic = [
         M(r'O(n^2)\ \text{memory},\qquad O(n^{2.80})\ \text{time (Strassen)},\qquad '
           r'O(n^{2.37})\ \text{time (Coppersmith–Winograd)}')],
         section='ALGEBRAIC ATTACKS', mode='Algebraic', take='A strong cipher makes the linearized system too large to solve.',
-        minutes=2.5, notes='Our toy system had 2 variables and 5 monomials. A cipher with 128 key bits and high degree has '
-                           'so many monomials that the linear system is out of reach.'),
+        minutes=2.5, notes='Our toy systems had 5 and 6 monomials. A cipher with 128 key bits and high degree has '
+                           'so many monomials that the linear system is out of reach; the next slide counts them.'),
+    s('Why the degree matters: count the monomials', [
+        P('Over GF(2), x² = x, so a monomial of degree d is a product of d different key bits. Suppose that a cipher with '
+          '128 key bits had equations using every monomial up to degree d:'),
+        T(['Degree d', 'Monomials N (unknowns)', 'Solving time (N to the 2.37)', 'Versus 2¹²⁸'], DEGREE_TABLE,
+          [120, 320, 270, 146], hi=((5, 2), (5, 3))),
+        P('Our toy had 3 key bits and degree 2: only 6 monomials.')],
+        section='ALGEBRAIC ATTACKS', mode='Algebraic',
+        take='The number of monomials explodes with the degree: high degree and dense equations are the defence.',
+        minutes=2, notes='A strong cipher must push N so high that the linear system costs more than brute force. This '
+                         'is an illustration, not a claim about a particular cipher: it assumes a dense system using every '
+                         'monomial up to degree d, and the Coppersmith–Winograd exponent. A real attack would also need '
+                         'about N independent equations, which for high degree means an enormous number of known pairs.'),
 ]
 
 ddt_cells = tuple((1, j + 1) for j in range(16) if X.TOY_DIFF_ROW[j] == max(X.TOY_DIFF_ROW))
@@ -464,7 +542,8 @@ statistical = [
               'left half, then right half. Round 1’s XOR with the left half cancels 00808200, so round 2 sees zero.'),
     s('How DES and AES resist differential cryptanalysis', [
         T(['Cipher', 'Against differential cryptanalysis'], [
-            ['DES', 'Designed to resist the attack. It still needs 2⁴⁷ chosen plaintexts.'],
+            ['DES', 'Designed to resist the attack. It still needs 2⁴⁷ chosen plaintexts (a 3-round characteristic is in '
+             'appendix A3).'],
             ['AES', 'Strong against the attack']], [180, 676]),
         T(['Defence', 'In AES'], [
             ['Strong S-box: a small maximal differential probability', '4/256 = 2⁻⁶ (the toy S-box: 8/16 = 2⁻¹)'],
@@ -512,16 +591,20 @@ statistical = [
         take='With p = 0.519 the bias is x = 0.019, so about 1/x² ≈ 2,800 pairs reveal this key parity.', minutes=2.5,
         notes='The approximation is from the reference deck, after Matsui. The full attack on 16-round DES needs 2⁴³ known '
               'plaintexts.'),
-    s('How AES resists linear cryptanalysis', [
+    s('How DES and AES resist linear cryptanalysis', [
+        T(['Cipher', 'Against linear cryptanalysis'], [
+            ['DES', '2⁴³ known plaintexts: less than exhaustive key search, although still extremely data-intensive (a '
+             '5-round approximation is in appendix A4)'],
+            ['AES', 'Strong against the attack']], [180, 676]),
         T(['Defence', 'In AES'], [
             ['Strong S-box: every approximation probability close to 0.5', 'Within 0.5 ± 2⁻⁴'],
             ['Diffusion: force the approximation through many S-boxes', 'At least 25 S-boxes in every 4-round linear '
-             'approximation']], [456, 400]),
-        P('Both statistical attacks are resisted in the same way: a strong S-box gives confusion, and good diffusion '
-          'spreads it over many S-boxes.')],
+             'approximation']], [456, 400])],
         section='STATISTICAL ATTACKS · NOT TESTED', mode='Statistical*',
         take='Important for block cipher design: the S-box (confusion) and diffusion.', minutes=2,
-        notes='Connect back to Lecture 02’s confusion and diffusion, and to the Lecture 03 MixColumns branch number.'),
+        notes='Both statistical attacks are resisted in the same way: a strong S-box gives confusion, and good diffusion '
+              'spreads it over many S-boxes. Connect back to Lecture 02’s confusion and diffusion, and to the Lecture 03 '
+              'MixColumns branch number.'),
     s('Attacks on block ciphers: summary', [
         T(['Attack', 'Data', 'Cost and lesson'], [
             ['Brute force', 't > k/n known pairs', 'At most 2ᵏ encryptions: the key must be long enough'],
@@ -607,7 +690,7 @@ birthday = [
           r"=e^{-Q(Q-1)/(2M)}"),
         M(r'p\approx1-e^{-Q(Q-1)/(2M)}')],
         section='BIRTHDAY PROBLEM', mode='Birthday',
-        take='For M = 365 it stays within about one percentage point of the exact p (appendix A3).',
+        take='For M = 365 it stays within about one percentage point of the exact p (appendix A5).',
         minutes=3, notes='The higher terms x²/2! and smaller are negligible when i/M is tiny, which is the case for every '
                          'factor when Q ≪ M.'),
     s('How close is the approximation?', [
@@ -817,6 +900,21 @@ rho = [
 
 
 # Part 3 pacing: the exercises are short and the trace slides are read together, so trim the estimates.
+PART2_MINUTES = {
+    'Brute force finds the solution': 2, 'Solve the linear system modulo 17': 3,
+    'Exercise: check the other three equations': 1.5, 'Solution: check the other three equations': 1,
+    'A cipher is a system of equations': 2, 'Exercise: add 3 + 2 with the equations': 1.5,
+    'Solution: add 3 + 2 with the equations': 1, 'Two powerful statistical attacks': 1.5,
+    'Linear cryptanalysis: approximate with XOR': 2.5,
+}
+for item in algebraic + statistical:
+    item['minutes'] = PART2_MINUTES.get(item['title'], item['minutes'])
+DES_EXAMPLES = [x for x in statistical if x['title'] in ('Example: a 3-round DES characteristic',
+                                                         'Example: linear cryptanalysis of DES')]
+assert len(DES_EXAMPLES) == 2
+for x in DES_EXAMPLES:
+    statistical.remove(x)
+    x.update(section='APPENDIX', minutes=0, mode='')
 PART3_MINUTES = {
     'Count pairs, not people': 2.5, 'Compute the probability that all birthdays differ': 2,
     'Exercise: four people': 1.5, 'Solution: four people': 1, 'An approximation for large M': 2.5,
@@ -896,9 +994,13 @@ appendix = [
           [240, 356, 60, 60, 140], mono=(1,))],
         section='APPENDIX', minutes=0, notes='The tortoise-and-hare traces are computed by attack_examples.tortoise_hare.'),
 ]
-appendix.insert(2, APPROX_SLIDE)
+appendix[2:2] = DES_EXAMPLES + [APPROX_SLIDE]
 for i, x in enumerate(appendix, 1):
     x['title'] = f'A{i} / ' + x['title']
     slides.append(x)
+APPENDIX_LABELS = {x['title'].split(' / ', 1)[1]: x['title'].split(' / ', 1)[0] for x in appendix}
+assert APPENDIX_LABELS['Example: a 3-round DES characteristic'] == 'A3'
+assert APPENDIX_LABELS['Example: linear cryptanalysis of DES'] == 'A4'
+assert APPENDIX_LABELS['How close is the approximation?'] == 'A5'
 
 assert abs(sum(x['minutes'] for x in slides[:MAIN_COUNT]) - 210) < 1e-6

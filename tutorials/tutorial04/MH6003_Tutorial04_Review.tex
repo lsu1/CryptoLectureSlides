@@ -1,0 +1,375 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tabularx,booktabs,array}
+\usepackage[table]{xcolor}
+\usepackage[left=22mm,right=22mm,top=22mm,bottom=22mm,headheight=23pt,headsep=14pt,footskip=26pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\usepackage{tcolorbox}
+\input{glyphtounicode}
+\pdfgentounicode=1
+% Compile this file or MH6003_Tutorial04_Questions.tex from this directory.
+\newif\ifshowsolutions
+\ifdefined\QuestionsOnly
+  \newcommand{\editionlabel}{Practice questions}
+\else
+  \showsolutionstrue
+  \newcommand{\editionlabel}{Questions and worked solutions}
+\fi
+\hypersetup{hidelinks,pdftitle={MH6003 Cryptography - Tutorial 4 (Lecture 5)},pdfauthor={MH6003 Cryptography},pdfsubject={\editionlabel}}
+\definecolor{ink}{HTML}{132B3C}
+\definecolor{teal}{HTML}{076E73}
+\definecolor{pale}{HTML}{EDF4F3}
+\definecolor{linecol}{HTML}{BCCDCB}
+\definecolor{muted}{HTML}{465E6A}
+\color{ink}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\emergencystretch}{8pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries MH6003\enspace\textcolor{teal}{/}\enspace Cryptography}
+\fancyhead[R]{\small Tutorial 4\enspace\textcolor{teal}{/}\enspace Lecture 5 (Attacks and the birthday attack)}
+\fancyfoot[R]{\footnotesize\color{muted}\editionlabel\quad\textbar\quad\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linecol}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\topic}[3]{%
+  \pdfbookmark[1]{#1. #2}{q#1}%
+  {\small\bfseries\color{teal}QUESTION #1 OF 7}\par
+  {\raggedright\fontsize{24}{28}\selectfont\bfseries #2\par}
+  {\color{muted}#3\par}\vspace{5pt}}
+\newcommand{\task}[2]{\par\noindent\hangindent=1.8em\hangafter=1\makebox[1.8em][l]{\bfseries\color{teal}(#1)}#2\par}
+\newcommand{\solution}{\par\vspace{1.5cm}{\color{teal}\large\bfseries Worked solution}\par\vspace{2pt}}
+\newcommand{\continued}[2]{%
+  {\small\bfseries\color{teal}QUESTION #1 OF 7\quad\textbar\quad WORKED SOLUTION}\par
+  {\raggedright\fontsize{24}{28}\selectfont\bfseries #2\par}\vspace{6pt}}
+\newcommand{\step}[2]{\par\textbf{(#1) #2}\par}
+\newcommand{\bits}[1]{\mbox{\texttt{#1}}}
+\newtcolorbox{data}{colback=pale,colframe=linecol,boxrule=0.45pt,arc=1mm,left=9pt,right=9pt,top=5pt,bottom=5pt,before skip=5pt,after skip=5pt}
+\newcommand{\answer}[1]{\par\vspace{3pt}{\color{teal}\bfseries #1}\par}
+\newcommand{\EK}{E_K}
+\newcommand{\DK}{D_K}
+\begin{document}
+
+%% ---------------------------------------------------------------- Q1
+\topic{1}{How many known pairs identify the key?}{Brute force tries every key and tests it on known plaintext--ciphertext pairs. A wrong key can pass a test by chance, so count how many pairs you need.}
+\begin{data}
+A block cipher has a $k$-bit key and an $n$-bit block. A guessed key is tested against $t$ known pairs $(P,C)$. The expected number of \emph{wrong} keys that pass all $t$ tests is
+\[(2^{k}-1)\times 2^{-nt}\;\approx\;2^{\,k-nt}.\]
+On average, brute force finds the correct key after trying half of the keys: $2^{k-1}$ trials.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Cipher & Key bits $k$ & Block bits $n$\\\midrule
+A & 80 & 64\\
+B & 128 & 64\\
+C & 96 & 128\\\bottomrule
+\end{tabular}
+\end{center}
+\end{data}
+\task{a}{For each cipher, find the expected number of wrong keys that pass $t=1$, $t=2$ and $t=3$ pairs.}
+\task{b}{For each cipher, what is the smallest number of pairs $t$ that identifies the key? Why is an expected count of about 1 wrong key not good enough?}
+\task{c}{A computer tests $10^{12}$ keys per second. On average, how long does brute force on cipher A take? (One year is about $3.16\times10^{7}$ seconds.)}
+\ifshowsolutions
+\newpage
+\continued{1}{How many known pairs identify the key?}
+\step{a}{The exponent is $k-nt$.}
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Cipher & After $t=1$ & After $t=2$ & After $t=3$\\\midrule
+A ($k=80$, $n=64$) & $2^{16}$ & $2^{-48}$ & $2^{-112}$\\
+B ($k=128$, $n=64$) & $2^{64}$ & $2^{0}=1$ & $2^{-64}$\\
+C ($k=96$, $n=128$) & $2^{-32}$ & $2^{-160}$ & $2^{-288}$\\\bottomrule
+\end{tabular}
+\end{center}
+For example, for cipher A with one pair: $2^{80-64}=2^{16}=65{,}536$ wrong keys are still expected to pass.
+\step{b}{We need $k-nt<0$, that is, $t>k/n$.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Cipher A: $80/64=1.25$, so $t=2$ pairs.
+\item Cipher B: $128/64=2$ exactly. With $t=2$ about $2^0=1$ wrong key is still expected, so $t=3$ pairs are needed.
+\item Cipher C: $96/128<1$, so a single pair already gives about $2^{-32}$ wrong keys: $t=1$.
+\end{itemize}
+An expected count of about 1 means that, on average, one wrong key is still mixed in with the correct key, so the attacker cannot tell which one is right. The count must be far below 1.
+\step{c}{Divide the average number of trials by the speed.}
+\[\frac{2^{79}}{10^{12}}\approx\frac{6.04\times10^{23}}{10^{12}}=6.04\times10^{11}\ \text{seconds}\approx\frac{6.04\times10^{11}}{3.16\times10^{7}}\approx 19{,}000\ \text{years}.\]
+\answer{Pairs needed: A 2, B 3, C 1. Brute force on cipher A takes about 19,000 years on average at $10^{12}$ keys per second.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q2
+\topic{2}{Meet in the middle on a double cipher}{Encrypting twice with two independent keys does not square the attacker's work. Count the attack in general, then run it on the toy cipher.}
+\begin{data}
+Double encryption: $C=E_{K_2}\bigl(E_{K_1}(P)\bigr)$, which can be rewritten as $E^{-1}_{K_2}(C)=E_{K_1}(P)$.\par
+Meet in the middle: for every guess $g_1$ compute $E_{g_1}(P)$; for every guess $g_2$ compute $E^{-1}_{g_2}(C)$. Every equal pair of values gives a candidate key $(g_1,g_2)$. With two $k$-bit keys and an $n$-bit block, the expected number of candidates after $t$ pairs is about $2^{2k-nt}$.\par\medskip
+\textbf{Toy data.} $T$ is the 8-bit toy cipher from the lecture, with a 4-bit key; you do not need its definition. Double $T$ with unknown keys $K_1,K_2$ encrypts $P=\bits{43}$ (``C'') to $C=\bits{D1}$, and $P'=\bits{44}$ (``D'') to $C'=\bits{25}$:
+\begin{center}
+{\small\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}l*{16}{c}@{}}\toprule
+Guess $g$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & A & B & C & D & E & F\\\midrule
+$T_{g}(\bits{43})$ & \bits{F1} & \bits{EA} & \bits{88} & \bits{D0} & \bits{D8} & \bits{55} & \bits{6E} & \bits{72} & \bits{5A} & \bits{44} & \bits{3B} & \bits{5B} & \bits{B1} & \bits{D3} & \bits{00} & \bits{C3}\\
+$T^{-1}_{g}(\bits{D1})$ & \bits{45} & \bits{3F} & \bits{05} & \bits{86} & \bits{F3} & \bits{D0} & \bits{89} & \bits{A9} & \bits{3B} & \bits{19} & \bits{24} & \bits{A8} & \bits{49} & \bits{C3} & \bits{52} & \bits{94}\\
+$T_{g}(\bits{44})$ & \bits{2C} & \bits{4A} & \bits{7E} & \bits{40} & \bits{98} & \bits{73} & \bits{AE} & \bits{D4} & \bits{C7} & \bits{2B} & \bits{2B} & \bits{2B} & \bits{81} & \bits{73} & \bits{4F} & \bits{AE}\\
+$T^{-1}_{g}(\bits{25})$ & \bits{B4} & \bits{97} & \bits{A7} & \bits{2D} & \bits{C4} & \bits{40} & \bits{D8} & \bits{12} & \bits{C8} & \bits{B4} & \bits{19} & \bits{91} & \bits{EF} & \bits{97} & \bits{0E} & \bits{2C}\\\bottomrule
+\end{tabular}}
+\end{center}
+\end{data}
+\task{a}{A cipher with $k=64$ key bits and $n=128$ block bits is used twice with independent keys. How many key pairs would brute force try? What is the size of each meet-in-the-middle table, and the total work? How many candidate key pairs are left after 1 and after 2 known pairs?}
+\task{b}{Toy: use the first two rows to list every candidate key pair $(g_1,g_2)$.}
+\task{c}{Use the last two rows to test your candidates with the second pair $(P',C')$. What are $K_1$ and $K_2$?}
+\task{d}{Compare the toy work with brute force over all key pairs.}
+\ifshowsolutions
+\newpage
+\continued{2}{Meet in the middle on a double cipher}
+\step{a}{Two 64-bit keys, a 128-bit block.}
+Brute force: $2^{64}\times2^{64}=2^{128}$ key pairs. Each table has $2^{64}$ entries, so building both costs $2^{64}+2^{64}=2^{65}$ cipher operations, with memory for $2^{64}$ entries.\par
+Candidates: after one pair about $2^{128-128}=2^{0}=1$ wrong key pair (plus the correct one), so a second pair is needed; after two pairs about $2^{128-256}=2^{-128}$.
+\step{b}{Look for values that appear in both rows.}
+The rows $T_{g_1}(\bits{43})$ and $T^{-1}_{g_2}(\bits{D1})$ share three values:
+\[T_{3}(\bits{43})=T^{-1}_{5}(\bits{D1})=\bits{D0},\qquad T_{A}(\bits{43})=T^{-1}_{8}(\bits{D1})=\bits{3B},\qquad T_{F}(\bits{43})=T^{-1}_{D}(\bits{D1})=\bits{C3}.\]
+So the candidates are $(3,5)$, $(A,8)$ and $(F,D)$. Part (a)'s count for this shape ($k=4$, $n=8$) predicts about one wrong candidate; here two wrong ones appeared, which is normal variation.
+\step{c}{A candidate survives if its two middle values agree for $(P',C')$ too.}
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+Candidate $(g_1,g_2)$ & $T_{g_1}(\bits{44})$ & $T^{-1}_{g_2}(\bits{25})$ & Equal?\\\midrule
+$(3,5)$ & \bits{40} & \bits{40} & Yes\\
+$(A,8)$ & \bits{2B} & \bits{C8} & No\\
+$(F,D)$ & \bits{AE} & \bits{97} & No\\\bottomrule
+\end{tabular}
+\end{center}
+\step{d}{Count table entries and tests.}
+Meet in the middle: $16+16=32$ table entries for the first pair, then 3 candidates to test. Brute force: $16\times16=256$ key pairs to try. In general the work drops from about $2^{2k}$ to about $2^{k+1}$.
+\answer{$K_1=3$ and $K_2=5$. For $k=64$, $n=128$: work about $2^{65}$ instead of $2^{128}$, with two known pairs.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q3
+\topic{3}{Solve a nonlinear system by linearization}{Five equations in two unknowns, modulo 13. Rename every monomial as a new unknown, and the system becomes linear.}
+\begin{data}
+All arithmetic is modulo 13. Find $x$ and $y$:
+\[\begin{array}{r@{\;\equiv\;}l@{\quad}l@{\qquad\qquad}r@{\;\equiv\;}l@{\quad}l}
+x^2+y^2+x&7&(1)&xy+2y&3&(4)\\
+x^2+y^2+3x&6&(2)&x^2+2y^2+xy&4&(5)\\
+xy+x+y&7&(3)&\multicolumn{3}{l}{\pmod{13}}
+\end{array}\]
+\textbf{Inverses modulo 13.}
+\begin{center}
+{\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccccccccc@{}}\toprule
+$a$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+$a^{-1}$ & 1 & 7 & 9 & 10 & 8 & 11 & 2 & 5 & 3 & 4 & 6 & 12\\\bottomrule
+\end{tabular}}
+\end{center}
+\end{data}
+\task{a}{How many pairs $(x,y)$ would a brute-force search try?}
+\task{b}{Linearize: set $z_1=x^2$, $z_2=xy$, $z_3=y^2$, $z_4=x$, $z_5=y$, and write equations (1) to (5) as linear equations in $z_1,\dots,z_5$.}
+\task{c}{Solve the linear system modulo 13. Hint: subtract (1) from (2), and (3) from (4).}
+\task{d}{Check that your values satisfy $z_1=x^2$, $z_2=xy$ and $z_3=y^2$. Why is this check needed?}
+\ifshowsolutions
+\newpage
+\continued{3}{Solve a nonlinear system by linearization}
+\step{a}{Each of $x$ and $y$ takes 13 values.}
+Brute force tries $13\times13=169$ pairs and checks the five equations for each.
+\step{b}{Replace each monomial by its new unknown.}
+\[\begin{array}{r@{\;\equiv\;}l@{\quad}l@{\qquad\qquad}r@{\;\equiv\;}l@{\quad}l}
+z_1+z_3+z_4&7&(1')&z_2+2z_5&3&(4')\\
+z_1+z_3+3z_4&6&(2')&z_1+2z_3+z_2&4&(5')\\
+z_2+z_4+z_5&7&(3')&\multicolumn{3}{l}{\pmod{13}}
+\end{array}\]
+\step{c}{Eliminate step by step; every step is modulo 13.}
+\[\begin{array}{@{}r@{\;:\;}l}
+(2')-(1') & 2z_4\equiv 6-7\equiv 12,\quad\text{so } z_4\equiv 12\cdot2^{-1}\equiv12\cdot7=84\equiv 6\\
+(4')-(3') & z_5-z_4\equiv 3-7\equiv 9,\quad\text{so } z_5\equiv 9+6=15\equiv 2\\
+(3') & z_2\equiv 7-z_4-z_5=7-6-2=-1\equiv 12\\
+(1') & z_1+z_3\equiv 7-z_4=1\\
+(5') & (z_1+z_3)+z_3\equiv 4-z_2,\ \text{so } z_3\equiv 4-12-1=-9\equiv 4\\
+(1') & z_1\equiv 1-z_3=-3\equiv 10
+\end{array}\]
+So $x=z_4=6$ and $y=z_5=2$.
+\step{d}{The new unknowns must agree with the monomials they replaced.}
+$x^2=36\equiv10=z_1$, $\;xy=12=z_2$, $\;y^2=4=z_3$. The check is needed because linearization treats $z_1,z_2,z_3$ as independent unknowns: the linear system knows nothing about $z_1=z_4^2$. If the values disagreed, the linear solution would not solve the original system. This is also why linearization needs at least as many equations as monomials.
+\answer{$x=6$, $y=2$: one linear solve instead of 169 trials.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q4
+\topic{4}{Break the 3-bit toy cipher with GF(2) equations}{Write the toy cipher from the lecture as equations in its key bits, linearize them, and solve. Then see why real ciphers need equations of high degree.}
+\begin{data}
+Block $p=p_2p_1p_0$ and key $k=k_2k_1k_0$ have 3 bits each. Over GF(2), $\oplus$ is XOR and a product such as $x_1x_2$ is AND.
+\[c=S(p\oplus k)\oplus k,\qquad
+S:\ \ y_0=x_0\oplus x_2\oplus x_1x_2,\quad y_1=x_1\oplus x_0\oplus x_0x_2,\quad y_2=x_2\oplus x_1\oplus x_0x_1\]
+\begin{center}
+{\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}l*{8}{c}@{}}\toprule
+$x$ & \bits{000} & \bits{001} & \bits{010} & \bits{011} & \bits{100} & \bits{101} & \bits{110} & \bits{111}\\\midrule
+$S(x)$ & \bits{000} & \bits{011} & \bits{110} & \bits{001} & \bits{101} & \bits{100} & \bits{010} & \bits{111}\\\bottomrule
+\end{tabular}}
+\end{center}
+Known pairs $(p,c)$: $(\bits{000},\bits{001})$, $(\bits{011},\bits{111})$ and $(\bits{110},\bits{100})$. Linearize with $u=k_0k_1$, $v=k_0k_2$, $w=k_1k_2$. The second and third pairs give, in the same way as the first:
+\[\begin{array}{lll}
+(4)\ \ w=0 & (5)\ \ k_0\oplus k_2\oplus v=1 & (6)\ \ k_0\oplus u=1\\
+(7)\ \ k_1\oplus w=0 & (8)\ \ v=1 & (9)\ \ k_0\oplus k_1\oplus u=1
+\end{array}\]
+\end{data}
+\task{a}{For the pair $p=\bits{000}$, $c=\bits{001}$, the S-box input is $x=k$. Derive the three equations (1) to (3), one for each bit of $c$.}
+\task{b}{Solve equations (1) to (9) for $k_0,k_1,k_2,u,v,w$. Check that $u$, $v$ and $w$ agree with the products of the key bits.}
+\task{c}{Confirm the key by encrypting $p=\bits{110}$.}
+\task{d}{A cipher with 64 key bits can be written as equations in which every monomial up to degree $d$ appears. How many unknowns does linearization create for $d=2$ and for $d=3$? Compare the solving time, about $N^{2.37}$ for $N$ unknowns, with brute force over $2^{64}$ keys. What does this tell a cipher designer?}
+\ifshowsolutions
+\newpage
+\continued{4}{Break the 3-bit toy cipher with GF(2) equations}
+\step{a}{Substitute $x=k$ into the S-box equations, then XOR with $k$.}
+\[\begin{aligned}
+c_0&=(k_0\oplus k_2\oplus k_1k_2)\oplus k_0=k_2\oplus k_1k_2=1&&\Rightarrow\ (1)\ \ k_2\oplus w=1\\
+c_1&=(k_1\oplus k_0\oplus k_0k_2)\oplus k_1=k_0\oplus k_0k_2=0&&\Rightarrow\ (2)\ \ k_0\oplus v=0\\
+c_2&=(k_2\oplus k_1\oplus k_0k_1)\oplus k_2=k_1\oplus k_0k_1=0&&\Rightarrow\ (3)\ \ k_1\oplus u=0
+\end{aligned}\]
+The final XOR with $k$ cancels one key bit in each line.
+\step{b}{Solve in order; each step uses one equation.}
+\[\begin{array}{@{}l@{\qquad}l}
+(4)\ \ w=0 & (6)\ \ k_0=1\oplus u=1\\
+(1)\ \ k_2=1\oplus w=1 & (8)\ \ v=1\\
+(7)\ \ k_1=w=0 & \\
+(3)\ \ u=k_1=0 &
+\end{array}\]
+Check the unused equations: (2) $k_0\oplus v=1\oplus1=0$, (5) $k_0\oplus k_2\oplus v=1\oplus1\oplus1=1$, (9) $k_0\oplus k_1\oplus u=1\oplus0\oplus0=1$. All hold. The products agree: $u=k_0k_1=0$, $v=k_0k_2=1$, $w=k_1k_2=0$. So $k=k_2k_1k_0=\bits{101}$.
+\step{c}{Encrypt with the key found.}
+$p\oplus k=\bits{110}\oplus\bits{101}=\bits{011}$, $\;S(\bits{011})=\bits{001}$, $\;\bits{001}\oplus\bits{101}=\bits{100}$: the known ciphertext.
+\step{d}{A monomial of degree $i$ picks $i$ of the 64 key bits, so there are $\binom{64}{i}$ of them.}
+\[d=2:\ N=\binom{64}{1}+\binom{64}{2}=64+2016=2080\approx2^{11},\qquad N^{2.37}\approx2^{26}\]
+\[d=3:\ N=2080+\binom{64}{3}=2080+41664=43{,}744\approx2^{15.4},\qquad N^{2.37}\approx2^{36.5}\]
+Both are far below $2^{64}$. A cipher whose equations had such low degree would be broken by linearization, so a designer must make the equations of high degree and use many monomials: the defence from the lecture.
+\answer{$k=\bits{101}$. For 64 key bits, degree 2 gives 2,080 unknowns and degree 3 gives 43,744: both far cheaper to solve than $2^{64}$ brute force.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q5
+\topic{5}{Shared birthdays in a class of 50}{Count pairs, not people, and use the approximation from the lecture.}
+\begin{data}
+Birthdays are independent and uniform over $M=365$ days. For $Q$ people, the probability that at least two share a birthday is $p=1-p'$, where
+\[p'=\Bigl(1-\tfrac1M\Bigr)\Bigl(1-\tfrac2M\Bigr)\cdots\Bigl(1-\tfrac{Q-1}{M}\Bigr),\qquad
+p\approx1-e^{-Q(Q-1)/(2M)},\qquad Q\approx\sqrt{2M\ln\tfrac{1}{1-p}}.\]
+Useful values: $\ln2\approx0.693$ and $\ln10\approx2.303$.
+\end{data}
+\task{a}{How many pairs of students are there in a class of 50? What is the expected number of pairs that share a birthday? Can this number be the probability of a shared birthday?}
+\task{b}{Use the approximation to estimate the probability that at least two of the 50 students share a birthday.}
+\task{c}{About how many students are needed for a 50\% chance of a shared birthday? For a 90\% chance?}
+\ifshowsolutions
+\newpage
+\continued{5}{Shared birthdays in a class of 50}
+\step{a}{Count the pairs; each pair matches with probability $1/365$.}
+\[\binom{50}{2}=\frac{50\times49}{2}=1225\ \text{pairs},\qquad \text{expected matching pairs}=\frac{1225}{365}\approx3.36.\]
+This cannot be a probability, because it is larger than 1. It is an average count: in many classes of 50, two or more pairs share birthdays, and each such pair adds to the average.
+\step{b}{Compute the exponent, then the probability.}
+\[\frac{Q(Q-1)}{2M}=\frac{50\times49}{730}\approx3.356,\qquad p\approx1-e^{-3.356}\approx1-0.035=0.965.\]
+The exact product gives $p\approx0.970$. Notice that the exponent is exactly the expected number of matching pairs from (a).
+\step{c}{Use the square-root rule.}
+\[p=0.5:\ \ Q\approx\sqrt{2\ln2}\,\sqrt{365}\approx1.18\times19.1\approx22.5,\ \text{so 23 students.}\]
+\[p=0.9:\ \ Q\approx\sqrt{2\times365\times\ln10}=\sqrt{730\times2.303}\approx\sqrt{1681}\approx41.0,\ \text{so 41 students.}\]
+The exact values agree: 23 students give $p\approx0.507$ and 41 students give $p\approx0.903$.
+\answer{1225 pairs and about 3.36 expected matches; $p\approx0.97$ for 50 students; 23 students for 50\% and 41 for 90\%.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q6
+\topic{6}{The direct birthday attack}{Estimate the cost of finding a collision for real output sizes, then attack a toy function by hand.}
+\begin{data}
+For a random-like function with $M=2^n$ possible outputs, about $1.18\sqrt{M}=1.18\times2^{n/2}$ evaluations give a 50\% chance of a collision. The direct attack stores every input--output pair. A computer evaluates the function $10^{12}$ times per second; one year is about $3.16\times10^{7}$ seconds.\par\medskip
+\textbf{Toy function.} $f(x)=S(x)\oplus\mathrm{ROTL}^2(x)$ on 4-bit values, built from the Lecture 2 toy S-box:
+\begin{center}
+{\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l*{16}{c}@{}}\toprule
+$x$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & A & B & C & D & E & F\\\midrule
+$f(x)$ & \bits{E} & \bits{0} & \bits{5} & \bits{D} & \bits{3} & \bits{A} & \bits{2} & \bits{5} & \bits{1} & \bits{C} & \bits{C} & \bits{2} & \bits{6} & \bits{E} & \bits{B} & \bits{8}\\\bottomrule
+\end{tabular}}
+\end{center}
+\end{data}
+\task{a}{For $n=64$, $n=128$ and $n=256$, how many evaluations does the attack need, and how long does it take?}
+\task{b}{For $n=128$, each stored pair takes 32 bytes. How much memory does the direct attack need?}
+\task{c}{With a fixed, known key $a$, why does the attack find no collision for $f(x)=\text{AES-128}(a,x)$, but does for $f(x)=\text{AES-128}(a,x)\oplus x$?}
+\task{d}{Toy: evaluate $f(0),f(1),f(2),\dots$ in order until an output repeats. How many evaluations did you need? Compare with $1.18\sqrt{16}$.}
+\task{e}{Using the whole table, list every collision of $f$.}
+\ifshowsolutions
+\newpage
+\continued{6}{The direct birthday attack}
+\step{a}{Halve the exponent, then divide by $10^{12}$.}
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+$n$ & Evaluations $1.18\times2^{n/2}$ & Time at $10^{12}$ per second & In words\\\midrule
+64 & $1.18\times2^{32}\approx5.1\times10^{9}$ & $0.005$ s & instant\\
+128 & $1.18\times2^{64}\approx2.2\times10^{19}$ & $2.2\times10^{7}$ s & about 8 months\\
+256 & $1.18\times2^{128}\approx4.0\times10^{38}$ & $4.0\times10^{26}$ s & about $1.3\times10^{19}$ years\\\bottomrule
+\end{tabular}
+\end{center}
+\step{b}{Multiply the number of stored pairs by their size.}
+$1.18\times2^{64}\times32\approx2.2\times10^{19}\times32\approx7\times10^{20}$ bytes, about 700 million terabytes. For $n=128$ the memory, not the computation, is the real obstacle.
+\step{c}{A collision needs two different inputs with the same output.}
+With a known key, AES can be decrypted, so $x\mapsto\text{AES-128}(a,x)$ is a permutation: different inputs always give different outputs, and no collision exists. Adding $\oplus\,x$ destroys this property; the result behaves like a random function, so collisions exist and the birthday attack finds one.
+\step{d}{Keep a list of the outputs and check each new one against it.}
+$f(0),\dots,f(7)=\bits{E},\bits{0},\bits{5},\bits{D},\bits{3},\bits{A},\bits{2},\bits{5}$. The 8th evaluation repeats $\bits{5}$: $f(2)=f(7)=\bits{5}$. The estimate $1.18\sqrt{16}\approx4.7$ is where the chance reaches 50\%; one run can stop earlier or later.
+\step{e}{Look for outputs that appear twice.}
+$f$ takes only 12 distinct values, so it has four collisions:
+\[f(0)=f(D)=\bits{E},\qquad f(2)=f(7)=\bits{5},\qquad f(6)=f(B)=\bits{2},\qquad f(9)=f(A)=\bits{C}.\]
+\answer{$n=128$: about $2.2\times10^{19}$ evaluations (8 months) but $7\times10^{20}$ bytes of memory. Toy: $f(2)=f(7)=\bits{5}$ after 8 evaluations.}
+\fi
+\newpage
+
+%% ---------------------------------------------------------------- Q7
+\topic{7}{Pollard's rho on the toy function}{Find a collision of the same toy function while storing only two values at a time.}
+\begin{data}
+Use the toy function $f$ of Question 6 and the starting point $x_0=\bits{3}$, with $x_{i+1}=f(x_i)$:
+\begin{center}
+{\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l*{16}{c}@{}}\toprule
+$x$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & A & B & C & D & E & F\\\midrule
+$f(x)$ & \bits{E} & \bits{0} & \bits{5} & \bits{D} & \bits{3} & \bits{A} & \bits{2} & \bits{5} & \bits{1} & \bits{C} & \bits{C} & \bits{2} & \bits{6} & \bits{E} & \bits{B} & \bits{8}\\\bottomrule
+\end{tabular}}
+\end{center}
+\begin{center}
+\begin{tabular}{@{}lp{0.52\textwidth}l@{}}\toprule
+Step & What to do & Result\\\midrule
+1 Detect & Advance the tortoise $x_i$ and the hare $x_{2i}$ until $x_{2i}=x_i$ & $i$ is a multiple of $u$\\
+2 Find the entry & One pointer at $x_0$, one at $x_i$; advance both one position at a time until $x_j=x_{j+i}$ & the first such $j$ is $a$\\
+3 Find the length & From the entry, advance until the pointer returns to the entry & the number of steps is $u$\\\bottomrule
+\end{tabular}
+\end{center}
+The collision: $x_{a-1}$ and $x_{a+u-1}$ are different and both map to the entry $x_a$.
+\end{data}
+\task{a}{Write out $x_0,x_1,x_2,\dots$ until a value repeats, and sketch the rho shape.}
+\task{b}{Step 1: run the tortoise and the hare. At which $i$ do they meet?}
+\task{c}{Steps 2 and 3: find the entry index $a$ and the cycle length $u$. Check that your $i$ is a multiple of $u$.}
+\task{d}{Write down the collision. Is it the one that the direct attack found in Question 6? How many values did each method store?}
+\ifshowsolutions
+\newpage
+\continued{7}{Pollard's rho on the toy function}
+\step{a}{Iterate $f$ from $x_0=\bits{3}$.}
+\begin{center}
+\begin{tabular}{@{}l*{11}{c}@{}}\toprule
+$i$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+$x_i$ & \bits{3} & \bits{D} & \bits{E} & \bits{B} & \bits{2} & \bits{5} & \bits{A} & \bits{C} & \bits{6} & \bits{2} & \bits{5}\\\bottomrule
+\end{tabular}
+\end{center}
+$x_9=x_4=\bits{2}$: the tail is \bits{3}, \bits{D}, \bits{E}, \bits{B}, and the cycle is $\bits{2}\to\bits{5}\to\bits{A}\to\bits{C}\to\bits{6}\to\bits{2}$.
+\step{b}{The tortoise moves one step, the hare two.}
+\begin{center}
+\begin{tabular}{@{}l*{5}{c}@{}}\toprule
+$i$ & 1 & 2 & 3 & 4 & 5\\
+Tortoise $x_i$ & \bits{D} & \bits{E} & \bits{B} & \bits{2} & \bits{5}\\
+Hare $x_{2i}$ & \bits{E} & \bits{2} & \bits{A} & \bits{6} & \bits{5}\\\bottomrule
+\end{tabular}
+\end{center}
+They meet at $i=5$: $x_{10}=x_5=\bits{5}$.
+\step{c}{Step 2 with pointers at $x_j$ and $x_{j+5}$; then step 3 around the cycle.}
+\begin{center}
+\begin{tabular}{@{}l*{5}{c}@{}}\toprule
+$j$ & 0 & 1 & 2 & 3 & 4\\
+$x_j$ & \bits{3} & \bits{D} & \bits{E} & \bits{B} & \bits{2}\\
+$x_{j+5}$ & \bits{5} & \bits{A} & \bits{C} & \bits{6} & \bits{2}\\\bottomrule
+\end{tabular}
+\end{center}
+The first match is at $j=4$, so the entry index is $a=4$ and the entry is $x_4=\bits{2}$. Step 3: $\bits{2}\to\bits{5}\to\bits{A}\to\bits{C}\to\bits{6}\to\bits{2}$ takes 5 steps, so $u=5$. The meeting index $i=5$ is indeed a multiple of $u$.
+\step{d}{The last tail point and the last cycle point both map to the entry.}
+$x_{a-1}=x_3=\bits{B}$ and $x_{a+u-1}=x_8=\bits{6}$, so $f(\bits{B})=f(\bits{6})=\bits{2}$. This is a different collision from Question 6, where the direct attack found $f(2)=f(7)=\bits{5}$: $f$ has four collisions, and each method finds whichever it meets first. The direct attack stored 8 values; the rho method stored only two at any time.
+\answer{$i=5$, $a=4$, $u=5$; collision $f(\bits{B})=f(\bits{6})=\bits{2}$, with almost no memory.}
+\fi
+\end{document}

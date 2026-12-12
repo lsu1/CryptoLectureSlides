@@ -1,0 +1,74 @@
+{
+  "worked examples": {
+    "ok": true,
+    "detail": ""
+  },
+  "glyph coverage": {
+    "ok": true,
+    "detail": []
+  },
+  "page count": {
+    "ok": true,
+    "detail": "63 pages, 63 records"
+  },
+  "fonts embedded": {
+    "ok": true,
+    "detail": []
+  },
+  "text inside margins": {
+    "ok": true,
+    "detail": []
+  },
+  "minimum body size 12 pt": {
+    "ok": true,
+    "detail": []
+  },
+  "session plan": {
+    "ok": true,
+    "detail": [
+      {
+        "kind": "teaching",
+        "start": "0:00",
+        "minutes": 60,
+        "label": "What a MAC is; CBC-MAC and its forgeries; CMAC and its birthday bound",
+        "slides": [
+          1,
+          26
+        ],
+        "raw_minutes": 57.5
+      },
+      {
+        "kind": "break",
+        "start": "1:00",
+        "minutes": 10,
+        "label": "Break",
+        "slides": [
+          27,
+          27
+        ]
+      },
+      {
+        "kind": "teaching",
+        "start": "1:10",
+        "minutes": 60,
+        "label": "MACs from hash functions, HMAC, authenticated encryption and AES-GCM",
+        "slides": [
+          28,
+          61
+        ],
+        "raw_minutes": 62.5
+      }
+    ]
+  },
+  "part estimates near 60 minutes": {
+    "ok": true,
+    "detail": [
+      57.5,
+      62.5
+    ]
+  },
+  "layout issues": {
+    "ok": true,
+    "detail": ""
+  }
+}

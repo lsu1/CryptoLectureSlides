@@ -1,8 +1,9 @@
+% MH6003 student handout. Run pdflatex twice for page references and bookmarks.
 \documentclass[12pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,tabularx,booktabs,array}
+\usepackage{lmodern,amsmath,amssymb,tabularx,booktabs,array,microtype,ragged2e}
 \usepackage[table]{xcolor}
-\usepackage[a4paper,left=22mm,right=22mm,top=22mm,bottom=21mm,headheight=26pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[a4paper,left=22mm,right=22mm,top=27mm,bottom=24mm,headheight=25pt,headsep=12pt,footskip=33pt]{geometry}
 \usepackage{fancyhdr,hyperref}
 \input{glyphtounicode}
 \pdfgentounicode=1
@@ -10,121 +11,389 @@
 \definecolor{teal}{HTML}{076E73}
 \definecolor{muted}{HTML}{435D69}
 \definecolor{rulegrey}{HTML}{B7CCCA}
-\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,
-  pdftitle={MH6003 Cryptography - Group project topics},
-  pdfsubject={AI for cryptography, post-quantum cryptography and two further projects},pdfauthor={MH6003 Cryptography}}
+\definecolor{accent}{HTML}{BF4A26}
+\microtypesetup{expansion=false}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksopen=true,
+  pdftitle={MH6003 Cryptography | Exploratory research project},
+  pdfsubject={Student guide, marking criteria and twelve group project briefs},
+  pdfauthor={MH6003 Cryptography},pdfdisplaydoctitle=true}
 \renewcommand{\familydefault}{\sfdefault}
-\color{ink}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
-\setlength{\emergencystretch}{9pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{12pt}
+\setlength{\RaggedRightParindent}{0pt}
+\setlength{\RaggedRightParfillskip}{0pt plus 1fil}
+\setlength{\RaggedRightRightskip}{0pt plus 2.5em}
+\hyphenpenalty=10000
+\raggedbottom
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\bfseries MH6003\enspace\textcolor{teal}{/}\enspace Cryptography}
-\fancyhead[R]{\small Group project topics}
-\fancyfoot[L]{\footnotesize\color{muted}Proposed topics for instructor review}
-\fancyfoot[R]{\footnotesize\color{muted}\thepage}
+\fancyhead[R]{\small\color{muted}Group research project\enspace\textcolor{teal}{/}\enspace 2026--27}
+\fancyfoot[L]{\small\hyperlink{menu}{Topics}\quad\hyperlink{plan}{Project plan}\quad
+  \hyperlink{ai}{AI and evidence}\quad\hyperlink{marks}{Grading}}
+\fancyfoot[R]{\small\bfseries\color{ink}\thepage}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .6pt\hfill}}
-\newcommand{\pagetitle}[1]{{\fontsize{27}{30}\selectfont\bfseries #1\par}\vspace{5pt}}
-\newcommand{\project}[3]{%
-  \pdfbookmark[1]{#1. #2}{project#1}%
-  \hypertarget{topic#1}{}{\small\bfseries\color{teal}TOPIC #1\enspace /\enspace #3\par}
-  {\raggedright\fontsize{17}{20}\selectfont\bfseries #2\par}\vspace{1pt}}
-\newcommand{\entry}[2]{{\raggedright\textcolor{teal}{\bfseries #1}\enspace #2\par}}
-\newcommand{\reading}[1]{{\small\color{muted}Starting point\enspace #1\par}}
-\newcommand{\topicbreak}{\vspace{6pt}{\color{rulegrey}\hrule}\vspace{7pt}}
-\newcommand{\spot}[3]{\hyperlink{topic#1}{\textbf{#1}\enspace #2} & #3\\}
-\newcommand{\track}[1]{\multicolumn{2}{@{}l}{\textcolor{teal}{\bfseries #1}}\\}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .5pt\hfill}\vspace{5pt}}
+\newcommand{\kicker}[1]{\par{\color{accent}\rule[3pt]{19pt}{2.3pt}}\enspace
+  {\fontsize{10.5}{13}\selectfont\color{teal}\bfseries #1\par}\nobreak}
+\newcommand{\heading}[1]{{\raggedright\fontsize{25}{28}\selectfont\bfseries #1\par}\nobreak}
+\newcommand{\block}[1]{\par\addvspace{10pt}\noindent{\large\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\guide}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[0]{#2}{bm#1}\kicker{#3}\heading{#4}}
+\newcommand{\topic}[5]{%
+  \clearpage\hypertarget{topic#1}{}\label{p#1}\pdfbookmark[0]{#1. #4}{bm#1}%
+  \kicker{#1\enspace / \enspace #2\hfill Difficulty #3/5}%
+  {\raggedright\fontsize{23}{26}\selectfont\bfseries #4\par}\nobreak
+  {\small\color{muted}\textbf{Helpful background}\enspace #5\par}\vspace{5pt}}
+\newcommand{\discussion}[1]{\par\addvspace{10pt}{\color{muted}\textbf{For discussion}\enspace\emph{#1}\par}}
+\newcommand{\reading}[1]{\par\vfill\smallskip{\color{rulegrey}\hrule}\vspace{5pt}
+  {\small\textbf{Starting points}\enspace #1\par}}
+\newcommand{\track}[1]{\addlinespace[6pt]\multicolumn{4}{@{}l}{\bfseries\color{ink}#1}\\[-1pt]}
+\newcommand{\spot}[3]{\hyperlink{topic#1}{\textbf{#1}}&\hyperlink{topic#1}{#2}& #3/5 &
+  \hyperlink{topic#1}{\pageref*{p#1}}\\}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
 \begin{document}
-\pdfbookmark[0]{Project menu}{menu}
-\pagetitle{Group project topics}
-{\large Three AI projects, three post-quantum projects and two further options.\par}
-\medskip
-\begin{tabularx}{\linewidth}{@{}*{3}{>{\raggedright\arraybackslash}X}@{}}
-\toprule
-\textbf{By week 7} & \textbf{Weeks 8--11} & \textbf{End of week 11}\\
-Form a team of 3--4 and choose a topic. & Carry out the four-week project. & Submit the project report.\\
-\bottomrule
-\end{tabularx}
+\color{ink}\RaggedRight
+\hypertarget{menu}{}\pdfbookmark[0]{Choose a project}{bmmenu}
+\kicker{STUDENT GUIDE\enspace / \enspace 12 TOPICS}
+\heading{Exploratory research project}
+{\large\bfseries Teams of 3--4\quad\textcolor{teal}{/}\quad 30\% of the course grade\par}
+Choose a cryptography question your team can answer with evidence. AI tools are welcome at every stage. A well-supported negative result can earn full marks.
 
-The group project contributes \textbf{30\% of the course grade}. A prototype or computational experiment is preferred. In the report, explain the research question, method, results and limitations. Identify each member's contribution.
-
-\vspace{5pt}
-{\large\bfseries Which question would your group like to answer?\par}
-{\small Select a title to open its brief. Groups may also propose another cryptography question of comparable scope.\par}
 \begingroup
-\renewcommand{\arraystretch}{1.36}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.48\linewidth} >{\raggedright\arraybackslash}X@{}}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}L{22pt}Y L{67pt}r@{}}
 \toprule
-\textbf{Project} & \textbf{What the report could show}\\
+\multicolumn{2}{@{}l}{\textbf{Select a question to open its brief}}&\textbf{Difficulty}&\textbf{Page}\\
 \midrule
-\track{AI for cryptography}
-\spot{1}{Recognising classical ciphers}{Whether a classifier improves on a statistical rule}
-\spot{2}{Learning to select small S-boxes}{Whether a model saves work in a component-design search}
-\spot{3}{Checking an AI's reasoning about cipher rounds}{Which claims and counterexamples survive an exact check}
-\midrule
-\track{Post-quantum cryptography}
-\spot{4}{The cost of post-quantum key establishment}{Bytes exchanged and time taken by each method}
-\spot{5}{Post-quantum signatures for software updates}{How lattice and hash-based signatures affect a device fleet}
-\spot{6}{Polynomial multiplication inside ML-KEM}{Why the transform multiplies coefficients in pairs}
-\midrule
-\track{Hash functions and privacy}
-\spot{7}{Merkle proofs for a file catalogue}{How verification costs grow with catalogue size}
-\spot{8}{Counting private responses with two servers}{What each server learns and what the tally reveals}
+\track{A\quad AI for cryptography}
+\spot{A1}{Can a model recognise a classical cipher?}{3}
+\spot{A2}{Can AI help design better S-boxes?}{4}
+\spot{A3}{Can an LLM justify a cryptographic claim?}{3}
+\spot{A4}{Can a neural net spot toy cipher output?}{4}
+\spot{A5}{Can AI generate secure randomness?}{3}
+\track{B\quad Cryptography for AI}
+\spot{B1}{Can a model predict on encrypted data?}{4}
+\spot{B2}{What does secure aggregation hide?}{4}
+\track{C\quad Post-quantum cryptography}
+\spot{C1}{What does a move to ML-KEM cost?}{3}
+\spot{C2}{Which signature fits a software update?}{3}
+\spot{C3}{Why does ML-KEM multiply in pairs?}{5}
+\track{D\quad Modern applied cryptography}
+\spot{D1}{How small can a Merkle proof be?}{3}
+\spot{D2}{What can a private tally reveal?}{4}
 \bottomrule
 \end{tabularx}
 \endgroup
 
-\newpage
-\pagetitle{AI for cryptography}
-\project{1}{Can a model recognise a classical cipher?}{Supervised classification}
-\entry{Rationale}{Block transposition preserves letter counts, while a repeating Vigenère key can change them. Can a classifier use additional patterns to distinguish these ciphers on short passages?}
-\entry{Suggested implementation}{Encrypt passages of three lengths from public-domain books both ways, using fresh keys and identical formatting. Choose lengths that avoid padding. Compare logistic regression on letter and adjacent-pair frequencies with a threshold on the index of coincidence. Fit both methods on training data. Hold out entire books and new keys for testing.}
-\entry{Expected outcome}{Give a confusion matrix and accuracy by length for each method. Remove the adjacent-pair features and retest to see what they contributed. Explain one difficult passage.}
-\reading{Lecture 1 on coincidence. \href{https://scikit-learn.org/stable/modules/cross_validation.html}{Scikit-learn guide to grouped evaluation}}
-\topicbreak
-\project{2}{Can learning reduce the cost of choosing an S-box?}{Machine learning for component design}
-\entry{Rationale}{Consider four-bit substitution boxes (S-boxes) that permute the 16 possible values. Designers want to avoid input differences that too often yield the same output difference. A model could help decide which candidate tables merit exact scoring.}
-\entry{Suggested implementation}{For each nonzero input difference $a$, count the occurrences of each $S(x)\oplus S(x\oplus a)$ over all 16 inputs $x$. The largest count is the score to minimise. Use the 16 table entries as features and train a small tree ensemble to predict the score. Have it rank fresh candidates, then score its choices exactly. Compare with random selection from the same pool.}
-\entry{Expected outcome}{Across several seeds, plot the best exact score found against the number of labelled tables used, including the training set. Report runtime with model fitting included. Explain what this one design criterion measures.}
-\reading{\href{https://doc.sagemath.org/html/en/reference/cryptography/sage/crypto/sbox.html}{SageMath S-box reference and difference tables}}
-\topicbreak
-\project{3}{Can a language model justify a reversibility claim?}{AI-assisted mathematical reasoning}
-\entry{Rationale}{An eight-bit Feistel round can be invertible even when its inner function is many-to-one. Small maps let us check every input and see whether a language model can justify its claim.}
-\entry{Suggested implementation}{Generate a balanced set of invertible and many-to-one eight-bit maps from simple Feistel and substitution rules. Enumerate all 256 inputs to label each map. On held-out examples, compare a direct yes/no prompt with one that asks for an inverse description or two different inputs with the same output. Use the same model version for both.}
-\entry{Expected outcome}{Report accuracy and false claims of invertibility. Check proposed collisions directly and proposed inverses on all inputs. Walk through one response and show whether its justification holds.}
-\reading{Lecture 2, slides 40--57, on permutations, substitution and Feistel rounds.}
+{\small\textbf{Choosing a level.} A 3/5 topic builds on course ideas. A 4/5 topic needs more independent reading or implementation. A 5/5 topic needs substantial algebra. Every topic uses the same marking criteria.\par}
+\block{Key dates}
+Form your team and choose a topic \textbf{by Week 7}. The project runs during \textbf{Weeks 8--11}. Submit your report and supporting files by the \textbf{end of Week 11}.
 
-\newpage
-\pagetitle{Post-quantum cryptography}
-\project{4}{What does an ML-KEM exchange cost?}{Key establishment}
-\entry{Rationale}{Ephemeral X25519 uses elliptic curves. ML-KEM is a post-quantum key-encapsulation mechanism. Both let two peers establish a shared secret, but the messages they exchange differ. What does that difference cost on a connection with limited bandwidth?}
-\entry{Suggested implementation}{Run X25519 and ML-KEM-768 between two local processes using existing libraries and fresh exchange keys. Count both X25519 public keys. For ML-KEM, count the recipient's public key and the ciphertext sent in response. Check that both peers obtain the same secret within each method. Time key generation and the remaining operations separately.}
-\entry{Expected outcome}{Draw both message flows. Report bytes and median operation times with variability. Estimate transmission time at a stated link speed, distinguishing it from measured computation. Identify the authentication and framing costs outside the experiment.}
-\reading{\href{https://doi.org/10.6028/NIST.FIPS.203}{FIPS 203, ML-KEM}\enspace$\cdot$\enspace\href{https://www.rfc-editor.org/rfc/rfc7748.html}{RFC 7748, X25519}}
-\topicbreak
-\project{5}{Which signature suits a software update?}{Lattice and hash-based signatures}
-\entry{Rationale}{A publisher signs an update once, but every device downloads and verifies its signature. A short signature and a fast verifier can therefore matter differently to the publisher and to the devices.}
-\entry{Suggested implementation}{Compare lattice-based ML-DSA-65 with hash-based SLH-DSA-SHA2-192s using library implementations. Both target NIST security category 3. Sign the same release manifest with each, using separate keys. Verify the original manifest and check that an edited manifest is rejected. Measure signature and public-key sizes, signing time and verification time on the same machine.}
-\entry{Expected outcome}{For one release and 1,000 devices with preinstalled public keys, calculate total signature bytes downloaded and separate one-time signing from per-device verification. Recommend a scheme for a stated bandwidth or compute budget.}
-\reading{\href{https://doi.org/10.6028/NIST.FIPS.204}{FIPS 204, ML-DSA}\enspace$\cdot$\enspace\href{https://doi.org/10.6028/NIST.FIPS.205}{FIPS 205, SLH-DSA}}
-\topicbreak
-\project{6}{Why does ML-KEM multiply coefficients in pairs?}{Lattice-scheme arithmetic}
-\entry{Rationale}{ML-KEM computes polynomial products modulo $X^{256}+1$ with coefficients modulo 3329. Its number-theoretic transform (NTT) breaks this product into 128 small products. Each acts on a pair of coefficients.}
-\entry{Suggested implementation}{Write a direct polynomial multiplier as a reference. Then implement the FIPS 203 forward transform, pair multiplication and inverse transform in the same language. Check products on monomials and seeded random inputs. One revealing boundary case is $X^{255}X=-1$ in this ring.}
-\entry{Expected outcome}{Trace one coefficient pair through multiplication. Use the roots of unity available modulo 3329 to explain why the transform stops at pairs. Compare arithmetic counts and time for the full product, including transformations in both directions.}
-\reading{\href{https://doi.org/10.6028/NIST.FIPS.203}{FIPS 203, NTT and multiplication algorithms}}
+\textbf{Have your own question?} You can propose a project of comparable scope. See the \hyperlink{plan}{project plan on page 2} for guidance and the \hyperlink{marks}{marking criteria on page 4} before you choose.
 
-\newpage
-\pagetitle{Hash functions and privacy}
-\project{7}{How much data proves membership in a catalogue?}{Merkle trees}
-\entry{Rationale}{A device knows the trusted root hash of an ordered file catalogue. To verify a file digest at a given position, it could download the entire list. A Merkle tree lets it check that one entry using the hashes along a single path. How does the saving change with catalogue size?}
-\entry{Suggested implementation}{Build a binary tree over ordered lists of file digests using SHA-256 and separate prefixes for leaves and internal nodes. Start with powers of two. Generate and verify proofs, keeping track of sibling order. Test a changed digest and an incorrect path. Compare with sending the full ordered list and checking the same root.}
-\entry{Expected outcome}{Produce a verifier and plot proof bytes and verification hashes against catalogue size. Derive the sibling-hash cost for $2^h$ entries and check it against the measurements. Explain how the device obtains a trusted root in your scenario.}
-\reading{\href{https://www.rfc-editor.org/rfc/rfc9162.html\#section-2.1}{RFC 9162, Merkle trees and inclusion proofs}}
-\topicbreak
-\project{8}{Can two servers tally private responses?}{Secret sharing}
-\entry{Rationale}{A class wants an exact count of yes votes. Each counting server can add its inputs while seeing only a random share of each vote. What information becomes visible once the tally is published?}
-\entry{Suggested implementation}{Simulate binary votes and two servers that follow the protocol and do not collude. Choose a modulus $q$ larger than the number of voters. For each vote $v$, send a fresh uniform share $r$ modulo $q$ to one server and $(v-r)\bmod q$ to the other. Add the server totals modulo $q$. Compare the results and traffic with a direct tally at several class sizes.}
-\entry{Expected outcome}{Check exact totals, including all-zero and all-one classes. Report bytes per voter under a stated encoding. Explain why either server's individual share is uniform for both possible votes, and give a case where the released total reveals someone's response.}
-\reading{\href{https://csrc.nist.gov/projects/pec}{NIST Privacy-Enhancing Cryptography project}}
+\guide{plan}{Project plan}{01\enspace / \enspace GETTING STARTED}{Plan a four-week investigation}
+Your goal is to make a claim that another team can check. You can reproduce a published result, compare alternatives or find a condition under which a familiar claim fails. You do not need a publishable discovery.
+\block{Choose a question you can finish}
+Start with a brief that interests you. Check whether your team can access the data, tools and computing resources. Pick one question and agree on a comparison that could change your minds. For a topic of your own, send the instructors your question, a starting reference and a plan for collecting evidence. Obtain approval by Week 7.
+
+Early release gives you time to browse over Christmas and New Year if you wish. Holiday work is optional. Plan the required investigation for the four official weeks.
+\block{How to use the briefs}
+\textbf{1\quad Foundation (required).} Explain the cryptographic idea, state your assumptions and reproduce a small example with a known answer.
+
+\textbf{2\quad Investigation (required).} Choose and justify a method. Compare it with a credible baseline. Test at least one condition that could affect your conclusion. Include the evidence specified in the brief.
+
+\textbf{3\quad Independent extension (optional).} Follow a surprising result or investigate a harder case. A thoughtful decision within the core study can earn full credit for independent work. Use the discussion question to test your reasoning within the team. No separate answer is due.
+\block{Suggested milestones}
+\begingroup\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}L{60pt}Y@{}}
+\toprule
+\textbf{Week 8} & Draft a one-page plan with your question, hypothesis, baseline, measure of success and division of work. Verify one small case.\\
+\midrule
+\textbf{Week 9} & Run a pilot. Check the data and investigate any implausibly good result. Agree on the final evaluation before inspecting test results.\\
+\midrule
+\textbf{Week 10} & Complete the comparison. Repeat measurements where appropriate and examine a failure, boundary case or unexpected outcome.\\
+\midrule
+\textbf{Week 11} & Have a teammate reproduce a key result from the instructions. Refine your claims, check citations and submit the package on page~4.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+{\small These milestones are for your team. Only the final package is due for grading. Share technical work across the team. For example, one member might build the baseline, a second test an alternative and a third design independent checks. A fourth could examine robustness. Review one another's work before writing the report.\par}
+
+\guide{ai}{AI and evidence}{02\enspace / \enspace RESEARCH PRACTICE}{Using AI and checking the evidence}
+You may use AI for literature searches, mathematical explanations, experimental design, coding, debugging, data analysis, figures and report writing. Your team is responsible for every claim, citation, calculation and line of submitted code. Choose tools you can access within your budget. No paid AI subscription is required.
+\block{What counts as verification?}
+\textbf{Sources.} Open the cited paper or standard, confirm its authors and title, and locate the passage that supports the claim. Cite the original source. Check whether your experiment uses the same parameters and assumptions.
+
+\textbf{Mathematics and code.} Work through a small case by hand, use published test vectors or compare with an independent implementation. Agreement between two chatbots alone gives little evidence of correctness.
+
+\textbf{Experiments.} Keep the underlying measurements. Record software versions, settings, seeds and hardware where relevant. For an AI model under study, save the prompts, model identifier, date, sampling settings where available, and outputs needed to check the scores. Report inaccessible settings and service limits.
+\block{What if the idea does not work?}
+Suppose a model finds good S-boxes using fewer exact evaluations, but fitting the model takes longer than random search. Both results matter. Show the quality reached at equal budgets, include the training cost and discuss when that cost might be recovered.
+
+\textbf{A rigorous negative finding can earn full marks.} Distinguish it from an inconclusive test with too few observations or a program that never ran. If the pilot fails, narrow the question, validate a smaller experiment and explain what remains uncertain.
+\block{AI use statement}
+Name the tools you used and describe what they contributed and what you verified or corrected. If you used no AI, say so. A full chat history is unnecessary. Here is an example.
+
+{\small\itshape We used [tool and version] to draft a plotting script and edit the discussion. We checked the plotted medians against the raw timings. The draft omitted model fitting from the total, so we corrected the script and regenerated Figure 2.\par}
+\block{Research boundaries}
+Use public or synthetic data. Run tests on teaching examples in your own lab or on systems you have explicit permission to use. Keep sensitive data, private keys, access tokens and confidential material out of AI services and submissions. Never present invented measurements or references as real.
+
+\guide{marks}{Submission and grading}{03\enspace / \enspace ASSESSMENT}{What to submit and how we grade}
+Submit one package per team by the \textbf{end of Week 11}. The project counts for \textbf{30\% of the course grade}. The table shows how we divide the project marks.
+\block{Submission checklist}
+\textbf{Report (PDF).} Aim for 8--12 pages excluding references and appendices. Explain your question, relevant literature, method, results, limitations and conclusion. Include a figure or table that directly answers the question. Cite borrowed code, data and figures as well as written sources.
+
+\textbf{Reproducibility files.} Include source code or notebooks, dependencies, data or data-generation instructions, and the measurements behind the main result. Give a short README with commands, expected output and a quick example.
+
+\textbf{Contributions and AI use.} Name each member's work and one result they checked. Include the AI use statement described on page~3. Be ready to explain your choices individually if the instructors request clarification.
+\block{Marking criteria}
+\begingroup
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}L{117pt}rY@{}}
+\toprule
+\textbf{Criterion} & \textbf{Weight} & \textbf{What strong work shows}\\
+\midrule
+Cryptographic\newline understanding & 20\% & Explain the relevant security property, mathematics and assumptions. Identify what the construction cannot guarantee.\\
+\midrule
+Question and literature & 10\% & Ask a precise question. Use credible sources to explain what is known and what you will test.\\
+\midrule
+Implementation and correctness & 15\% & Verify the core computation independently. Include meaningful edge cases or controls.\\
+\midrule
+Experimental design and reproducibility & 20\% & Justify the baseline and metrics, control confounding factors and provide a repeatable procedure.\\
+\midrule
+Critical analysis and interpretation & 20\% & Quantify uncertainty where appropriate, examine alternative explanations and limit claims to the evidence.\\
+\midrule
+Independent thinking and creativity & 10\% & Explain a consequential decision your team made and show how it shaped the investigation.\\
+\midrule
+Report quality and clarity & 5\% & Label figures, units and assumptions clearly. Connect conclusions to results and sources.\\
+\midrule
+\textbf{Total} & \textbf{100\%} & \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\textbf{How to earn credit for independent thinking.} Explain one choice you made beyond following a recipe. For example, show why changing the test split made a result more credible. A larger model or a more expensive experiment earns no extra marks by itself.
+
+\linespread{1.10}\selectfont
+\topic{A1}{AI for cryptography}{3}{Can a model recognise a classical cipher?}{Classical ciphers, probability and basic classification}
+A block transposition preserves the number of times each letter appears. A repeating Vigenère key can change those counts. How much does a learned classifier gain over a simple statistical rule when the text is short or the key length is unfamiliar?
+
+\block{Foundation}
+Take passages from several public-domain books. Encrypt each passage both ways with fresh keys and identical formatting. Use three message lengths that avoid padding. Verify that each cipher decrypts correctly. Fit a threshold on the index of coincidence using training data. Explain why this statistic might separate the two families and where you expect it to fail.
+
+\block{Investigation}
+Choose a classifier and justify its features. You could start with logistic regression on letter and adjacent-pair frequencies. Keep all passages from each book in the same split, along with every encrypted version. Reserve whole books and fresh keys for the final test. Compare the model with your threshold at each length. Remove one feature group and repeat the comparison. What evidence would distinguish a cipher pattern from an effect of the text collection?
+
+\block{Evidence to include}
+Show the split by book, class sizes, confusion matrices and accuracy by length for both methods. Describe the variation across runs. Examine a difficult passage and connect the error to a property of the cipher. Distinguish recognising the algorithm from recovering a message.
+
+\block{Optional extension}
+Test on unseen key lengths or a new language. Alternatively, add another classical cipher and explain which distinctions should become harder. Keep the original test results for comparison.
+
+\discussion{Would your conclusion change if each test book came from an author absent from training?}
+\reading{Lecture 01 on coincidence\quad\href{https://scikit-learn.org/stable/modules/cross_validation.html}{Scikit-learn, grouped cross-validation}}
+
+\topic{A2}{AI for cryptography}{4}{Can AI help design better S-boxes?}{XOR, block ciphers, basic optimisation or machine learning}
+In a block cipher, the substitution box (S-box) provides nonlinearity. A model might help find promising substitutions. Exact checks on small tables are cheap, however. Under what conditions does the model save time or improve the quality of the best table found?
+
+\block{Foundation}
+Use four-bit S-boxes that permute the values $0$ to $15$. For each nonzero input difference $a$, count how often each output difference $S(x)\oplus S(x\oplus a)$ occurs as $x$ ranges over all 16 inputs. The largest count across these rows is the differential uniformity. Smaller is better for this criterion. Verify one row by hand and explain why the zero input difference is excluded.
+
+\block{Investigation}
+Compare random selection with a learned ranking method or an evolutionary search. Choose a quality target and budgets before testing. Evaluate shortlisted tables exactly. Use fresh trials and comparable candidate sources. Count any labelled training tables and time all preparation, fitting, ranking and exact scoring. Compare success rates across seeds at equal evaluation budgets and equal elapsed time. What explains the result when you include all costs?
+
+\block{Evidence to include}
+Give one checked difference table, a plot of best score against work and a breakdown of elapsed time. Report how often each method reaches the target. Explain why a strong result on one S-box property cannot establish the security of a whole cipher.
+
+\block{Optional extension}
+Add a second objective such as nonlinearity or algebraic degree. Show how the choice of metric alters the ranking. Alternatively, study whether reusing a trained model across independent searches offsets the initial cost.
+
+\discussion{What would make a second design criterion worth the extra cost of evaluating it?}
+\reading{Lecture 02 on substitution\quad\href{https://doc.sagemath.org/html/en/reference/cryptography/sage/crypto/sbox.html}{SageMath, S-box properties}}
+
+\topic{A3}{AI for cryptography}{3}{Can an LLM justify a cryptographic claim?}{Functions, permutations, Feistel rounds and basic scripting}
+A Feistel round can be reversible even when its inner function maps several inputs to the same output. Can a large language model (LLM) explain why a particular map is reversible, or does it merely guess the right answer?
+
+\block{Foundation}
+Build a small, balanced collection of reversible and many-to-one eight-bit maps. Include Feistel rounds and both bijective and many-to-one substitutions. For each map, enumerate all 256 inputs to establish the correct label independently. Work through one example by hand. Make sure the names and formatting of the questions do not give away the labels.
+
+\block{Investigation}
+Use one accessible language model to compare a direct yes/no question with a request for a checkable justification. Ask for an inverse when the answer is yes and two distinct inputs with the same output otherwise. Reserve unseen examples for evaluation. Fix the scoring rules before testing. Check candidate inverses on all inputs and verify proposed collisions directly. Decide how to score missing or ambiguous answers. Never execute untrusted model output.
+
+\block{Evidence to include}
+Report label accuracy, false claims of reversibility and the fraction of answers with valid justifications. Include denominators and show how you handled incomplete outputs. Walk through a response where the reasoning was particularly informative or misleading. Discuss what the results can establish about mathematical reasoning.
+
+\block{Optional extension}
+Try a second model, unfamiliar map structures or a verification step that gives the model a chance to revise its answer. Keep the test set and comparison budget consistent. Does the change improve the explanations as well as the labels?
+
+\discussion{How would you score a correct answer supported by a false argument?}
+\reading{Lecture 02, slides 40--57\quad\href{https://cacr.uwaterloo.ca/hac/about/chap7.pdf}{Handbook of Applied Cryptography, Ch.~7}}
+
+\topic{A4}{AI for cryptography}{4}{Can a neural net spot toy cipher output?}{Block ciphers, experimental controls and basic neural networks}
+Imagine a neural classifier separates a toy cipher's output from a random reference. Is it detecting a property of the transformation, a pattern in the inputs or an artefact of how the data were generated?
+
+\block{Foundation}
+Work entirely with a small classroom permutation, such as an eight-bit Feistel network, and synthetic data. Compare it with a uniformly shuffled permutation of the same domain. Give both transformations identically distributed inputs. Check that your maps are permutations. Explain why a single output from a uniform input is itself uniform under either map.
+
+\block{Investigation}
+Choose a structured input distribution, for example a fixed first half with a varying second half. Treat a batch of output bytes as one observation. Generate each batch with a single toy key or a single reference permutation. Draw fresh inputs independently with replacement. Train a small neural network and compare it with a simple statistic such as the frequency of one bits. Hold out entire keys and reference permutations. Vary the number of toy rounds. Use balanced labels and identical sample sizes and encodings.
+
+\block{Evidence to include}
+Plot both methods against round count with variation across independent trials. Include a shuffled-label control and the uniform-input case. Investigate any unexpected advantage in the controls. State precisely what the classifier observed and why the finding is limited to this toy experiment.
+
+\block{Optional extension}
+Repeat the study with a different input distribution or batch size. Predict what should change before running the experiment. Investigate whether the result persists under a new random seed.
+
+\discussion{If the neural network beats chance on uniform inputs, what would you check first?}
+\reading{Lecture 02 on Feistel rounds\quad\href{https://scikit-learn.org/stable/common_pitfalls.html}{Scikit-learn, data leakage and controls}}
+
+\topic{A5}{AI for cryptography}{3}{Can AI generate secure randomness?}{Probability, descriptive statistics and pseudorandom generators}
+A string of digits from a generative AI model may look random. Which measurements can expose a detectable pattern? What would you still need to know before trusting the underlying process to generate secret keys?
+
+\block{Foundation}
+Use only simulated outputs with no security purpose. Collect short binary strings from an accessible generative model. Compare them with a seeded general-purpose pseudorandom generator, an operating-system cryptographic random source and a deliberately biased coin. Match the requested lengths and number of samples. State how you handle malformed or incomplete responses and report their frequency.
+
+\block{Investigation}
+Choose two or three tests, such as the fraction of ones, run lengths or repeated substrings. Predict how each will behave on the biased control. Vary one condition, such as prompt wording or sequence length. Repeat the experiment and use reference samples of the same size to judge how much variation to expect by chance. Record generation settings and distinguish independent requests from pieces of a single response.
+
+\block{Evidence to include}
+Give the exact sampling procedure, sample counts, a plot of the test statistics and uncertainty estimates. Separate evidence of bias from evidence about unpredictability. Explain why passing a finite battery of statistical tests cannot certify a secure random generator. Never use model output for real keys, tokens or nonces.
+
+\block{Optional extension}
+Compare a sample with a publicly seeded generator whose output anyone can reproduce. Can sequences from that generator appear typical on every test you chose? Explain what an observer who knows the seed could predict.
+
+\discussion{If the same sequence appeared twice, how would you decide whether that was surprising?}
+\reading{\href{https://doi.org/10.6028/NIST.SP.800-22r1a}{NIST SP 800-22 Rev.~1a, statistical tests}\quad
+\href{https://www.rfc-editor.org/rfc/rfc4086.html}{RFC 4086, randomness}}
+
+\topic{B1}{Cryptography for AI}{4}{Can a model predict on encrypted data?}{Linear models, vector arithmetic and basic programming}
+A client wants a prediction from a server without sending readable features. How much extra time and communication does encrypted inference require, and when can an approximation change the prediction?
+
+\block{Foundation}
+Train a small linear classifier on public or synthetic data. Keep the model weights public and use a library that supports CKKS, a homomorphic encryption scheme for approximate arithmetic. The client encrypts a feature vector. The server computes the score $w^\top x+b$ on the ciphertext and returns it. Only the client holds the secret key, decrypts the score and applies the classification threshold. Test a few examples by hand before scaling up.
+
+\block{Investigation}
+Compare encrypted and ordinary inference on the same held-out examples. Choose one variable, such as the number of examples per batch. Keep the model, test set and security parameters fixed. Separate setup costs from the time spent encrypting, evaluating and decrypting each batch. Measure transmitted bytes, score errors, label disagreements and accuracy against the true labels. Examine predictions near the decision threshold, where a small error might matter most.
+
+\block{Evidence to include}
+Draw the message flow and identify who can see the features, weights and predictions. Give the library version and parameters, a cost comparison and an error plot. If no prediction changes, explain what your measurements tell you about the margins in this test set.
+
+\block{Optional extension}
+Try a second way of packing data into ciphertexts. Under what workload does the extra preparation pay off? Alternatively, compare two feature dimensions and explain where the additional cost arises.
+
+\discussion{What could the server learn from the size of a request, even if the features stay encrypted?}
+\reading{\href{https://github.com/microsoft/SEAL}{Microsoft SEAL examples} \quad \href{https://arxiv.org/abs/2104.03152}{TenSEAL and encrypted tensors}}
+
+\topic{B2}{Cryptography for AI}{4}{What does secure aggregation hide?}{Basic machine learning, vectors and modular arithmetic}
+In federated learning, each client keeps its training data locally but sends a model update to a coordinator. Can the coordinator learn the sum of those updates while individual contributions stay hidden? What does this protection cost?
+
+\block{Foundation}
+Partition a small public or synthetic dataset among a few simulated clients of equal size. Train a simple model with ordinary federated averaging. Encode the signed updates as scaled integers in each round. Let each client pair privately share a fresh, independent uniform random mask vector in every round. One adds it and the other subtracts it modulo $q$. Check that the masks cancel in the sum. Choose $q$ large enough to recover the signed total without ambiguity.
+
+\block{Investigation}
+Assume full participation, no collusion and a coordinator that follows the protocol but records everything it receives. Compare ordinary averaging, unmasked integer averaging and masked integer averaging on the same training schedule. Vary the encoding precision or client count. Which differences in model accuracy arise from rounding? Measure runtime and communication, stating how you account for private mask distribution in your simulation.
+
+\block{Evidence to include}
+Trace a small update by hand and check the masked sum against the unmasked integer sum every round. Plot learning curves and costs. Explain what the coordinator observes, what the aggregate might reveal and which assumptions a real deployment would need to revisit.
+
+\block{Optional extension}
+Compare the federated model with one trained centrally. Alternatively, simulate a client leaving after masks are shared and explain why the remaining masks fail to cancel.
+
+\discussion{If the coordinator already knows all but one update, what can the sum disclose?}
+\reading{\href{https://proceedings.mlr.press/v54/mcmahan17a.html}{McMahan et al., federated averaging} \quad \href{https://doi.org/10.1145/3133956.3133982}{Bonawitz et al., secure aggregation}}
+
+\topic{C1}{Post-quantum cryptography}{3}{What does a move to ML-KEM cost?}{Public-key cryptography and basic performance measurement}
+A sensor and a server need a shared secret before they can communicate privately. When they switch from elliptic-curve key agreement to a post-quantum key encapsulation mechanism (KEM), how much of the delay comes from computation and how much from moving bytes?
+
+\block{Foundation}
+Use existing libraries to run ephemeral X25519 and ML-KEM-768 between two local processes. Describe the security assumptions and intended strength of each method. Generate fresh keys for each exchange and verify that both peers derive the same secret within each trial. Draw the two message flows. Count both public keys for X25519 and the encapsulation key and ciphertext for ML-KEM. Check your byte counts against the specifications.
+
+\block{Investigation}
+Choose two contrasting connections and justify your assumptions about bandwidth and latency. Time key generation separately from the other operations at each endpoint. Repeat the measurements and report medians and variability. For a payload of $B$ bytes and a rate of $R$ bits per second, the transmission time alone is $8B/R$ seconds. Build a delay estimate from your message flows, accounting for which operations can overlap. At what link speed would your recommendation change, if at all?
+
+\block{Evidence to include}
+Show annotated message flows, a timing distribution and one worked delay estimate. Separate measured values from predictions. Identify any omitted costs such as authentication, packet framing and retransmissions. Explain why matching secrets alone cannot establish the identity of a peer.
+
+\block{Optional extension}
+Try ML-KEM-512 and ML-KEM-1024, or study a documented hybrid exchange. Explain the security goals of each option before comparing costs. Check whether your prediction holds on a locally simulated slow link.
+
+\discussion{How would reusing a public key affect your cost model and your security assumptions?}
+\reading{\href{https://doi.org/10.6028/NIST.FIPS.203}{FIPS 203, ML-KEM} \quad \href{https://www.rfc-editor.org/rfc/rfc7748.html}{RFC 7748, X25519}}
+
+\topic{C2}{Post-quantum cryptography}{3}{Which signature fits a software update?}{Digital signatures and basic performance measurement}
+A publisher signs a release manifest once. Each of 1,000 devices must download and verify the signature before installing the update. Which post-quantum signature would you recommend if the devices have limited bandwidth or processing time?
+
+\block{Foundation}
+Compare lattice-based ML-DSA-65 and hash-based SLH-DSA-SHA2-192s. Both target NIST security category 3. Include Ed25519 as a classical reference and explain the difference in security assumptions. Use library implementations with separate key pairs. Sign the same manifest bytes with each scheme, verify the original and confirm that changing one field invalidates the signature.
+
+\block{Investigation}
+Measure public-key and signature sizes. Repeat signing and verification on the same machine and report how much the timings vary. Assume that devices already hold trusted public keys and that each downloads its own copy of the signature. For one release, calculate fleet-wide signature traffic and distinguish the publisher's signing time from each device's verification time. Choose a realistic device budget, justify it and examine whether your decision survives a tighter limit. Explain what your test machine can tell you about the target devices.
+
+\block{Evidence to include}
+Present a comparison table, verification test results and a worked budget for one release. Identify which constraint drives your recommendation. Explain what protects the software image itself when the publisher signs only its manifest.
+
+\block{Optional extension}
+Model a transition period in which each release carries both a classical and a post-quantum signature. Decide which signatures old and new devices must verify. How would this transition change download costs and the security of each device group?
+
+\discussion{Would your recommendation change if a device installed one update a day for ten years?}
+\reading{\href{https://doi.org/10.6028/NIST.FIPS.204}{FIPS 204, ML-DSA} \quad \href{https://doi.org/10.6028/NIST.FIPS.205}{FIPS 205, SLH-DSA} \quad \href{https://www.rfc-editor.org/rfc/rfc8032.html}{RFC 8032, Ed25519}}
+
+\topic{C3}{Post-quantum cryptography}{5}{Why does ML-KEM multiply in pairs?}{Modular arithmetic, polynomial rings and algorithms}
+ML-KEM multiplies polynomials modulo $X^{256}+1$ with coefficients modulo $3329$. Its number-theoretic transform (NTT) produces 128 pairs of coefficients. Why does the transform stop at pairs, and when does this arithmetic save time?
+
+\block{Foundation}
+Start with a small example. Over the integers modulo $13$, check that $X^4+1=(X^2-5)(X^2+5)$. Multiply two linear polynomials modulo one of these quadratic factors. Then write a direct multiplier for the full ML-KEM ring, using $X^{256}=-1$ to reduce high powers. Include a boundary test for $X^{255}X$.
+
+\block{Investigation}
+Implement the FIPS 203 forward NTT, pair multiplication and inverse NTT in the same language as your direct multiplier. Verify round trips and compare complete products on monomials and seeded random inputs. Use the factorisation of $3329-1$ to determine which roots of unity exist. Connect that fact to the quadratic factors of $X^{256}+1$ and explain what each coefficient pair represents. Compare modular operation counts and repeated timings for complete products, including both forward transforms and the inverse. Does the faster method on paper win in your implementation?
+
+\block{Evidence to include}
+Trace one pair product using its actual quadratic factor. Present your correctness checks and separate arithmetic counts from runtime. Explain one implementation choice that could affect the comparison, and identify where ML-KEM uses these products.
+
+\block{Optional extension}
+Suppose one polynomial stays fixed for many products. Cache its transform and measure how the average cost changes as the number of products grows. Account for the initial work and the extra storage.
+
+\discussion{Why might fewer modular multiplications still lead to a longer running time?}
+\reading{\href{https://doi.org/10.6028/NIST.FIPS.203}{FIPS 203, Algorithms 9--12 on transforms and multiplication}}
+
+\topic{D1}{Modern applied cryptography}{3}{How small can a Merkle proof be?}{Hash functions, binary trees and basic programming}
+A device holds a trusted root hash for an ordered catalogue. It needs to verify several file digests at known positions. How much data can it save when the requested files share part of a Merkle proof?
+
+\block{Foundation}
+Build a binary Merkle tree over a list of file digests. Use SHA-256 with distinct byte prefixes for leaves and internal nodes. Start with $2^h$ entries. Generate an inclusion proof for one position and verify it against the trusted root. Show how the position determines sibling order. Check that changing a digest or supplying an incorrect path causes rejection.
+
+\block{Investigation}
+Compare sending the entire ordered list, separate inclusion proofs and a combined proof that shares repeated branches. For the combined proof, send only the sibling hashes the verifier cannot reconstruct from the requested leaves and their shared paths. Choose a workload, such as a software update that requests adjacent or scattered entries. Vary catalogue size and request size. Count verification hashes and transmitted bytes, including any indices or other metadata required by your encoding.
+
+\block{Evidence to include}
+Draw one combined proof and mark each hash that the verifier can recompute. Derive the sibling-hash cost for one leaf in a perfect tree and compare it with your measurements. Explain how the device obtains a trusted, current root and when sharing branches saves little.
+
+\block{Optional extension}
+Support a catalogue with an uneven final level. Alternatively, investigate how much of a cached proof remains useful after a file changes and a new root becomes available.
+
+\discussion{What could go wrong if the device accepted a valid proof under an old root?}
+\reading{\href{https://www.rfc-editor.org/rfc/rfc9162.html}{RFC 9162, section 2.1, Merkle trees and inclusion proofs}}
+
+\topic{D2}{Modern applied cryptography}{4}{What can a private tally reveal?}{Modular arithmetic, probability and basic programming}
+A class wants an exact count of yes votes without giving either counting server a readable ballot. Even if each server sees a random share of every vote, what might someone infer from the totals the class publishes?
+
+\block{Foundation}
+Simulate binary votes and two servers that follow the protocol and never collude. Choose a modulus $q$ larger than the class size. For each vote $v$, draw a fresh uniform $r$ modulo $q$. Send $r$ to one server and $(v-r)\bmod q$ to the other. Each server adds its shares. Combine the two totals modulo $q$ and compare with a direct count, including unanimous classes.
+
+\block{Investigation}
+Use synthetic ballots only. Choose a publication policy, such as releasing the class total and a subgroup total. For small classes, enumerate the ballot assignments consistent with the released figures. How often is a particular response the same in every consistent assignment? Compare against releasing only the class total. State what an observer knows about subgroup membership and how you generate the simulated classes.
+
+\block{Evidence to include}
+Prove that either server's individual share has the same distribution for both votes. Report bytes per voter under a stated encoding and compare with direct collection. Give one revealing and one ambiguous example, then recommend a publication policy and explain what useful information it sacrifices.
+
+\block{Optional extension}
+Investigate whether withholding totals for small groups protects individuals when larger groups overlap. Alternatively, compare an exact tally with a policy that publishes a range of possible totals.
+
+\discussion{Can either server learn a vote from a published total even if every share is uniform?}
+\reading{\href{https://securecomputation.org/}{Evans et al., A Pragmatic Introduction to Secure Multi-Party Computation}}
+
 \end{document}

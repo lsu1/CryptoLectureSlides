@@ -9,7 +9,7 @@
   },
   "page count": {
     "ok": true,
-    "detail": "63 pages, 63 records"
+    "detail": "68 pages, 68 records"
   },
   "fonts embedded": {
     "ok": true,
@@ -35,7 +35,7 @@
           1,
           28
         ],
-        "raw_minutes": 58.0
+        "raw_minutes": 60.0
       },
       {
         "kind": "break",
@@ -54,18 +54,46 @@
         "label": "MD5, SHA-1, SHA-2, SHA-3 and applications",
         "slides": [
           30,
-          61
+          64
         ],
-        "raw_minutes": 60.5
+        "raw_minutes": 60.0
       }
     ]
   },
-  "part estimates near 60 minutes": {
+  "part timings": {
     "ok": true,
     "detail": [
-      58.0,
-      60.5
+      60.0,
+      60.0
     ]
+  },
+  "slide timings": {
+    "ok": true,
+    "detail": ""
+  },
+  "closing quiz": {
+    "ok": true,
+    "detail": ""
+  },
+  "manifest matches source": {
+    "ok": true,
+    "detail": ""
+  },
+  "session timings match source": {
+    "ok": true,
+    "detail": ""
+  },
+  "register reveals": {
+    "ok": true,
+    "detail": ""
+  },
+  "guide includes all slides": {
+    "ok": true,
+    "detail": ""
+  },
+  "guide answer key": {
+    "ok": true,
+    "detail": ""
   },
   "layout issues": {
     "ok": true,

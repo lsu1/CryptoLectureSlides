@@ -176,26 +176,33 @@ def sponge(c, o, w):
     """S0 -> (xor P0) -> f -> S1 -> (xor P1) -> f -> S2 ... S_final -> digest from the rate."""
     blocks = o.get('blocks', ['P₀', 'P₁'])
     sw, rh, ch, fw = 56, 44, 26, 92
+    # Share spare width across the XOR and permutation connections.
+    spacing = ((w - 2 * sw - 70 - 146) / len(blocks) - sw - fw - 20) / 2
     top = 42; mid = top + rh / 2
+    cap_mid = top + rh + ch / 2
     x = 0
     state(c, x, top, sw, rh, ch, 'S₀')
     for i, p in enumerate(blocks):
-        sx = x + sw; xc = sx + 28
+        sx = x + sw; xc = sx + spacing
         arrow(c, sx, mid, xc - 10, mid)
         xor(c, xc, mid)
         labelled(c, xc, 0, p, 44, 28, PEACH, CORAL, 14)
         arrow(c, xc, 28, xc, mid - 10, CORAL)
-        fx = xc + 26
+        fx = xc + spacing
         arrow(c, xc + 10, mid, fx, mid)
+        # Capacity bypasses the XOR, but enters the same 1600-bit permutation.
+        arrow(c, sx, cap_mid, fx, cap_mid)
         box(c, fx, top, fw, rh + ch, TEAL)
         text(c, fx + fw / 2, top + 30, 'KECCAK-p', 13, True, WHITE, True)
         text(c, fx + fw / 2, top + 48, '[1600,24]', 12, False, WHITE, True)
         x = fx + fw + 20
-        arrow(c, fx + fw, top + (rh + ch) / 2, x, top + (rh + ch) / 2)
+        arrow(c, fx + fw, mid, x, mid)
+        arrow(c, fx + fw, cap_mid, x, cap_mid)
         state(c, x, top, sw, rh, ch, 'S' + '₁₂₃₄₅'[i])
     # dotted continuation, then the final state
     x0 = x + sw; x = x0 + 70
-    line(c, x0 + 4, top + (rh + ch) / 2, x - 4, top + (rh + ch) / 2, TEAL, 1.6, (2, 4))
+    for y in (mid, cap_mid):
+        line(c, x0 + 4, y, x - 4, y, TEAL, 1.6, (2, 4))
     text(c, (x0 + x) / 2, top - 6, 'more blocks', 12, False, MUTED, True)
     state(c, x, top, sw, rh, ch, o.get('final_label', 'S_final'))
     ex = x + sw
@@ -220,7 +227,9 @@ def rate_capacity(c, o, w):
 
 # ---------------------------------------------------------------- Keccak state
 def grid(c, x0, y0, cell, marks=None, star=False, cols_hi=(), axis=True, dark=False, row_hi=()):
-    marks = marks or {}
+    marks = dict(marks or {})
+    if star and not dark:
+        marks.setdefault((0, 0), '')
     if axis:
         text(c, x0 + 2.5 * cell, y0 - 22, 'x →', 12, False, MUTED if not dark else COOL, True)
         for i in range(5):
@@ -244,9 +253,16 @@ def grid(c, x0, y0, cell, marks=None, star=False, cols_hi=(), axis=True, dark=Fa
 
 
 def keccak_state(c, o, w):
+    """Use coral for a selected lane or row, and blue for related lanes."""
     cell = o.get('cell', 34)
-    x0 = o.get('x0', 40); y0 = 30
-    grid(c, x0, y0, cell, o.get('marks'), o.get('star', False), o.get('cols', ()), row_hi=o.get('rows', ()))
+    x0 = o.get('x0', max(40, (w - 5 * cell) / 2)); y0 = 30
+    marks = dict(o.get('marks', {}))
+    if 'row' in o:
+        for x in range(5):
+            marks.setdefault((x, o['row']), '')
+    if 'lane' in o:
+        marks[o['lane']] = 'L'
+    grid(c, x0, y0, cell, marks, o.get('star', False), o.get('cols', ()), row_hi=o.get('rows', ()))
     if o.get('caption'):
         text(c, x0 + 2.5 * cell, y0 + 5 * cell + 22, o['caption'], 13, False, MUTED, True)
     return y0 + 5 * cell + (28 if o.get('caption') else 6)
@@ -255,28 +271,60 @@ def keccak_state(c, o, w):
 def pi_move(c, o, w):
     cell = o.get('cell', 28)
     src, dst = o['src'], o['dst']
-    x1, x2 = 40, w / 2 + 70
-    text(c, x1 + 2.5 * cell, 0, 'Before π (state A)', 13, True, INK, True)
-    text(c, x2 + 2.5 * cell, 0, 'After π (state B)', 13, True, INK, True)
-    grid(c, x1, 40, cell, {src: 'L'})
-    grid(c, x2, 40, cell, {dst: 'L'})
-    arrow(c, x1 + 5 * cell + 22, 40 + 2.5 * cell, x2 - 46, 40 + 2.5 * cell, TEAL, 2.4)
-    return 40 + 5 * cell + 6
+    x1, x2 = w * .25 - 2.5 * cell, w * .75 - 2.5 * cell
+    y = 52
+    text(c, x1 + 2.5 * cell, 13, f'Before π   A[{src[0]},{src[1]}]', 14, True, INK, True)
+    text(c, x2 + 2.5 * cell, 13, f'After π   B[{dst[0]},{dst[1]}]', 14, True, INK, True)
+    grid(c, x1, y, cell, {src: 'L'})
+    grid(c, x2, y, cell, {dst: 'L'})
+    arrow(c, x1 + 5 * cell + 22, y + (src[1] + .5) * cell,
+          x2 - 60, y + (dst[1] + .5) * cell, TEAL, 2.4)
+    return y + 5 * cell + 6
 
 
 def columns(c, o, w):
     """theta: five column parities with the updated column and its two neighbours marked."""
-    target = o.get('x', 2); gap = 12; x0 = o.get('x0', 6)
-    bw = min(42, (w - x0 - 4 * gap) / 5); bh = o.get('bh', 130)
-    for x in range(5):
-        xx = x0 + x * (bw + gap)
-        fill = PEACH if x == target else COOL if x in ((target - 1) % 5, (target + 1) % 5) else LIGHT
-        box(c, xx, 18, bw, bh, fill, 4)
-        text(c, xx + bw / 2, 10, f'x = {x}', 12, False, MUTED, True)
-        text(c, xx + bw / 2, 18 + bh + 20, f'C[{x}]', 13, True, CORAL if x == target else INK, True)
-    text(c, x0, 18 + bh + 44, 'updated column: coral', 12, False, CORAL)
-    text(c, x0, 18 + bh + 60, 'its two neighbours: blue', 12, False, MUTED)
-    return 18 + bh + 64
+    target = o.get('x', 2)
+    left, right = (target - 1) % 5, (target + 1) % 5
+    cell = min(28, (w - 44) / 5)
+    x0 = o.get('x0', 0) + (w - 5 * cell) / 2
+    grid(c, x0, 30, cell, {(target, y): '' for y in range(5)}, cols_hi=(left, right))
+    y = 30 + 5 * cell + 18
+    legend(c, w / 2, y, [(COOL, f'Parities C[{left}] and C[{right}]')])
+    legend(c, w / 2, y + 22, [(PEACH, f'XOR D[{target}] into column {target}')])
+    return y + 30
+
+
+def legend(c, cx, y, items, size=13):
+    """Centred key with one square per label."""
+    swatch, gap = 13, 18
+    widths = [swatch + 7 + width(label, size) for _, label in items]
+    x = cx - (sum(widths) + gap * (len(items) - 1)) / 2
+    for (color, label), item_width in zip(items, widths):
+        box(c, x, y - 11, swatch, swatch, color, radius=0)
+        text(c, x + swatch + 7, y, label, size)
+        x += item_width + gap
+
+
+def avalanche(c, o, w):
+    """Two SHA-256 digests and their XOR in display order, high bit first."""
+    from hash_examples import CHECK_A, CHECK_B, CHECK_DIGESTS, CHECK_BITS
+
+    a, b = (int(digest, 16) for digest in CHECK_DIGESTS)
+    panels = [(CHECK_A, a, TEAL, ('0', '1')),
+              (CHECK_B, b, TEAL, ('0', '1')),
+              (f'{CHECK_BITS} bits changed ({CHECK_BITS / 256:.2%})', a ^ b, CORAL, ('Same', 'Changed'))]
+    cell = 13
+    top = 30
+    for j, (heading, value, ink, labels) in enumerate(panels):
+        cx = w * (j + .5) / 3
+        text(c, cx, 17, heading, 16, True, INK, True)
+        for i, bit in enumerate(f'{value:0256b}'):
+            row, col = divmod(i, 16)
+            x = cx + (col - 8) * cell
+            box(c, x, top + row * cell, cell - 1, cell - 1, ink if bit == '1' else PALE, radius=0)
+        legend(c, cx, 260, [(PALE, labels[0]), (ink, labels[1])], size=14)
+    return 268
 
 
 def flow(c, o, w):
@@ -300,7 +348,7 @@ def draw(c, name, options, x, y, w):
     try:
         fn = {'chain': chain, 'bits': bits, 'compression': compression, 'registers': registers, 'sponge': sponge,
               'rate_capacity': rate_capacity, 'keccak_state': keccak_state, 'pi_move': pi_move, 'columns': columns,
-              'flow': flow}[name]
+              'flow': flow, 'avalanche': avalanche}[name]
         return fn(c, options, w)
     finally:
         c.restoreState()

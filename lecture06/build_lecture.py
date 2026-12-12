@@ -53,7 +53,8 @@ def drawblocks(c, blocks, x, y, w, number):
             if typ == 'b':
                 c.setFillColor(TEAL); c.circle(x + 4, y - 11, 3, stroke=0, fill=1)
             xx = x + 22 if typ == 'b' else x; ww = w - 22 if typ == 'b' else w
-            y = para(c, b[1], xx, y, ww) - 14
+            size = b[2] if typ == 'p' else 18
+            y = para(c, b[1], xx, y, ww, size) - (size - 4)
         elif typ == 'code':
             _, label, s, *opts = b; fs = opts[0] if opts else 19
             s = s.replace('∥', '||')  # DejaVu Sans Mono has no U+2225
@@ -101,7 +102,7 @@ def drawblocks(c, blocks, x, y, w, number):
             for i, row in enumerate([headers] + rows):
                 cells = []
                 for j, cell in enumerate(row):
-                    face = 'Bold' if i == 0 else ('Mono' if j in mono_cols else 'Sans')
+                    face = 'Bold' if i == 0 or i in b[6] else ('Mono' if j in mono_cols else 'Sans')
                     if face == 'Mono':
                         cell = str(cell).replace('∥', '||')
                     st = ParagraphStyle('cell', fontName=face, fontSize=fs, leading=fs * 1.24,
@@ -124,7 +125,8 @@ def drawblocks(c, blocks, x, y, w, number):
                                    ('RIGHTPADDING', (0, 0), (-1, -1), 10), ('TOPPADDING', (0, 0), (-1, -1), pad),
                                    ('BOTTOMPADDING', (0, 0), (-1, -1), pad), ('LINEBELOW', (0, 0), (-1, 0), 1, TEAL)]
                                   + [('BACKGROUND', (cc, rr), (cc, rr), colors.HexColor('#F6D9CE'))
-                                     for rr, cc in (b[5] if len(b) > 5 else [])]))
+                                     for rr, cc in b[5]]
+                                  + [('BACKGROUND', (0, rr), (-1, rr), COOL) for rr in b[6]]))
             _, hh = t.wrap(w, 1000); t.drawOn(c, x, y - hh); y -= hh + 13
         elif typ == 'two':
             gap = 28; ratio = b[3] if len(b) > 3 else .5
@@ -197,7 +199,7 @@ def build():
         c.bookmarkPage(f'slide-{n}')
         if s['section'] not in seen:
             c.addOutlineEntry(s['section'].title(), f'slide-{n}', level=0, closed=False); seen.add(s['section'])
-        elif n > MAIN_COUNT:
+        if n > MAIN_COUNT:
             c.addOutlineEntry(s['title'], f'slide-{n}', level=1, closed=False)
         if s['kind'] == 'cover':
             cover(c, len(slides)); c.showPage(); continue

@@ -1,6 +1,6 @@
 """Worked examples for Lecture 06: hash functions.
 
-Every number on the slides comes from this file. Run it directly to check them all.
+Run this file to check the calculations used in the lecture.
 
 - SHA-1, SHA-256 and SHA3-256 are implemented here in plain Python and checked against
   hashlib, so the message-expansion words and Keccak step examples come from tested code.
@@ -69,6 +69,8 @@ def collision_search():
 
 
 COLLISION_EVALS, COLLISION_A, COLLISION_B, COLLISION_VALUE = collision_search()
+DIGEST_SIZES = [(128, 'MD5'), (160, 'SHA-1'), (224, 'SHA-224, SHA3-224'),
+                (256, 'SHA-256, SHA3-256'), (384, 'SHA-384, SHA3-384'), (512, 'SHA-512, SHA3-512')]
 BIRTHDAY_16 = 1.18 * 2 ** 8          # 1.18 sqrt(M) with M = 2^16
 MESSAGES_PER_DIGEST = 512 - 256      # 512-bit messages onto 256-bit digests: 2^256 each on average
 
@@ -387,7 +389,7 @@ PI_EXERCISE = pi_target(3, 1)
 # =========================================================== applications
 CHECK_A, CHECK_B = 'MH6003 Lecture 06', 'MH6003 Lecture 07'
 CHECK_DIGESTS = (hashlib.sha256(CHECK_A.encode()).hexdigest(), hashlib.sha256(CHECK_B.encode()).hexdigest())
-UBUNTU = 'e5b72e9cfe20988991c9cd87bde43c0b691e3b67b01f76d23f8150615883ce11'   # as given in the reference
+
 
 
 def bit_difference(a, b):
@@ -431,7 +433,10 @@ def verify():
     assert SHA3 == [(224, 1152, 448), (256, 1088, 512), (384, 832, 768), (512, 576, 1024)]
     assert SHA3_ROWS == [(24, 1060, 1), (1084, 0, 1), (1085, 1087, 2), (2000, 172, 2)]
     assert DIGESTS['SHA3_256'] == sha3(ABC).hex()
-    assert len(UBUNTU) == 64
+    assert min(n for n, _ in DIGEST_SIZES if n // 2 >= 128) == 256
+    assert DM_CHAIN == [0, 12, 11, 14] and MMO_CHAIN == [0, 7, 1, 12]
+    assert CHECK_BITS == 130 and bit_difference(CHECK_A.encode().hex(), CHECK_B.encode().hex()) == 1
+    assert tuple(sha256(m.encode()).hex() for m in (CHECK_A, CHECK_B)) == CHECK_DIGESTS
     assert SAMPLE_DIGESTS[0][2] == DIGESTS['SHA256'] and all(len(d) == 64 for _, _, d in SAMPLE_DIGESTS)
     return True
 
@@ -453,6 +458,7 @@ def summary():
         digests=DIGESTS,
         sha3=dict(parameters=SHA3, blocks=SHA3_ROWS, chi=(CHI_IN, CHI_OUT), pi=(PI_EXAMPLE, PI_EXERCISE),
                   rc0=hx(RC[0], 16)),
+        ideal_strength_bits=[dict(digest=n, preimage=n, collision=n // 2) for n, _ in DIGEST_SIZES],
         checksum=dict(messages=(CHECK_A, CHECK_B), digests=CHECK_DIGESTS, bits_different=CHECK_BITS),
     )
 

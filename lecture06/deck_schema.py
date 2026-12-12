@@ -7,7 +7,7 @@ def slide(title, blocks=None, *, section='', sub='', take='', kind='normal', not
                 kind=kind, notes=notes, minutes=minutes, source=source, mode=mode)
 
 
-def P(text): return ('p', text)
+def P(text, size=18): return ('p', text, size)
 def B(text): return ('b', text)
 def C(label, text, size=19, marks=()):
     """Code box. marks: (line, start, end, note) spans to outline in coral, with an optional note after them."""
@@ -15,9 +15,9 @@ def C(label, text, size=19, marks=()):
 def M(tex): return ('math', tex)
 
 
-def T(headers, rows, widths=None, mono=(), hi=()):
-    """mono: column indices in monospace; hi: (row, col) cells to tint, row 0 = header."""
-    return ('table', headers, rows, widths, tuple(mono), tuple(hi))
+def T(headers, rows, widths=None, mono=(), hi=(), emphasis=()):
+    """mono: column indices in monospace; hi: (row, col) cells to tint; emphasis: highlighted rows. Row 0 = header."""
+    return ('table', headers, rows, widths, tuple(mono), tuple(hi), tuple(emphasis))
 
 
 def Two(left, right, ratio=.5): return ('two', left, right, ratio)

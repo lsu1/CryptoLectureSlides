@@ -197,6 +197,38 @@
     ],
     "rc0": "0000000000000001"
   },
+  "ideal_strength_bits": [
+    {
+      "digest": 128,
+      "preimage": 128,
+      "collision": 64
+    },
+    {
+      "digest": 160,
+      "preimage": 160,
+      "collision": 80
+    },
+    {
+      "digest": 224,
+      "preimage": 224,
+      "collision": 112
+    },
+    {
+      "digest": 256,
+      "preimage": 256,
+      "collision": 128
+    },
+    {
+      "digest": 384,
+      "preimage": 384,
+      "collision": 192
+    },
+    {
+      "digest": 512,
+      "preimage": 512,
+      "collision": 256
+    }
+  ],
   "checksum": {
     "messages": [
       "MH6003 Lecture 06",

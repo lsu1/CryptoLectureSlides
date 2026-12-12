@@ -1,8 +1,8 @@
 """Lecture 06 slide content: hash functions.
 
-Scope follows the supplied reference deck (MH4311 Lecture 10, Hash Functions, Wu Hongjun),
-in its order, as a 2-hour lecture with one 10-minute break. Every number is taken from
-hash_examples.py, which computes and checks it.
+Based on Wu Hongjun’s MH4311 Lecture 10. The class adds practical decisions,
+a comparison of SHA-256 and SHA3-256, and a closing quiz. Worked examples
+are computed in hash_examples.py.
 """
 from copy import deepcopy
 
@@ -45,6 +45,10 @@ def dm_lines(chain, msg, mmo=False):
     return '\n'.join(out)
 
 
+def power(exponent):
+    return '2' + str(exponent).translate(str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹'))
+
+
 PRE = X.PREIMAGE_FIRST
 COL_A, COL_B = X.COLLISION_A, X.COLLISION_B
 
@@ -61,7 +65,7 @@ intro = [
                   'structure, Merkle–Damgård padding and two compression functions'],
             ['Break', '10 minutes'],
             ['2', 'MD5, SHA-1 and SHA-2 · SHA-3: the sponge construction and KECCAK-p · applications']], [120, 736]),
-        P('The birthday attack of Lecture 05 returns today: it sets the collision resistance of every hash function.')],
+        P('How does the birthday attack from Lecture 05 limit the security of a 256-bit digest?')],
         take='A hash function turns any message into a short digest of fixed length.', minutes=2,
         notes='Show the two-part structure and the break. In the reference’s course outline, hash functions sit with '
               'the birthday attack and message authentication codes, after symmetric-key encryption.'),
@@ -72,13 +76,13 @@ properties = [
     divider('01 / What a hash function must do', [
         'Any message in, a fixed-length digest out',
         'Three security properties, and the generic attack on each'],
-        'In practice, each digest should identify exactly one message.', 'HASH FUNCTIONS',
+        'Collisions must exist. How hard is it to find one?', 'HASH FUNCTIONS',
         'This part follows the first ten pages of the reference.'),
     s('Any length in, fixed length out', [
         B('A hash function maps a message of arbitrary length to an output of fixed length. In computer science, hash '
           'functions are widely used for fast lookup and indexing, for example in hash tables.'),
-        B('For a <b>cryptographic</b> hash function, each output should uniquely represent one input message. The '
-          'output is called the <b>message digest</b>.'),
+        B('A <b>cryptographic hash function</b> produces a fingerprint called a <b>message digest</b>. '
+          'Finding two different messages with the same digest should be computationally infeasible.'),
         T(['Message', 'Length', 'SHA-256 digest: the first 64 of its 256 bits'],
           [[label, f'{bits:,} bits', short(d)] for label, bits, d in X.SAMPLE_DIGESTS], [300, 160, 396], mono=(2,)),
         P('In this course, “hash function” always means a cryptographic hash function.')],
@@ -87,32 +91,31 @@ properties = [
         notes='The three digests were computed with SHA-256, which Part 2 opens up. Point out that "abc" and "abd" '
               'differ in one letter but their digests look unrelated, and that eight million bits still give 256.'),
     s('Can a digest stand for one message?', [
-        B('The input space is arbitrarily large, much larger than the digest space. So in theory many messages map to '
-          'the same digest.'),
-        B('Count them: there are 2⁵¹² messages of 512 bits but only 2²⁵⁶ digests of 256 bits. On average, '
-          '2²⁵⁶ of those messages share each digest.'),
-        B('<b>Solution:</b> if it is computationally infeasible to find two different messages with the same digest, '
-          'then in practice each digest identifies one message.')],
+        B('There are 2⁵¹² possible 512-bit messages. SHA-256 has only 2²⁵⁶ possible outputs.'),
+        M(r'\frac{2^{512}\ \text{messages}}{2^{256}\ \text{digest values}}=2^{256}\ '
+          r'\text{messages per digest value on average}'),
+        B('Two different messages that produce the same digest form a <b>collision</b>. Counting proves '
+          'that collisions exist, but gives us no particular pair.'),
+        P('How much work would it take to find such a pair?')],
         section='HASH FUNCTIONS', mode='Properties',
-        take='Collisions must exist; the requirement is that nobody can find one.', minutes=2.5,
-        notes='This is the pigeonhole principle from the birthday lecture again. The counting example assumes the '
-              'digests are spread evenly, which is what a good hash function aims for.'),
+        take='A digest is a fingerprint. It cannot guarantee uniqueness.', minutes=2.5,
+        notes='The pigeonhole principle guarantees collisions. The average follows from counting alone, even '
+              'if some outputs are more frequent than others. Ask which part of this argument finds a pair.'),
     s('Three security properties', [
         P('A strong cryptographic hash function h with an n-bit digest has three properties:'),
         T(['Property', 'The attacker is given', 'and must find'], [
             ['1  Preimage resistance', 'a digest y', 'any message m with h(m) = y'],
             ['2  Second-preimage resistance', 'a message m', 'a different m′ with h(m′) = h(m)'],
-            ['3  Collision resistance', 'nothing', 'any two different m, m′ with h(m) = h(m′)']], [330, 220, 306]),
-        Note('Image: the set of output values that a function attains. Preimage of y: the set of inputs that map to y. '
-             'For example, for h(x) = x mod 10 the image is {0, 1, …, 9} and the preimage of 3 is {3, 13, 23, …}.')],
+            ['3  Collision resistance', 'no fixed target', 'any m ≠ m′ with h(m) = h(m′)']], [330, 220, 306]),
+        P('For h(x) = x mod 10 on nonnegative integers, the <b>image</b> is {0, 1, …, 9}. '
+          'The <b>preimages of 3</b> are the inputs {3, 13, 23, …}.')],
         section='SECURITY PROPERTIES', mode='Properties',
         take='The three properties differ in how much the attacker is given.', minutes=2.5,
         notes='The x mod 10 example is only there to fix the words image and preimage; it is of course not a '
-              'cryptographic hash function. Read the table from top to bottom: the attacker is given less each time, '
-              'but has more freedom.'),
+              'cryptographic hash function. Ask which input or output is fixed in each task.'),
     s('Property 1: preimage resistance', [
         B('Given a digest y, it is computationally infeasible to find a message m with h(m) = y.'),
-        B('For a strong hash function with an n-bit digest, finding a preimage takes about 2ⁿ computations.'),
+        B('For an ideal n-bit hash and a uniformly random target, generic search takes about 2ⁿ trials on average.'),
         C('HOW: TRY MESSAGES UNTIL ONE HITS y',
           'for i = 1, 2, 3, …\n'
           '    if h(mᵢ) = y: return mᵢ\n\n'
@@ -122,25 +125,25 @@ properties = [
         notes='This answers the reference’s question “How can a preimage be found using about 2ⁿ computations?”. '
               'For a strong hash function nothing better than this generic search is known.'),
     s('A toy preimage search', [
-        P(f'Take a toy 16-bit hash: h₁₆(m) is the first 16 bits of the SHA-256 digest of m. The target is '
-          f'y = h₁₆("{X.PREIMAGE_TARGET_MSG}") = {hx(X.PREIMAGE_TARGET, 4)}.'),
+        P('Our toy hash h₁₆(m) keeps the first 16 bits of SHA-256(m). '
+          f'Find any message that gives the target digest <b>{hx(X.PREIMAGE_TARGET, 4)}</b>.'),
         C('TRY THE MESSAGES m1, m2, m3, …',
           '\n'.join(f'h₁₆("{m}")     = {hx(v, 4)}   ≠ {hx(X.PREIMAGE_TARGET, 4)}' for m, v in PRE) + '\n'
           '…\n'
           f'h₁₆("{X.PREIMAGE_FOUND}") = {hx(X.PREIMAGE_TARGET, 4)}   found after {X.PREIMAGE_TRIALS:,} trials', 18),
-        P(f'Expected: about 2¹⁶ = 65,536 trials. For a 256-bit digest the same search would need about 2²⁵⁶.')],
+        P('The mean is 2¹⁶ = 65,536 trials for this toy model and 2²⁵⁶ for an ideal 256-bit hash.')],
         section='SECURITY PROPERTIES', mode='Properties',
-        take='A 16-bit toy hash falls in seconds; a 256-bit digest never will.', minutes=2.5,
-        notes=f'The search takes well under a second in Python. The count {X.PREIMAGE_TRIALS:,} is one run; another '
+        take='Only the digest is given. Any input that produces it solves the preimage problem.', minutes=2.5,
+        notes=f'Keep the original message hidden until the next slide. The count {X.PREIMAGE_TRIALS:,} is one run. Another '
               'target would need a different number, about 65,536 on average.'),
     s('Property 2: second-preimage resistance', [
-        B('For a given input m, it is difficult to find a different input m′ with h(m) = h(m′).'),
+        B('Given an input m, it is difficult to find a different input m′ with h(m) = h(m′).'),
         B('For a strong n-bit hash function this takes about 2ⁿ computations, for most messages met in practice.'),
         T(['', 'Preimage resistance', 'Second-preimage resistance'], [
             ['The attacker is given', 'only the output y', 'one input m, and so also y = h(m)'],
             ['Generic attack', 'try messages until h(m′) = y', 'the same search, with y = h(m)']], [220, 300, 336]),
-        P(f'The toy search on the previous slide is also a second-preimage attack: "{X.PREIMAGE_FOUND}" and '
-          f'"{X.PREIMAGE_TARGET_MSG}" have the same 16-bit digest.')],
+        P(f'The original message was "{X.PREIMAGE_TARGET_MSG}". Its digest is h₁₆("{X.PREIMAGE_TARGET_MSG}") = {hx(X.PREIMAGE_TARGET, 4)}. '
+          f'Our earlier answer "{X.PREIMAGE_FOUND}" is a <b>second preimage</b> for "{X.PREIMAGE_TARGET_MSG}".')],
         section='SECURITY PROPERTIES', mode='Properties',
         take='Knowing one input does not help against a strong hash: the search still costs about 2ⁿ.', minutes=2,
         notes='The difference, as the reference puts it: in preimage resistance only the output is given; in '
@@ -172,26 +175,24 @@ properties = [
         notes=f'{X.COLLISION_EVALS} is earlier than the 50% point of about {round(X.BIRTHDAY_16)}: a single run varies, '
               'as in Lecture 05. The contrast with the preimage search is the point: about 2⁸ against 2¹⁶.'),
     s('Exercise: how long should a digest be?', [
-        P('Fill in the generic costs for each digest length n.'),
-        T(['Digest length n', 'Used by', 'Preimage: about', 'Collision: about'], [
-            ['128', 'MD5', '?', '?'], ['160', 'SHA-1', '?', '?'], ['224', 'SHA-224, SHA3-224', '?', '?'],
-            ['256', 'SHA-256, SHA3-256', '?', '?']], [190, 296, 185, 185]),
-        P('Which property sets the limit? What is the smallest n that should be used today?')],
+        P('A system needs <b>128 bits of collision security</b>. What is the minimum digest length n?'),
+        T(['Digest bits n', 'Example', 'Preimage work', 'Collision work'],
+          [[str(n), name, '?', '?'] for n, name in X.DIGEST_SIZES], [170, 276, 205, 205]),
+        P('Estimate the generic costs for an ideal hash of each length. Which rows meet the target?')],
         section='SECURITY PROPERTIES', mode='Properties',
-        take='Individual · 2 minutes.', minutes=2,
-        notes='The question is the reference’s own: “What is the smallest value of n that should be used today?”'),
+        take='Individual · 2 minutes. Use ideal costs even for the historical examples MD5 and SHA-1.', minutes=2,
+        notes='Ask how many bits of collision security 224 bits of output buy. The exercise compares ideal '
+              'output lengths. The names identify familiar digest sizes only.'),
     s('Solution: how long should a digest be?', [
-        T(['Digest length n', 'Used by', 'Preimage: about', 'Collision: about'], [
-            ['128', 'MD5', '2¹²⁸', '2⁶⁴'], ['160', 'SHA-1', '2¹⁶⁰', '2⁸⁰'],
-            ['224', 'SHA-224, SHA3-224', '2²²⁴', '2¹¹²'], ['256', 'SHA-256, SHA3-256', '2²⁵⁶', '2¹²⁸']],
-          [190, 296, 185, 185], hi=((1, 3), (2, 3))),
-        B('Collision resistance sets the limit, because 2ⁿᐟ² is far smaller than 2ⁿ.'),
-        B('128 and 160 bits are no longer enough; SHA-1 was broken in practice in 2017.'),
-        B('The smallest SHA-2 and SHA-3 digests have n = 224 (2¹¹²); n = 256 (2¹²⁸) is the common choice.')],
+        M(r'2^{n/2}\geq 2^{128}\qquad\Longrightarrow\qquad n/2\geq128\qquad\Longrightarrow\qquad n\geq256'),
+        T(['Digest bits n', 'Example', 'Ideal preimage work', 'Ideal collision work'],
+          [[str(n), name, power(n), power(n // 2)] for n, name in X.DIGEST_SIZES],
+          [164, 268, 216, 208], hi=((1, 3), (2, 3)), emphasis=(4,))],
         section='SECURITY PROPERTIES', mode='Properties',
-        take='Use at least a 224-bit digest; 256 bits is the common choice.', minutes=2,
-        notes='The 2017 break of SHA-1 is in the reference’s SHA family slide. MD5 and SHA-1 fall to attacks '
-              'faster than the generic ones; the table shows only what even a perfect design could offer.'),
+        take='256 bits is the minimum here. Actual MD5 and SHA-1 collisions cost far less than the ideal estimates.', minutes=2.5,
+        notes='The 224-bit row falls short at 112 bits of collision security. The bold row is the first '
+              'to reach the target. The larger digests qualify too. A sufficiently long output alone cannot '
+              'make a poorly designed hash secure.'),
 ]
 
 # ------------------------------------------------------------------ 02 Merkle–Damgård
@@ -207,11 +208,11 @@ md = [
           'into blocks and process them one after another:'),
         M(r'm=m_1\,\|\,m_2\,\|\,m_3\,\|\,\cdots,\qquad H_0=IV,\qquad H_i=f(H_{i-1},\,m_i)'),
         D('chain', blocks=['m₁', 'm₂', 'm₃'], final=False),
-        P('IV is a fixed constant and f is the <b>compression function</b>. Each Hᵢ must be at least as long as the '
-          'digest.')],
+        P('The <b>compression function</b> f updates the chaining value Hᵢ for each block. The fixed initial '
+          'value IV starts the chain.')],
         section='MERKLE–DAMGÅRD STRUCTURE', mode='Merkle–Damgård',
         take='One fixed-size function f, applied once per block, handles any message length.', minutes=2.5,
-        notes='The chaining value Hᵢ carries everything that has been read so far. The final Hᵢ, or a value derived '
+        notes='The chaining value summarizes the blocks processed so far. The final Hᵢ, or a value derived '
               'from it, is the digest.'),
     s('The problem with the last block', [
         P('A message rarely fills a whole number of blocks. Suppose that we just append zeros to the last, partial '
@@ -222,7 +223,7 @@ md = [
           f'found with no work at all.')],
         section='MERKLE–DAMGÅRD STRUCTURE', mode='Merkle–Damgård',
         take='The simple iterative structure is not enough: zero padding alone gives collisions for free.', minutes=2,
-        notes='The two partial blocks 10101 and 10101000 are the reference’s example. Ask the class how to tell '
+        notes='Compare the partial block 10101 with the full block 10101000. Ask the class how to tell '
               'the two messages apart after padding: they need to know where the real message ended.'),
     s('Merkle–Damgård padding', [
         P('The Merkle–Damgård structure solves the padding problem by padding every message, even one that already '
@@ -235,8 +236,8 @@ md = [
         B('Historically, one of the most widely used hash function structures.')],
         section='MERKLE–DAMGÅRD STRUCTURE', mode='Merkle–Damgård',
         take='Append 1, then zeros, then the length.', minutes=2.5,
-        notes='The 1 bit marks where the message ends; the length field removes any remaining doubt. In the SHA-2 '
-              'family the length takes 64 bits (128 bits in SHA-512).'),
+        notes='The 1 bit marks the end of the message. SHA-224 and SHA-256 encode the bit length in 64 bits. '
+              'SHA-384 and SHA-512 use 128 bits.'),
     s('Padding fixes the example', [
         P(f'Repeat the example with toy Merkle–Damgård padding: {X.TOY_BLOCK}-bit blocks, whose last '
           f'{X.TOY_LEN_BITS} bits hold the message length.'),
@@ -250,7 +251,7 @@ md = [
         section='MERKLE–DAMGÅRD STRUCTURE', mode='Merkle–Damgård',
         take='The length field records exactly how many bits were real message.', minutes=2,
         notes=f'The padded blocks are {X.TOY_PADDED[0]} and {X.TOY_PADDED[1]}. A 4-bit length field only allows '
-              'messages of up to 15 bits; real hash functions use 64 bits.'),
+              'messages of up to 15 bits. SHA-256 uses a 64-bit length field.'),
     s('The Merkle–Damgård structure', [
         D('chain', blocks=['block 1', 'block 2', '…', 'block n', 'padding'], last='length'),
         B('Message blocks enter one by one; the padding, ending with the length, completes the last block (or fills a '
@@ -266,7 +267,7 @@ md = [
         T(['Message length (bits)', 'Zeros appended', 'Padded length', 'Blocks'],
           [[str(L), '?', '?', '?'] for L in X.PAD_CASES], [260, 200, 200, 196])],
         section='MERKLE–DAMGÅRD STRUCTURE', mode='Merkle–Damgård',
-        take='Pairs · 3 minutes. Watch the boundary between 447 and 448 bits.', minutes=2.5,
+        take='Pairs · 3 minutes. Watch the boundary between 447 and 448 bits.', minutes=3,
         notes='These are the six cases of the reference’s two exercise slides.'),
     s('Solution: padding with 512-bit blocks', [
         M(r'L+1+z+64\equiv 0 \pmod{512}\qquad\Longrightarrow\qquad z=(447-L)\bmod 512'),
@@ -277,8 +278,8 @@ md = [
              'block: 511 zeros.')],
         section='MERKLE–DAMGÅRD STRUCTURE', mode='Merkle–Damgård',
         take='Up to 447 message bits fit in one block; from 448 bits, the padding needs another block.', minutes=2.5,
-        notes='The 512-bit and 960-bit cases show that even a message that fills whole blocks gets padding: a '
-              'message of exactly 512 bits becomes two blocks.'),
+        notes='A 512-bit message needs a full extra block. At 960 bits the remainder is 448 bits, so the '
+              'same spill as in the 448-bit case brings the total to three blocks.'),
     s('Padding "abc" for SHA-256', [
         P('SHA-256 uses exactly this padding, with 512-bit blocks and a 64-bit length. The message "abc" is the three '
           'bytes 61 62 63: 24 bits, so (447 − 24) mod 512 = 423 zeros are appended.'),
@@ -304,17 +305,18 @@ compression = [
           [230, 240, 236, 150])],
         section='COMPRESSION FUNCTIONS', mode='Compression',
         take='Both use a block cipher plus a feed-forward XOR.', minutes=1.5,
-        notes='“Fed forward” means XORed into the cipher output; the next two slides show the pictures.'),
+        notes='In both diagrams the input block also goes directly to the final XOR. Trace that path first.'),
     s('Davies–Meyer', [
         Two([B('The message block mᵢ is used as the <b>key</b> of the block cipher, which encrypts Hᵢ₋₁.'),
              M(r'H_i=E_{m_i}(H_{i-1})\oplus H_{i-1}'),
-             B('For a given Hᵢ, it is difficult to find mᵢ and Hᵢ₋₁ when the block size of the cipher is large.'),
-             B('Used in many hash functions, including MD4, MD5, SHA-1 and SHA-2.')],
+             B('XOR the cipher output with the old chaining value Hᵢ₋₁. This feed-forward step prevents '
+               'simple reversal by decryption.'),
+             B('SHA-1 and SHA-2 use a variant with word-by-word addition in the feed-forward step.')],
             [D('compression', kind='dm')], .62)],
         section='COMPRESSION FUNCTIONS', mode='Compression',
         take='Davies–Meyer: the message is the key, and Hᵢ₋₁ is fed forward.', minutes=2.5,
         notes='Without the feed-forward XOR, anyone could choose mᵢ, decrypt a target Hᵢ and so step backwards; the '
-              'XOR is what makes inverting f hard. Mention this only if asked.'),
+              'XOR removes this direct inversion. Security also depends on the cipher and the state size.'),
     s('A toy Davies–Meyer hash', [
         P('A 4-bit toy: the block cipher is Eₖ(x) = S(x ⊕ k) with the Lecture 02 S-box, the IV is 0, and the '
           'message blocks are 4 bits. So Hᵢ = S(Hᵢ₋₁ ⊕ mᵢ) ⊕ Hᵢ₋₁.'),
@@ -324,15 +326,15 @@ compression = [
           f'out of the toy.')],
         section='COMPRESSION FUNCTIONS', mode='Compression',
         take='Each step: XOR, look up S, then XOR the old chaining value back in.', minutes=3,
-        notes='With a 4-bit chaining value this toy has no security at all: it shows the data flow only. A real '
-              'Davies–Meyer hash uses a block size of 160 bits or more.'),
+        notes='With a 4-bit chaining value this toy has no security at all: it shows the data flow only. Trace '
+              'the two XOR operations in the first row before advancing.'),
     s('Exercise: run the toy hash', [
         P('Compute the toy Davies–Meyer digest of the two-block message '
           + ' '.join(f'{m:X}' for m in X.DM_EX_MSG) + ', starting from H₀ = 0:'),
         SBOX_TABLE,
         M(r'H_i=S(H_{i-1}\oplus m_i)\oplus H_{i-1}')],
         section='COMPRESSION FUNCTIONS', mode='Compression',
-        take='Individual · 2 minutes.', minutes=1.5,
+        take='Individual · 2 minutes.', minutes=2,
         notes='Two lookups and four XORs of hexadecimal digits.'),
     s('Solution: run the toy hash', [
         C('THE MESSAGE ' + ' '.join(f'{m:X}' for m in X.DM_EX_MSG), dm_lines(X.DM_EX_CHAIN, X.DM_EX_MSG), 18),
@@ -341,22 +343,30 @@ compression = [
         section='COMPRESSION FUNCTIONS', mode='Compression',
         take='Toy Davies–Meyer: 0 → ' + ' → '.join(f'{v:X}' for v in X.DM_EX_CHAIN[1:]) + '.', minutes=1.5,
         notes='A common slip is to forget the final XOR with Hᵢ₋₁.'),
-    s('Matyas–Meyer–Oseas', [
-        Two([B('Hᵢ₋₁ is turned into a key by a function g; the block cipher encrypts the message block mᵢ.'),
-             M(r'H_i=E_{g(H_{i-1})}(m_i)\oplus m_i'),
-             B('For a given Hᵢ, it is difficult to find mᵢ and Hᵢ₋₁ when the block size of the cipher is large.'),
-             B('Toy version, with g(H) = H: Hᵢ = S(mᵢ ⊕ Hᵢ₋₁) ⊕ mᵢ. The message '
-               + ' '.join(f'{m:X}' for m in X.DM_MSG) + ' gives the chain ' + ', '.join(f'{v:X}' for v in X.MMO_CHAIN)
-               + '.')],
-            [D('compression', kind='mmo')], .62)],
+    s('Davies–Meyer and Matyas–Meyer–Oseas', [
+        Two([P('<b>Davies–Meyer</b>'),
+             D('compression', kind='dm'),
+             M(r'H_i=E_{m_i}(H_{i-1})\oplus H_{i-1}')],
+            [P('<b>Matyas–Meyer–Oseas</b>'),
+             D('compression', kind='mmo'),
+             M(r'H_i=E_{g(H_{i-1})}(m_i)\oplus m_i')])],
         section='COMPRESSION FUNCTIONS', mode='Compression',
-        take='Matyas–Meyer–Oseas swaps the roles: the chaining value gives the key, and mᵢ is fed forward.',
-        minutes=2.5,
-        notes='g adapts the chaining value to the key size of the cipher. In the toy the key and block are both 4 bits, '
-              'so g can be the identity.'),
+        take='For B 3 7 with g(H) = H, Davies–Meyer gives 0 → C → B → E. Matyas–Meyer–Oseas gives 0 → 7 → 1 → C.',
+        minutes=3,
+        notes='Trace the orange key input. Davies–Meyer uses the message as key and feeds the chaining value '
+              'forward. Matyas–Meyer–Oseas adapts the chaining value to the key size with g, encrypts the '
+              'message and feeds the message forward. For the toy, g is the identity and Hᵢ = S(mᵢ ⊕ Hᵢ₋₁) ⊕ mᵢ. '
+              'The first step gives S(B) ⊕ B = C ⊕ B = 7. Ask students to check the other two.'),
 ]
 
 # ======================================================================== PART 2
+SHA1_REGISTERS = D('registers', names=['a', 'b', 'c', 'd', 'e'], new=['T', 'a', 'ROTL³⁰(b)', 'c', 'd'], height=86,
+    caption='Read down from the old words to the new words. The old b rotates left by 30 bits.')
+
+SHA256_REGISTERS = D('registers', names=['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'],
+    new=['T₁ + T₂', 'a', 'b', 'c', 'd + T₁', 'e', 'f', 'g'], height=86,
+    caption='The arrows track the old words. The highlighted positions receive computed values.')
+
 sha2 = [
     divider('03 / Hash functions in use', [
         'MD4 and MD5', 'The SHA family: SHA-0, SHA-1, SHA-2 and SHA-3', 'Inside SHA-1 and SHA-256'],
@@ -365,23 +375,23 @@ sha2 = [
     s('MD4 and MD5', [
         T(['Hash function', 'Year', 'Digest', 'Status'], [
             ['MD4', '1990', '128 bits', 'Now considered extremely weak'],
-            ['MD5', '1991', '128 bits', 'Broken by Wang Xiaoyun et al. in 2005']], [210, 120, 160, 366]),
+            ['MD5', '1991', '128 bits', 'Collisions published by Wang et al. in 2004']], [210, 120, 160, 366]),
         B('Both were designed by Ron Rivest.'),
         B(f'Even a perfect 128-bit hash would give only about 2⁶⁴ collision resistance.'),
         C('MD5 DIGEST OF "abc" (128 BITS)', spaced(X.DIGESTS['MD5']), 18)],
         section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
-        take='MD5 is broken: do not use it where collisions matter.', minutes=1.5,
+        take='MD5 is broken: do not use it where collisions matter.', minutes=1,
         notes='MD5 is still seen as a checksum for accidental errors; the point is that it gives no protection '
               'against a deliberate collision.'),
     s('The SHA family of standards', [
         T(['Standard', 'Published', 'Digest', 'Status'], [
             ['SHA-0', '1993 (NSA design)', '160 bits', 'Insecure: withdrawn shortly afterwards, replaced by SHA-1'],
-            ['SHA-1', '1995 (NSA design)', '160 bits', 'Insecure: 2⁶⁹ operations (Wang Xiaoyun et al., 2005); broken in practice in 2017'],
+            ['SHA-1', '1995 (NSA design)', '160 bits', '2005 collision estimate of 2⁶⁹ operations. First public collision in 2017.'],
             ['SHA-2', '2002 (NSA design)', '224, 256, 384, 512', 'SHA-224 is based on SHA-256; SHA-384 is based on SHA-512'],
             ['SHA-3', '2015', '224, 256, 384, 512', 'Based on Keccak; a different design']], [130, 200, 190, 336]),
         P('SHA stands for “Secure Hash Algorithm”. These are NIST hash function standards.')],
         section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
-        take='SHA-1 is broken; SHA-2 and SHA-3 are the current standards.', minutes=2.5,
+        take='SHA-1 has practical collisions. Choose SHA-2 or SHA-3 for new designs.', minutes=1.5,
         notes='2⁶⁹ is well below the generic 2⁸⁰ for a 160-bit digest: a cryptanalytic attack, not a birthday '
               'search. SHA-3’s designers are named on the SHA-3 slides.'),
     s('SHA-1, SHA-256 and SHA-512 side by side', [
@@ -395,8 +405,8 @@ sha2 = [
           'feed-forward XOR becomes addition of words modulo 2³² (2⁶⁴ in SHA-512).')],
         section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
         take='Same plan, different sizes: expand the block into words, then run many steps on the state.', minutes=2,
-        notes='The digests were computed with Python’s hashlib and with the plain implementations in the source; '
-              'they agree. SHA-512’s step function and expansion are in appendix A1.'),
+        notes='Compare the word sizes before comparing the number of steps. Appendix A1 gives SHA-512 details. '
+              'Appendices A3 and A4 show the SHA-1 step in two stages.'),
     s('SHA-1 message expansion', [
         P('A 512-bit block is split into sixteen 32-bit words M₀, …, M₁₅ and expanded into 80 words W₀, …, W₇₉, one '
           'for each step:'),
@@ -407,24 +417,9 @@ sha2 = [
           f'W₁₇ = ROTL¹(W₁₄ ⊕ W₉ ⊕ W₃ ⊕ W₁)  = ROTL¹({hx(0)}) = {hx(X.SHA1_W[17])}\n'
           f'W₁₈ = ROTL¹(W₁₅ ⊕ W₁₀ ⊕ W₄ ⊕ W₂) = ROTL¹({hx(X.ABC_WORDS[15])}) = {hx(X.SHA1_W18)}', 17)],
         section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
-        take='Each new word is the XOR of four earlier words, rotated left by one bit.', minutes=2.5,
+        take='Each new word is the XOR of four earlier words, rotated left by one bit.', minutes=2,
         notes='ROTL¹ rotates a 32-bit word left by one bit: 6 = 0110 becomes C = 1100, and so on. Check W₁₆ digit by '
               'digit with the class: 61626380 → C2C4C700.'),
-    s('The SHA-1 step function', [
-        D('registers', names=['a', 'b', 'c', 'd', 'e'], new=['T', 'a', 'ROTL³⁰(b)', 'c', 'd'], height=86,
-          caption='Before and after one step: the words move one place right; a receives T, and the old b is rotated.'),
-        Two([C('ONE STEP, t = 0, 1, …, 79',
-               'T = ROTL⁵(a) + fₜ(b, c, d) + e + Kₜ + Wₜ\n'
-               'e = d,  d = c,  c = ROTL³⁰(b)\n'
-               'b = a,  a = T', 16)],
-            [T(['Steps t', 'fₜ(x, y, z)'], [
-                ['0–19', 'Ch = (x ∧ y) ⊕ (¬x ∧ z)'], ['20–39', 'Parity = x ⊕ y ⊕ z'],
-                ['40–59', 'Maj = (x ∧ y) ⊕ (x ∧ z) ⊕ (y ∧ z)'], ['60–79', 'Parity = x ⊕ y ⊕ z']], [100, 300])], .5)],
-        section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
-        take='(a₀, b₀, c₀, d₀, e₀) = Hᵢ₋₁; all additions are modulo 2³²; Kₜ is one of four fixed constants.',
-        minutes=3,
-        notes='Kₜ is chosen from four fixed 32-bit constants according to t, one for each group of 20 steps. After 80 '
-              'steps the result is added word by word to Hᵢ₋₁: the Davies–Meyer feed-forward.'),
     s('SHA-256 message expansion', [
         M(r'W_t=\begin{cases}M_t, & 0\le t\le 15\\[2pt] \sigma_1(W_{t-2})+W_{t-7}+\sigma_0(W_{t-15})+W_{t-16}, & '
           r'16\le t\le 63\end{cases}'),
@@ -435,13 +430,20 @@ sha2 = [
           f'W₁₇ = σ₁(W₁₅) + W₁₀ + σ₀(W₂) + W₁ = σ₁({hx(X.ABC_WORDS[15])})\n'
           f'    = {hx(X.SIGMA1_PARTS[0])} ⊕ {hx(X.SIGMA1_PARTS[1])} ⊕ {hx(X.SIGMA1_PARTS[2])} = {hx(X.SHA256_W17)}', 16)],
         section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
-        take='SHA-256 expands 16 words to 64, mixing rotations (ROTR), shifts (SHR) and additions.', minutes=2.5,
+        take='SHA-256 expands 16 words to 64, mixing rotations (ROTR), shifts (SHR) and additions.', minutes=3.5,
         notes='ROTR rotates right; SHR shifts right and drops bits. For W₁₇: 18 = bits 3 and 4; ROTR¹⁷ moves them to '
               'bits 18 and 19 (000C0000), ROTR¹⁹ to bits 16 and 17 (00030000), and SHR¹⁰ drops them.'),
+    s('SHA-256 register updates', [
+        SHA256_REGISTERS,
+        P('Trace the six direct copies. Which two registers need arithmetic?'),
+        B('The old d moves into e after adding T₁. The new a gets T₁ + T₂.'),
+        B('What happens to the old h? Look for it in the next equation.')],
+        section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
+        take='A single step updates eight 32-bit words. All right-hand sides use the old values.', minutes=2.5,
+        notes='Pause until the class identifies a and e. Ask a student to trace old e to new f. '
+              'Advance one page to reveal the arithmetic under the same diagram.'),
     s('The SHA-256 step function', [
-        D('registers', names=['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'],
-          new=['T₁ + T₂', 'a', 'b', 'c', 'd + T₁', 'e', 'f', 'g'], height=86,
-          caption='Before and after one step: the words move one place right; a and e receive new values.'),
+        SHA256_REGISTERS,
         Two([C('ONE STEP, t = 0, 1, …, 63',
                'T₁ = h + Σ₁(e) + Ch(e, f, g) + Kₜ + Wₜ\n'
                'T₂ = Σ₀(a) + Maj(a, b, c)\n'
@@ -453,8 +455,9 @@ sha2 = [
                [120, 300])], .5)],
         section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
         take='(a₀, …, h₀) = Hᵢ₋₁; all additions are modulo 2³²; a round constant Kₜ is used in each step.',
-        minutes=3,
-        notes='Compare with SHA-1: eight words instead of five, and two words change in each step instead of one. '
+        minutes=4,
+        notes='Keep the register diagram in view. Trace T₁ to both highlighted words, then trace T₂ to a. '
+              'After 64 steps, add the eight words back to the incoming chaining value modulo 2³². '
               'Ch chooses: each bit of x selects y or z. Maj takes the majority of three bits.'),
 ]
 
@@ -472,7 +475,7 @@ sha3 = [
         B('Designers: Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche.'),
         B('SHA-3 supplements SHA-2; the two families use different designs.')],
         section='SHA-3', mode='SHA-3',
-        take='SHA-3 came from an open, public competition.', minutes=2,
+        take='SHA-3 came from an open, public competition.', minutes=1,
         notes='The point of a different design: an attack on the structure of SHA-2 need not carry over to SHA-3.'),
     s('The SHA-3 family in FIPS 202', [
         P('Six functions share one common core, KECCAK-p[1600,24]: a public 1600-bit, 24-round permutation.'),
@@ -482,15 +485,15 @@ sha3 = [
         P('Different suffixes and parameters distinguish the six FIPS 202 functions. Today we follow the fixed-output '
           'functions; SHAKE is a brief note.')],
         section='SHA-3', mode='SHA-3',
-        take='One permutation, six functions.', minutes=1.5,
+        take='One permutation, six functions.', minutes=1,
         notes='The suffix is the domain-separation tag explained a few slides later.'),
     s('The sponge: absorb, then squeeze', [
-        D('sponge', blocks=['P₀', 'P₁'], final_label='S_final'),
+        D('sponge', blocks=['P₀', 'P₁'], final_label='Sₙ'),
         M(r'S_0=0^{1600},\qquad S_{i+1}=\textsc{Keccak-p}[1600,24]\bigl(S_i\oplus(P_i\,\|\,0^{c})\bigr)'),
         B('<b>Absorbing:</b> XOR each padded block Pᵢ into the rate r, then permute all 1600 bits.'),
-        B('<b>Squeezing:</b> read d bits from the rate of S_final; since d &lt; r, no extra permutation is needed.')],
+        B('<b>Squeezing:</b> after n blocks, read d bits from the rate of Sₙ. For fixed-output SHA-3, d &lt; r.')],
         section='SHA-3', mode='SHA-3',
-        take='No message blocks enter during squeezing; only the rate is read, and the capacity stays hidden.', minutes=3,
+        take='Each message block enters the rate alone. The permutation mixes the rate and capacity together.', minutes=3,
         notes='SHAKE may continue squeezing for a longer output. Pᵢ ∥ 0ᶜ is the block padded with c zeros, so the XOR leaves the capacity untouched. The state after one '
               'block is the input state for the next.'),
     s('Rate and capacity', [
@@ -501,7 +504,7 @@ sha3 = [
              '• never directly receives or releases data<br/>• provides the generic security margin<br/>'
              '• a larger c leaves a smaller rate']], [428, 428])],
         section='SHA-3', mode='SHA-3',
-        take='The state width is fixed at 1600 bits; SHA3-256 splits it as 1088 + 512.', minutes=2.5,
+        take='The state width is fixed at 1600 bits; SHA3-256 splits it as 1088 + 512.', minutes=2,
         notes='The bar is drawn to scale for SHA3-256.'),
     s('SHA-3 parameters and generic security', [
         T(['Function', 'Digest d', 'Rate r', 'Capacity c', 'Collision strength', 'Preimage strength'],
@@ -511,7 +514,7 @@ sha3 = [
         B('For a d-bit fixed-output hash, generic collision search costs about 2ᵈᐟ² and generic preimage search about '
           '2ᵈ, the costs of Part 1.')],
         section='SHA-3', mode='SHA-3',
-        take='SHA3-256: 1088-bit rate, 512-bit capacity, 128-bit collision strength.', minutes=2,
+        take='SHA3-256: 1088-bit rate, 512-bit capacity, 128-bit collision strength.', minutes=1.5,
         notes='The strengths are the generic costs of Part 1, written as bit counts: a collision strength of 128 bits '
               'means about 2¹²⁸ work.'),
     s('Domain separation and pad10*1 padding', [
@@ -523,7 +526,7 @@ sha3 = [
         C('WORKED: "abc" FOR SHA3-256 (r = 1088)',
           f'24 message bits + 2 suffix bits + 1 + {X.SHA3_ROWS[0][1]} zeros + 1 = 1088 bits: one block P₀', 17)],
         section='SHA-3', mode='SHA-3',
-        take='Suffix, then pad10*1: at least 4 bits are always added.', minutes=2.5,
+        take='Suffix, then pad10*1: at least 4 bits are always added.', minutes=2,
         notes='Compare Merkle–Damgård padding: SHA-3 needs no length field, because pad10*1 alone can be undone '
               '(drop the final 1, the zeros and the first 1), so no two messages pad to the same blocks.'),
     s('Exercise: how many blocks?', [
@@ -540,7 +543,7 @@ sha3 = [
         P('1,084 bits fill one block exactly, with no zeros. One more bit leaves no room, and the padding spills into '
           'a second block.')],
         section='SHA-3', mode='SHA-3',
-        take='Up to 1,084 message bits fit in one SHA3-256 block.', minutes=1.5,
+        take='Up to 1,084 message bits fit in one SHA3-256 block.', minutes=2,
         notes='The pad10*1 rule allows zero 0 bits; it always adds the two 1 bits.'),
     s('The Keccak state: 5 × 5 lanes', [
         Two([D('keccak_state', star=True, cell=34, x0=48, caption='Each cell is one lane A[x, y].')],
@@ -549,7 +552,7 @@ sha3 = [
              B('A <b>row</b> fixes y (five lanes); a <b>column</b> fixes x (five lanes); a <b>slice</b> fixes z '
                '(25 bits).')], .42)],
         section='SHA-3', mode='SHA-3',
-        take='25 lanes × 64 bits = 1600 bits.', minutes=2,
+        take='25 lanes × 64 bits = 1600 bits.', minutes=1.5,
         notes='The starred lane A[0, 0] returns in the ι step. Coordinates are taken modulo 5, so x − 1 and x + 1 wrap '
               'around.'),
     s('KECCAK-p is a permutation, not a bit shuffle', [
@@ -563,7 +566,7 @@ sha3 = [
         P('KECCAK-p is invertible. The SHA-3 hash function is not: it maps messages of arbitrary length to a '
           'fixed-length digest, and exposes only d bits of the final state.')],
         section='SHA-3', mode='SHA-3',
-        take='“Permutation” here means an invertible mixing function, not a rearrangement.', minutes=2,
+        take='“Permutation” here means an invertible mixing function, not a rearrangement.', minutes=1.5,
         notes='Students meet the word permutation for the transposition ciphers of Lecture 01 and the DES '
               'permutations of Lecture 02; this slide separates the two meanings.'),
     s('One round: θ, ρ, π, χ, ι', [
@@ -573,8 +576,8 @@ sha3 = [
         B('KECCAK-p[1600,24] repeats this five-step round 24 times.'),
         B('Each round step is invertible, so the 24 rounds compose to one invertible 1600-bit permutation.')],
         section='SHA-3', mode='SHA-3',
-        take='Five simple steps, 24 rounds.', minutes=1.5,
-        notes='The next five slides take one step each.'),
+        take='Five simple steps, 24 rounds.', minutes=0.5,
+        notes='Follow the five operations in order. Ask students to distinguish rotating bits from moving whole lanes.'),
     s('θ (theta): mix column parities', [
         Two([C('THREE STEPS, FOR x = 0, …, 4',
                '1. C[x] = A[x,0] ⊕ A[x,1] ⊕ A[x,2] ⊕ A[x,3] ⊕ A[x,4]\n'
@@ -588,53 +591,53 @@ sha3 = [
             [D('columns', x=2, x0=6)], .7),
         P('D[2] is XORed into all five lanes of column 2. Real lanes have 64 bits; the rule is the same.')],
         section='SHA-3', mode='SHA-3',
-        take='Effect: every lane is influenced by the parities of two neighbouring columns.', minutes=2.5,
+        take='Effect: every lane is influenced by the parities of two neighbouring columns.', minutes=1.5,
         notes='C[x] is the parity of column x, lane by lane. The 8-bit lanes are only to keep the numbers short.'),
     s('ρ (rho): rotate each 64-bit lane', [
         M(r"A'[x,y]=\mathrm{ROTL}_{r(x,y)}\bigl(A[x,y]\bigr)"),
         Two([T(['y \\ x', '0', '1', '2', '3', '4'], [[str(y)] + [str(v) for v in X.RHO_TABLE[y]] for y in range(5)],
                [80, 60, 60, 60, 60, 60], hi=((1, 2),))],
-            [C('EXAMPLE: LANE A[1,0] ROTATES BY 1 BIT',
-               f'A[1,0]          = {hx(X.RHO_LANE_IN, 16)}\nROTL₁(A[1,0])   = {hx(X.RHO_LANE_OUT, 16)}', 14),
-             P('The bits stay in the same lane; only their positions within the lane change.')], .45)],
+            [D('keccak_state', lane=(1, 0), cell=22),
+             C('EXAMPLE: LANE A[1,0] ROTATES BY 1 BIT',
+               f'A[1,0]          = {hx(X.RHO_LANE_IN, 16)}\nROTL₁(A[1,0])   = {hx(X.RHO_LANE_OUT, 16)}', 15)], .45)],
         section='SHA-3', mode='SHA-3',
-        take='Each of the 25 lanes has its own fixed rotation r(x, y).', minutes=2,
+        take='The highlighted entry gives the rotation for A[1,0]. Its bits rotate within the lane.', minutes=1,
         notes='The table is indexed by row y and column x. The leading bit 8 = 1000 wraps round to bit 0, so 8…01 '
               'becomes 0…03.'),
     s('π (pi): move lanes to new positions', [
         M(r'B\bigl[y,\,(2x+3y)\bmod 5\bigr]=A[x,y]'),
         D('pi_move', src=(1, 2), dst=X.PI_EXAMPLE),
-        P('A enters π and B leaves it. Example: A[1,2] moves to B[2,3], since (y, (2x + 3y) mod 5) = (2, 8 mod 5) = '
-          '(2, 3).')],
+        P('A[1,2] moves to B[2,3] because (2 × 1 + 3 × 2) mod 5 = 3.')],
         section='SHA-3', mode='SHA-3',
-        take='π moves whole lanes; it does not change their contents.', minutes=2,
+        take='π moves whole lanes; it does not change their contents.', minutes=1,
         notes='ρ moves bits within a lane; π moves lanes within the state. Together they spread the effect of θ.'),
     s('Exercise: follow one lane', [
-        P('Use the ρ table and the π rule:'),
+        P('Use the ρ table and the π rule. Read row y first, then column x.'),
         B('By how many bits does ρ rotate the lane A[3,1]?'),
         B('Where does π then move it?'),
         Two([T(['y \\ x', '0', '1', '2', '3', '4'], [[str(y)] + [str(v) for v in X.RHO_TABLE[y]] for y in range(5)],
                [80, 60, 60, 60, 60, 60])],
             [M(r'B\bigl[y,\,(2x+3y)\bmod 5\bigr]=A[x,y]')], .45)],
-        section='SHA-3', mode='SHA-3', take='Individual · 1 minute.', minutes=1.5,
+        section='SHA-3', mode='SHA-3', take='Individual · 1 minute.', minutes=1,
         notes='Watch the table orientation: row y = 1, column x = 3.'),
     s('Solution: follow one lane', [
         C('LANE A[3,1]',
           f'ρ: row y = 1, column x = 3 of the table      → rotate left by {X.RHO[3][1]} bits\n'
           f'π: (y, (2x + 3y) mod 5) = (1, 9 mod 5) = (1, 4) → B[{X.PI_EXERCISE[0]},{X.PI_EXERCISE[1]}]', 17),
         D('pi_move', src=(3, 1), dst=X.PI_EXERCISE)],
-        section='SHA-3', mode='SHA-3', take='Rotated by 55 bits, then moved to position [1, 4].', minutes=1,
+        section='SHA-3', mode='SHA-3', take='Rotated by 55 bits, then moved to position [1, 4].', minutes=0.75,
         notes='A common slip is to read the table as row x, column y.'),
     s('χ (chi): the only nonlinear step', [
         M(r"A'[x,y]=A[x,y]\oplus\bigl((\neg A[x+1,y])\wedge A[x+2,y]\bigr)"),
-        B('Applied cyclically across each five-lane row; output A′[0,y] uses only A[0,y], A[1,y] and A[2,y].'),
-        B('The operation is bitwise, applied independently at all 64 bit positions. χ is the only nonlinear step.'),
-        C('EXAMPLE: ONE 5-BIT ROW (ONE BIT POSITION)',
-          'x          0  1  2  3  4\n'
-          f'a[x]       {"  ".join(str(b) for b in X.CHI_IN)}\n'
-          f'a′[x]      {"  ".join(str(b) for b in X.CHI_OUT)}     e.g. a′[0] = 1 ⊕ (¬0 ∧ 1) = 1 ⊕ 1 = 0', 16)],
+        Two([D('keccak_state', row=0, cell=32, caption='Row y = 0')],
+            [P('For each bit position, combine a bit with its two neighbours to the right. Wrap around at x = 4.'),
+             C('ONE BIT POSITION ACROSS THE HIGHLIGHTED ROW',
+               'x          0  1  2  3  4\n'
+               f'a[x]       {"  ".join(str(b) for b in X.CHI_IN)}\n'
+               f'a′[x]      {"  ".join(str(b) for b in X.CHI_OUT)}\n'
+               'a′[0] = 1 ⊕ (¬0 ∧ 1) = 0', 17)], .32)],
         section='SHA-3', mode='SHA-3',
-        take='χ = XOR with an AND of two neighbours: the source of nonlinearity in KECCAK-p.', minutes=2.5,
+        take='χ = XOR with an AND of two neighbours: the source of nonlinearity in KECCAK-p.', minutes=1.5,
         notes='The 3-bit S-box of Lecture 05’s algebraic attack used this same rule on three bits. On five bits χ is '
               'invertible: all 32 rows give different outputs, which hash_examples.py checks.'),
     s('ι (iota): XOR a round constant', [
@@ -642,11 +645,11 @@ sha3 = [
             [B('Only lane A[0,0] changes:'),
              M(r"A'[0,0]=A[0,0]\oplus RC_i"),
              B(f'RCᵢ is a fixed 64-bit constant for round i. For round 0, RC₀ = {hx(X.RC[0], 16)}.'),
-             B('ι makes the rounds distinct and breaks symmetries.')], .4)],
+             B('Injecting a round-dependent constant into A[0,0] breaks symmetries.')], .4)],
         section='SHA-3', mode='SHA-3',
-        take='Without ι, every round would be the same function.', minutes=1.5,
-        notes='The other steps treat all lanes, rows and columns alike; ι is the only step that singles out one lane '
-              'and one round.'),
+        take='Without ι, every round would be the same function.', minutes=0.75,
+        notes='The constant depends on the round index. Two pairs of rounds share a constant, so avoid '
+              'claiming that all 24 values are unique.'),
     s('SHA3-256("abc") from start to finish', [
         M(r'\text{SHA3-256}(M)=\textsc{Keccak}[512]\bigl(M\,\|\,01,\ 256\bigr),\qquad r=1088,\ c=512,\ d=256'),
         D('flow', items=[('1  Suffix', 'N = M ∥ 01\n26 bits'), ('2  pad10*1', f'1, {X.SHA3_ROWS[0][1]} zeros, 1\n1088 bits'),
@@ -655,73 +658,98 @@ sha3 = [
         C('SHA3-256("abc")', spaced(X.DIGESTS['SHA3_256']), 17),
         P('Because 256 &lt; 1088, no additional squeezing permutation is required.')],
         section='SHA-3', mode='SHA-3',
-        take='One block, one permutation call, 256 bits read out.', minutes=2.5,
+        take='One block, one permutation call, 256 bits read out.', minutes=2,
         notes='The digest was computed both with hashlib and with the plain KECCAK-p implementation in the source, '
               'which follows the five steps exactly as on the slides.'),
+    s('SHA-256 and SHA3-256 compared', [
+        T(['Property', 'SHA-256', 'SHA3-256'], [
+            ['Construction', 'Merkle–Damgård', 'Sponge'],
+            ['Input per block', '512 bits', '1,088 bits (rate)'],
+            ['Internal state', '256-bit chaining value', '1,600 bits, including 512 capacity bits'],
+            ['Core operation', 'Compression function', 'Permutation'],
+            ['Digest length', '256 bits', '256 bits'],
+            ['Ideal collision / preimage strength', '128 bits / 256 bits', '128 bits / 256 bits'],
+            ['Classical length extension', 'Yes', 'No']], [277, 235, 344]),
+        P('With SHA-256, the digest and message length let you continue hashing after the padding. SHA3-256 reveals only 256 of its 1,600 state bits.')],
+        section='SHA-3', mode='SHA-3', minutes=2,
+        take='Equal digest lengths and generic security levels can come from very different constructions.',
+        notes='Length extension means continuing from a digest to hash the padded message plus an extra suffix '
+              'given the original length. SHA-256 exposes the needed state. SHA3-256 hides most of it. '
+              'Neither digest alone authenticates a sender. Lecture 07 develops this distinction.'),
 ]
 
 applications = [
-    divider('05 / Applications', ['Digital signatures', 'Key generation and random-number generation',
-                                  'File checksums'],
-            'Hash functions appear wherever data must be identified by a short value.', 'APPLICATIONS',
-            'This part follows pages 57 to 59 of the reference.'),
+    divider('05 / Applications', ['What changes when one bit flips?', 'Whose checksum can we trust?',
+                                  'Which construction fits the task?'],
+            'Start by identifying what the verifier needs to know.', 'APPLICATIONS',
+            'Ask whether a matching hash alone proves who sent the file. Revisit the answer after the example.'),
     s('What hash functions are used for', [
-        B('<b>Digital signatures.</b> Cryptographic hash functions were developed for use in digital signatures, '
-          'which we study later in this course.'),
-        B('<b>Key generation and random-number generation.</b> A hash function can combine many weak random inputs '
-          'into a strong random value, if those inputs contain sufficient entropy.'),
-        B('<b>Checksums of files.</b> A short value that detects changes to a large file: next slide.')],
-        section='APPLICATIONS', mode='Uses',
-        take='Each use relies on one or more of the three security properties.', minutes=2,
-        notes='Ask which property each use needs. Signatures need collision resistance; key derivation relies on the '
-              'output looking random; a published checksum needs second-preimage resistance.'),
-    s('Checksums of files', [
-        B('A checksum is a value derived from data to detect errors: the last character of a Singapore IC number, or '
-          'of an NTU matriculation number, is one.'),
-        B('A file checksum is typically a cryptographic hash such as SHA-256. Compute it after downloading and '
-          'compare it with the published value, e.g. for ubuntu-20.04-desktop-amd64.iso:'),
-        C('PUBLISHED SHA-256 CHECKSUM', spaced(X.UBUNTU), 16),
-        C('ONE CHARACTER CHANGED: THE SHA-256 DIGESTS OF TWO MESSAGES',
-          f'"{X.CHECK_A}"  {short(X.CHECK_DIGESTS[0], 32)}\n'
-          f'"{X.CHECK_B}"  {short(X.CHECK_DIGESTS[1], 32)}', 15)],
-        section='APPLICATIONS', mode='Uses',
-        take=f'One character changed {X.CHECK_BITS} of the 256 digest bits: any change gives a different checksum.',
-        minutes=2.5,
-        notes='The Ubuntu checksum is quoted from the reference. The two short messages were hashed for this slide; '
-              'about half the bits change, as expected of a good hash function.'),
-    s('Summary', [
-        T(['Topic', 'Key points'], [
-            ['Hash function', 'Any length in, fixed length out; each digest should identify one message in practice'],
-            ['Security', 'Preimage and second-preimage resistance: about 2ⁿ work; collision resistance: about 2ⁿᐟ² '
-                         '(birthday attack)'],
-            ['Merkle–Damgård', 'Iterate a compression function; pad with 1, zeros and the length; Davies–Meyer or '
-                               'Matyas–Meyer–Oseas'],
-            ['MD5, SHA-1', 'Insecure'],
-            ['SHA-2', 'SHA-224, SHA-256, SHA-384, SHA-512'],
-            ['SHA-3', 'Sponge construction using KECCAK-p[1600,24]; FIPS 202 also defines the XOFs SHAKE128 and '
-                      'SHAKE256']], [230, 626])],
-        section='SUMMARY', take='In the course outline, message authentication codes come next.', minutes=2.5,
-        notes='The summary follows the reference’s final slide, with the security costs added from Part 1.'),
+        B('<b>Digital signatures.</b> A signature scheme can hash a long document before signing. Why would '
+          'it be dangerous if someone could prepare two documents with the same digest?'),
+        B('<b>Keys and random bits.</b> Cryptographic constructions use hashes to condition randomness or '
+          'derive keys from a secret. Hashing alone cannot create entropy.'),
+        B('<b>File integrity.</b> Compare the hash of a download with a digest obtained from a trusted source. '
+          'What would a mismatch tell you?')],
+        section='APPLICATIONS', mode='Uses', minutes=1.5,
+        take='A signature can authenticate a document. A plain digest by itself cannot identify its author.',
+        notes='For a signature over a digest, a colliding pair could allow substitution after signing. '
+              'For a fixed published file, finding a replacement with the same digest is a second-preimage task. '
+              'Random-bit generation also needs a sufficiently unpredictable seed.'),
+    s('The avalanche effect in SHA-256', [
+        P('Changing 6 to 7 flips one input bit. Each square shows one SHA-256 digest bit.'),
+        D('avalanche')],
+        section='APPLICATIONS', mode='Uses', minutes=1.5,
+        take='About half the bits changed in this example. Other one-bit edits can give different counts.',
+        notes='The ASCII bytes 36 and 37 in hexadecimal differ at the low bit. Read each grid left to right, '
+              'top to bottom, starting with the most significant bit of the first byte. XOR the two grids '
+              'to obtain the third. One example illustrates diffusion but cannot establish collision resistance.'),
+    s('Can you trust a file checksum?', [
+        P('A publisher signs a list of file digests. You verify the signature with a trusted public key. '
+          'Each file here contains just the text shown, with no trailing newline.'),
+        C('TRUSTED SHA-256 DIGEST FOR "' + X.CHECK_A + '"', spaced(X.CHECK_DIGESTS[0]), 16),
+        C('DOWNLOADED FILE CONTAINING "' + X.CHECK_B + '"', spaced(X.CHECK_DIGESTS[1]), 16),
+        P('<b>What if someone replaces both the file and its unsigned checksum?</b>')],
+        section='APPLICATIONS', mode='Uses', minutes=2,
+        take='A mismatch proves the bytes differ. A match with a trusted digest gives strong evidence of integrity.',
+        notes='The digests differ, so reject this download. A mismatch does not establish why the file changed. '
+              'If both an unsigned list and the file can be replaced, the replacement can pass the comparison. '
+              'A verified signature binds the list to the publisher.'),
+    s('Which construction fits the task?', [
+        T(['Task', 'One suitable choice', 'What matters'], [
+            ['Verify a download', 'SHA-256 or SHA3-256', 'A trusted reference digest'],
+            ['Authenticate a message', 'HMAC-SHA-256', 'A secret shared by sender and verifier'],
+            ['Store a password verifier', 'Argon2id', 'A unique salt and tuned memory and time costs'],
+            ['Sign a document', 'Ed25519', 'A private signing key and a trusted public key'],
+            ['Derive keys from a secret', 'HKDF-SHA-256', 'A strong secret and a label for each use']],
+          [243, 218, 395]),
+        P('<b>Why is a single SHA-256 hash a poor way to store a password?</b>')],
+        section='APPLICATIONS', mode='Uses', minutes=2.5,
+        take='Password hashing should make each guess expensive. Argon2id uses both memory and computation.',
+        notes='Ordinary hashes are fast and human passwords are often predictable. Argon2id raises the cost '
+              'of each guess. A unique random salt prevents reuse of the same computations across accounts. '
+              'HKDF assumes suitable secret input. For signatures, use the standard scheme as specified.'),
+    s('Five questions about hash functions', [
+        P('<b>1.</b> Why must collisions exist even for a secure hash function?', size=20),
+        P('<b>2.</b> Why does SHA-256 offer about 128 bits of collision security?', size=20),
+        P('<b>3.</b> Why can two different messages become identical after zero padding?', size=20),
+        P('<b>4.</b> How can SHA-3 be one-way if its permutation is invertible?', size=20),
+        P('<b>5.</b> Can a hash alone authenticate a message? What else would you need?', size=20)],
+        section='SUMMARY', minutes=5,
+        take='Next in Lecture 07, we will use a shared secret to authenticate messages.',
+        notes='Give pairs a minute to choose a question. Take brief answers and leave time for questions. '
+              'Use the answer key in this guide. End with the unsigned checksum and ask what a shared key changes.'),
 ]
 
 # ------------------------------------------------------------------ pacing
 PART1 = [cover] + intro + properties + md + compression
 PART2 = sha2 + sha3 + applications
-# Part 2 pacing: the history and SHA-3 overview slides are read quickly.
-PART2_MINUTES = {'Keccak and SHA-3': 1.5, 'The SHA-3 family in FIPS 202': 1,
-                 'KECCAK-p is a permutation, not a bit shuffle': 1.5, 'ρ (rho): rotate each 64-bit lane': 1.5,
-                 'π (pi): move lanes to new positions': 1.5, 'What hash functions are used for': 1.5}
-for item in PART2:
-    item['minutes'] = PART2_MINUTES.get(item['title'], item['minutes'])
-assert all(t in [x['title'] for x in PART2] for t in PART2_MINUTES)
 
 
 def add_part(items, label, minutes, start):
     first = len(slides) + 1; items = deepcopy(items)
     raw = sum(x['minutes'] for x in items)
-    for x in items:
-        x['minutes'] = x['minutes'] * minutes / raw
-        slides.append(x)
+    assert raw == minutes, (label, raw, minutes)
+    slides.extend(items)
     SESSION_PLAN.append(dict(kind='teaching', start=start, minutes=minutes, label=label, slides=[first, len(slides)],
                              raw_minutes=raw))
 
@@ -764,6 +792,27 @@ appendix = [
         section='APPENDIX', minutes=0,
         notes='Computed with Python’s hashlib; SHA-1, SHA-256 and SHA3-256 also with the plain implementations in '
               'hash_examples.py.'),
+    slide('SHA-1 register updates', [
+        SHA1_REGISTERS,
+        P('Trace the copies from a to b, c to d and d to e. Which two words need more work?'),
+        B('The new c is a rotation of the old b. The new a receives the computed word T.'),
+        B('Where does the old e enter the calculation?')],
+        section='APPENDIX', minutes=0,
+        notes='Pause on the arrows, then reveal the equations on the following page.'),
+    slide('SHA-1 step equations', [
+        SHA1_REGISTERS,
+        Two([C('ONE STEP, t = 0, 1, …, 79',
+               'T = ROTL⁵(a) + fₜ(b, c, d) + e + Kₜ + Wₜ\n'
+               'e = d,  d = c,  c = ROTL³⁰(b)\n'
+               'b = a,  a = T', 16)],
+            [T(['Steps t', 'fₜ(x, y, z)'], [
+                ['0–19', 'Ch = (x ∧ y) ⊕ (¬x ∧ z)'], ['20–39', 'Parity = x ⊕ y ⊕ z'],
+                ['40–59', 'Maj = (x ∧ y) ⊕ (x ∧ z) ⊕ (y ∧ z)'], ['60–79', 'Parity = x ⊕ y ⊕ z']], [100, 300])], .5)],
+        section='APPENDIX',
+        take='(a₀, b₀, c₀, d₀, e₀) = Hᵢ₋₁; all additions are modulo 2³²; Kₜ is one of four fixed constants.',
+        minutes=0,
+        notes='Kₜ is chosen from four fixed 32-bit constants according to t, one for each group of 20 steps. After 80 '
+              'steps the result is added word by word to Hᵢ₋₁: the Davies–Meyer feed-forward.'),
 ]
 for i, x in enumerate(appendix, 1):
     x['title'] = f'A{i} / ' + x['title']

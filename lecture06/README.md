@@ -1,38 +1,37 @@
-# MH6003 Cryptography · Lecture 06: Hash Functions
+# MH6003 Cryptography · Lecture 06 — Hash Functions
 
-[Download the lecture](Lecture06_Hash_Functions.pdf) · [Download the instructor guide](Lecture06_Instructor_Guide.pdf) · [Editable source bundle](Lecture06_Source.zip)
+[Lecture slides](Lecture06_Hash_Functions.pdf) · [Instructor guide](Lecture06_Instructor_Guide.pdf) · [Editable source bundle](Lecture06_Source.zip)
 
-A 2-hour session: two 60-minute teaching blocks with one 10-minute break, 2 hours 10 minutes in all. The deck has **61 main slides (including 1 break page) and 2 optional appendix pages**. It follows the design of Lectures 02 to 05: the same palette, fonts, tables, LaTeX equations, dark section dividers and cover. A strip at the top right marks the current topic: Properties, Merkle–Damgård, Compression, SHA-1 / SHA-2, SHA-3 or Uses.
+The lecture asks why collisions must exist, how hard they are to find and what a matching digest tells a verifier. It follows one message, `abc`, from padding to the SHA-1 and SHA-256 message schedules and through SHA3-256.
+
+The PDF has **64 main pages** including the break and **four optional appendix pages**. Teaching takes two hours, with a ten-minute break between the two halves. The instructor guide includes a timed plan, worked checkpoints, a quiz answer key on page 4, slide notes and linked readings.
 
 ## Session plan
 
-| Time | Slides | Material |
+| Elapsed time | Slides | Focus |
 | --- | --- | --- |
-| 0:00–1:00 | 1–28 | What a hash function is · preimage, second-preimage and collision resistance, with a toy preimage search and a toy birthday attack · how long a digest must be · the iterative structure, the partial-block problem and Merkle–Damgård padding, with the reference's six padding exercises · padding "abc" for SHA-256 · Davies–Meyer and Matyas–Meyer–Oseas, run by hand on a 4-bit toy |
+| 0:00–1:00 | 1–28 | Security properties, toy searches, digest length, Merkle–Damgård padding and two compression functions |
 | 1:00–1:10 | 29 | Break |
-| 1:10–2:10 | 30–61 | MD4, MD5 and the SHA family · SHA-1, SHA-256 and SHA-512 side by side · SHA-1 and SHA-256 message expansion and step functions, with worked words for "abc" · SHA-3: the sponge, rate and capacity, parameters and generic security, pad10*1, the 5 × 5 state, θ, ρ, π, χ and ι, SHA3-256("abc") · applications and checksums · summary |
-| Optional | 62–63 | SHA-512 in detail; the digests of "abc" as test values |
+| 1:10–1:17 | 30–34 | MD4, MD5, the SHA family and the SHA-1 message schedule |
+| 1:17–1:27 | 35–37 | SHA-256 message expansion and one step |
+| 1:27–1:36 | 38–43 | The SHA-3 sponge, rate, capacity and generic security |
+| 1:36–1:42 | 44–46 | Domain separation and pad10*1 padding |
+| 1:42–1:45 | 47–48 | Keccak state and the meaning of an invertible permutation |
+| 1:45–1:55 | 49–57 | The five Keccak transformations and SHA3-256 of `abc` |
+| 1:55–2:05 | 58–63 | SHA-256 versus SHA3-256, avalanche effect, trusted checksums and practical choices |
+| 2:05–2:10 | 64 | Five conceptual questions leading into Lecture 07 on message authentication |
+| Optional | 65–68 | SHA-512 details, digest test values and the SHA-1 step function |
 
-**Pacing.** The per-slide estimates total 58 and 60.5 minutes for the two parts. If a part runs long, five slides can be skipped without breaking the thread, saving about 7 minutes; the instructor guide lists them. Per-slide estimates are in `slide_manifest.json`.
+Advance from slide 36 to 37 to reveal the SHA-256 equations under the register diagram. Slides 67–68 do the same for SHA-1. The five calculation exercises have solutions on the following pages. They cover the 128-bit collision target (12–13), the 447/448-bit padding boundary (20–21), toy Davies–Meyer (26–27), SHA3-256 block counts (45–46) and tracing one lane (53–54). If discussion runs long, assign the toy hash or lane exercise for independent study.
 
-There are five exercises, each with its solution:
-- how long a digest should be (12–13);
-- Merkle–Damgård padding with 512-bit blocks (20–21);
-- running the toy Davies–Meyer hash (26–27);
-- counting SHA3-256 blocks with pad10*1 (45–46);
-- following one lane through ρ and π (53–54).
+## Worked examples and sources
 
-## Scope and sources
+- **Security properties.** Slide 8 gives only the target digest `D04B` for the first 16 bits of SHA-256. Slide 9 reveals the original message. The search takes 47,458 trials, compared with 156 evaluations for the first collision. For an ideal 16-bit hash, the mean preimage count is 65,536 and the 50% collision point is about 302 evaluations.
+- **Compression.** Slide 28 compares Davies–Meyer and Matyas–Meyer–Oseas side by side. With the Lecture 02 S-box and the message B 3 7, they yield E and C respectively.
+- **SHA-3.** The diagram separates the message XOR from the permutation of the full state. Highlighted lanes, rows and columns illustrate θ, ρ, π, χ and ι.
+- **Applications.** The final digits in `MH6003 Lecture 06` and `MH6003 Lecture 07` differ by one bit. Three 16 × 16 grids show the two SHA-256 digests and the 130 positions that changed. The same files illustrate why a reference digest needs a trusted source. Students then choose among hashing, HMAC, Argon2id, a signature scheme and HKDF.
 
-The content follows Wu Hongjun's supplied deck, *MH4311 Lecture 10, Hash Functions* (60 pages), in its order, and adds no topics beyond it. The original is cited but not redistributed. Its reading list is in the instructor guide rather than on a slide, as in Lectures 01, 04 and 05.
-
-What the new deck adds is worked numbers, not new material:
-- **A toy hash to attack.** h₁₆(m), the first 16 bits of SHA-256, makes the generic costs concrete: a preimage of h₁₆("hash") after 47,458 trials (2¹⁶ = 65,536 expected) and a collision after 156 evaluations (the birthday rule gives about 302).
-- **The reference's padding problem, fixed.** The partial blocks 10101 and 10101000 collide under zero padding; with toy Merkle–Damgård padding (16-bit blocks, a 4-bit length) they no longer do. The six padding exercises are solved with z = (447 − L) mod 512.
-- **One message, followed throughout.** "abc" is padded for SHA-256 (M₀ = 61626380, M₁₅ = 00000018), expanded by SHA-1 (W₁₆ = C2C4C700) and SHA-256 (W₁₇ = 000F0000), and hashed by SHA3-256 in one block.
-- **Compression functions by hand.** The Lecture 02 toy S-box is a 4-bit block cipher Eₖ(x) = S(x ⊕ k): the message B 3 7 hashes to E with Davies–Meyer and to C with Matyas–Meyer–Oseas.
-- **Keccak steps with numbers.** The ρ table is re-derived, π moves A[1,2] to B[2,3], χ maps the row 1 0 1 1 0 to 0 0 1 0 0, and a θ example uses toy 8-bit lanes.
-- **Original diagrams** replace the reference's figures and photograph: the iterative chain, padding bit strings, Davies–Meyer and Matyas–Meyer–Oseas, the SHA-1 and SHA-256 word shifts, the sponge, rate and capacity, and the 5 × 5 state.
+The core material follows Wu Hongjun’s *MH4311 Lecture 10, Hash Functions*. The comparison of classical length extension, practical choices and closing quiz extend the reference. The original slides are cited in the instructor guide. Page 10 links to the relevant NIST publications, RFCs and collision research.
 
 ## Files
 

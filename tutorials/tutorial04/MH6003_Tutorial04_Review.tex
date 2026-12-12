@@ -244,30 +244,30 @@ Both are far below $2^{64}$. A cipher whose equations had such low degree would 
 \newpage
 
 %% ---------------------------------------------------------------- Q5
-\topic{5}{Shared birthdays in a class of 50}{Count pairs, not people, and use the approximation from the lecture.}
+\topic{5}{Shared birthdays in a class of 35}{Count pairs, not people, and use the approximation from the lecture.}
 \begin{data}
 Birthdays are independent and uniform over $M=365$ days. For $Q$ people, the probability that at least two share a birthday is $p=1-p'$, where
 \[p'=\Bigl(1-\tfrac1M\Bigr)\Bigl(1-\tfrac2M\Bigr)\cdots\Bigl(1-\tfrac{Q-1}{M}\Bigr),\qquad
 p\approx1-e^{-Q(Q-1)/(2M)},\qquad Q\approx\sqrt{2M\ln\tfrac{1}{1-p}}.\]
-Useful values: $\ln2\approx0.693$ and $\ln10\approx2.303$.
+Useful values: $\ln\tfrac43\approx0.288$, $\ln4\approx1.386$ and $e^{-1.63}\approx0.196$.
 \end{data}
-\task{a}{How many pairs of students are there in a class of 50? What is the expected number of pairs that share a birthday? Can this number be the probability of a shared birthday?}
-\task{b}{Use the approximation to estimate the probability that at least two of the 50 students share a birthday.}
-\task{c}{About how many students are needed for a 50\% chance of a shared birthday? For a 90\% chance?}
+\task{a}{How many pairs of students are there in a class of 35? What is the expected number of pairs that share a birthday? Can this number be the probability of a shared birthday?}
+\task{b}{Use the approximation to estimate the probability that at least two of the 35 students share a birthday.}
+\task{c}{About how many students are needed for a 25\% chance of a shared birthday? For a 75\% chance?}
 \ifshowsolutions
 \newpage
-\continued{5}{Shared birthdays in a class of 50}
+\continued{5}{Shared birthdays in a class of 35}
 \step{a}{Count the pairs; each pair matches with probability $1/365$.}
-\[\binom{50}{2}=\frac{50\times49}{2}=1225\ \text{pairs},\qquad \text{expected matching pairs}=\frac{1225}{365}\approx3.36.\]
-This cannot be a probability, because it is larger than 1. It is an average count: in many classes of 50, two or more pairs share birthdays, and each such pair adds to the average.
+\[\binom{35}{2}=\frac{35\times34}{2}=595\ \text{pairs},\qquad \text{expected matching pairs}=\frac{595}{365}\approx1.63.\]
+This cannot be a probability, because it is larger than 1. It is an average count: in many classes of 35, two or more pairs share birthdays, and each such pair adds to the average.
 \step{b}{Compute the exponent, then the probability.}
-\[\frac{Q(Q-1)}{2M}=\frac{50\times49}{730}\approx3.356,\qquad p\approx1-e^{-3.356}\approx1-0.035=0.965.\]
-The exact product gives $p\approx0.970$. Notice that the exponent is exactly the expected number of matching pairs from (a).
-\step{c}{Use the square-root rule.}
-\[p=0.5:\ \ Q\approx\sqrt{2\ln2}\,\sqrt{365}\approx1.18\times19.1\approx22.5,\ \text{so 23 students.}\]
-\[p=0.9:\ \ Q\approx\sqrt{2\times365\times\ln10}=\sqrt{730\times2.303}\approx\sqrt{1681}\approx41.0,\ \text{so 41 students.}\]
-The exact values agree: 23 students give $p\approx0.507$ and 41 students give $p\approx0.903$.
-\answer{1225 pairs and about 3.36 expected matches; $p\approx0.97$ for 50 students; 23 students for 50\% and 41 for 90\%.}
+\[\frac{Q(Q-1)}{2M}=\frac{35\times34}{730}=\frac{1190}{730}\approx1.63,\qquad p\approx1-e^{-1.63}\approx1-0.196=0.804.\]
+The exact product gives $p\approx0.814$. Notice that the exponent is exactly the expected number of matching pairs from (a).
+\step{c}{Use $Q\approx\sqrt{2M\ln\frac{1}{1-p}}$ with $2M=730$.}
+\[p=0.25:\ \ \tfrac{1}{1-p}=\tfrac43,\quad Q\approx\sqrt{730\times0.288}\approx\sqrt{210}\approx14.5,\ \text{so 15 students.}\]
+\[p=0.75:\ \ \tfrac{1}{1-p}=4,\quad Q\approx\sqrt{730\times1.386}\approx\sqrt{1012}\approx31.8,\ \text{so 32 students.}\]
+The exact values agree: 15 students give $p\approx0.253$ (14 give only $0.223$), and 32 students give $p\approx0.753$ (31 give $0.730$).
+\answer{595 pairs and about 1.63 expected matches; $p\approx0.80$ for 35 students; 15 students for 25\% and 32 for 75\%.}
 \fi
 \newpage
 
@@ -284,10 +284,10 @@ $f(x)$ & \bits{E} & \bits{0} & \bits{5} & \bits{D} & \bits{3} & \bits{A} & \bits
 \end{tabular}}
 \end{center}
 \end{data}
-\task{a}{For $n=64$, $n=128$ and $n=256$, how many evaluations does the attack need, and how long does it take?}
-\task{b}{For $n=128$, each stored pair takes 32 bytes. How much memory does the direct attack need?}
-\task{c}{With a fixed, known key $a$, why does the attack find no collision for $f(x)=\text{AES-128}(a,x)$, but does for $f(x)=\text{AES-128}(a,x)\oplus x$?}
-\task{d}{Toy: evaluate $f(0),f(1),f(2),\dots$ in order until an output repeats. How many evaluations did you need? Compare with $1.18\sqrt{16}$.}
+\task{a}{For $n=64$, $n=96$ and $n=192$, how many evaluations does the attack need, and how long does it take?}
+\task{b}{For $n=96$, each stored pair takes 24 bytes (a 12-byte input and a 12-byte output). How much memory does the direct attack need? Which is the real obstacle here: time or memory?}
+\task{c}{Let $h(x)=S(x\oplus\bits{9})$, using the same toy S-box. Without computing its table, explain why the birthday attack can never find a collision for $h$. What is different about $f$?}
+\task{d}{Toy: evaluate $f$ counting down, $f(\bits{F}),f(\bits{E}),f(\bits{D}),\dots$, until an output repeats. How many evaluations did you need? Compare with $1.18\sqrt{16}$.}
 \task{e}{Using the whole table, list every collision of $f$.}
 \ifshowsolutions
 \newpage
@@ -297,20 +297,20 @@ $f(x)$ & \bits{E} & \bits{0} & \bits{5} & \bits{D} & \bits{3} & \bits{A} & \bits
 \begin{tabular}{@{}cccc@{}}\toprule
 $n$ & Evaluations $1.18\times2^{n/2}$ & Time at $10^{12}$ per second & In words\\\midrule
 64 & $1.18\times2^{32}\approx5.1\times10^{9}$ & $0.005$ s & instant\\
-128 & $1.18\times2^{64}\approx2.2\times10^{19}$ & $2.2\times10^{7}$ s & about 8 months\\
-256 & $1.18\times2^{128}\approx4.0\times10^{38}$ & $4.0\times10^{26}$ s & about $1.3\times10^{19}$ years\\\bottomrule
+96 & $1.18\times2^{48}\approx3.3\times10^{14}$ & $332$ s & under 6 minutes\\
+192 & $1.18\times2^{96}\approx9.3\times10^{28}$ & $9.3\times10^{16}$ s & about $3\times10^{9}$ years\\\bottomrule
 \end{tabular}
 \end{center}
 \step{b}{Multiply the number of stored pairs by their size.}
-$1.18\times2^{64}\times32\approx2.2\times10^{19}\times32\approx7\times10^{20}$ bytes, about 700 million terabytes. For $n=128$ the memory, not the computation, is the real obstacle.
+$1.18\times2^{48}\times24\approx3.3\times10^{14}\times24\approx8\times10^{15}$ bytes, about 8,000 terabytes. The computation takes under 6 minutes, but storing and searching 8,000 terabytes is far harder: for $n=96$ the memory, not the time, is the real obstacle.
 \step{c}{A collision needs two different inputs with the same output.}
-With a known key, AES can be decrypted, so $x\mapsto\text{AES-128}(a,x)$ is a permutation: different inputs always give different outputs, and no collision exists. Adding $\oplus\,x$ destroys this property; the result behaves like a random function, so collisions exist and the birthday attack finds one.
+$h$ can be undone: from $y=h(x)$ we get $x=S^{-1}(y)\oplus\bits{9}$, because both steps are invertible. So $h$ is a permutation of the 16 values: different inputs always give different outputs, and no collision exists. $f(x)=S(x)\oplus\mathrm{ROTL}^2(x)$ mixes $x$ in twice, and the result cannot be undone uniquely: its table repeats some outputs, so collisions exist and the birthday attack can find one.
 \step{d}{Keep a list of the outputs and check each new one against it.}
-$f(0),\dots,f(7)=\bits{E},\bits{0},\bits{5},\bits{D},\bits{3},\bits{A},\bits{2},\bits{5}$. The 8th evaluation repeats $\bits{5}$: $f(2)=f(7)=\bits{5}$. The estimate $1.18\sqrt{16}\approx4.7$ is where the chance reaches 50\%; one run can stop earlier or later.
+$f(\bits{F}),f(\bits{E}),\dots,f(\bits{9})=\bits{8},\bits{B},\bits{E},\bits{6},\bits{2},\bits{C},\bits{C}$. The 7th evaluation repeats $\bits{C}$: $f(\bits{A})=f(\bits{9})=\bits{C}$. The estimate $1.18\sqrt{16}\approx4.7$ is where the chance reaches 50\%; one run can stop earlier or later.
 \step{e}{Look for outputs that appear twice.}
 $f$ takes only 12 distinct values, so it has four collisions:
-\[f(0)=f(D)=\bits{E},\qquad f(2)=f(7)=\bits{5},\qquad f(6)=f(B)=\bits{2},\qquad f(9)=f(A)=\bits{C}.\]
-\answer{$n=128$: about $2.2\times10^{19}$ evaluations (8 months) but $7\times10^{20}$ bytes of memory. Toy: $f(2)=f(7)=\bits{5}$ after 8 evaluations.}
+\[f(\bits{0})=f(\bits{D})=\bits{E},\qquad f(\bits{2})=f(\bits{7})=\bits{5},\qquad f(\bits{6})=f(\bits{B})=\bits{2},\qquad f(\bits{9})=f(\bits{A})=\bits{C}.\]
+\answer{$n=96$: about $3.3\times10^{14}$ evaluations (under 6 minutes) but $8\times10^{15}$ bytes of memory. Toy: $f(\bits{A})=f(\bits{9})=\bits{C}$ after 7 evaluations.}
 \fi
 \newpage
 
@@ -369,7 +369,7 @@ $x_{j+5}$ & \bits{5} & \bits{A} & \bits{C} & \bits{6} & \bits{2}\\\bottomrule
 \end{center}
 The first match is at $j=4$, so the entry index is $a=4$ and the entry is $x_4=\bits{2}$. Step 3: $\bits{2}\to\bits{5}\to\bits{A}\to\bits{C}\to\bits{6}\to\bits{2}$ takes 5 steps, so $u=5$. The meeting index $i=5$ is indeed a multiple of $u$.
 \step{d}{The last tail point and the last cycle point both map to the entry.}
-$x_{a-1}=x_3=\bits{B}$ and $x_{a+u-1}=x_8=\bits{6}$, so $f(\bits{B})=f(\bits{6})=\bits{2}$. This is a different collision from Question 6, where the direct attack found $f(2)=f(7)=\bits{5}$: $f$ has four collisions, and each method finds whichever it meets first. The direct attack stored 8 values; the rho method stored only two at any time.
+$x_{a-1}=x_3=\bits{B}$ and $x_{a+u-1}=x_8=\bits{6}$, so $f(\bits{B})=f(\bits{6})=\bits{2}$. This is a different collision from Question 6, where the direct attack found $f(\bits{A})=f(\bits{9})=\bits{C}$: $f$ has four collisions, and each method finds whichever it meets first. The direct attack stored 7 values; the rho method stored only two at any time.
 \answer{$i=5$, $a=4$, $u=5$; collision $f(\bits{B})=f(\bits{6})=\bits{2}$, with almost no memory.}
 \fi
 \end{document}

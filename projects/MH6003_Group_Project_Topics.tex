@@ -39,19 +39,31 @@
 \newcommand{\heading}[1]{{\raggedright\fontsize{25}{28}\selectfont\bfseries #1\par}\nobreak}
 \newcommand{\block}[1]{\par\addvspace{10pt}\noindent{\large\bfseries\color{teal}#1\par}\nobreak}
 \newcommand{\guide}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[0]{#2}{bm#1}\kicker{#3}\heading{#4}}
-% All tracks use 1 for theory, 2 for implementation and 3 for application.
-% Pass the two characters of the project ID to the same macro in both places.
-\newcommand{\orientation}[2]{\ifcase#2\or Theory\or Implementation\or Application\fi}
-\newcommand{\topic}[5]{%
-  \clearpage\hypertarget{topic#1}{}\label{p#1}\pdfbookmark[0]{#1. #4}{bm#1}%
-  \kicker{#1\enspace / \enspace #2\hfill\orientation#1\enspace / \enspace Difficulty #3/5}%
-  {\raggedright\fontsize{23}{26}\selectfont\bfseries #4\par}\nobreak
-  {\small\color{muted}\textbf{Helpful background}\enspace #5\par}\vspace{5pt}}
+% Define orientation by topic ID so the menu and the briefs always agree.
+\newcommand{\setorientation}[2]{\expandafter\def\csname orient#1\endcsname{#2}}
+\newcommand{\orientation}[1]{\csname orient#1\endcsname}
+\setorientation{A1}{Theory}
+\setorientation{A2}{Implementation}
+\setorientation{A3}{Application}
+\setorientation{B1}{Theory}
+\setorientation{B2}{Implementation}
+\setorientation{B3}{Application}
+\setorientation{C1}{Application}
+\setorientation{C2}{Implementation}
+\setorientation{C3}{Application}
+\setorientation{D1}{Theory}
+\setorientation{D2}{Implementation}
+\setorientation{D3}{Application}
+\newcommand{\topic}[4]{%
+  \clearpage\hypertarget{topic#1}{}\label{p#1}\pdfbookmark[0]{#1. #3}{bm#1}%
+  \kicker{#1\enspace / \enspace #2\hfill\orientation{#1}}%
+  {\raggedright\fontsize{23}{26}\selectfont\bfseries #3\par}\nobreak
+  {\small\color{muted}\textbf{Helpful background}\enspace #4\par}\vspace{5pt}}
 \newcommand{\discussion}[1]{\par\addvspace{10pt}{\color{muted}\textbf{For discussion}\enspace\emph{#1}\par}}
 \newcommand{\reading}[1]{\par\vfill\smallskip{\color{rulegrey}\hrule}\vspace{5pt}
   {\small\textbf{Starting points}\enspace #1\par}}
-\newcommand{\track}[1]{\addlinespace[6pt]\multicolumn{5}{@{}l}{\bfseries\color{ink}#1}\\[-1pt]}
-\newcommand{\spot}[3]{\hyperlink{topic#1}{\textbf{#1}}&\hyperlink{topic#1}{#2}& \orientation#1 & #3/5 &
+\newcommand{\track}[1]{\addlinespace[6pt]\multicolumn{4}{@{}l}{\bfseries\color{ink}#1}\\[-1pt]}
+\newcommand{\spot}[2]{\hyperlink{topic#1}{\textbf{#1}}&\hyperlink{topic#1}{#2}& \orientation{#1} &
   \hyperlink{topic#1}{\pageref*{p#1}}\\}
 \newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
@@ -66,36 +78,36 @@ Choose a cryptography question your team can answer with evidence. AI tools are 
 
 \begingroup
 \small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.31}
-\begin{tabularx}{\linewidth}{@{}L{19pt}Y L{84pt}cr@{}}
+\begin{tabularx}{\linewidth}{@{}L{19pt}Y L{103pt}r@{}}
 \toprule
-\multicolumn{2}{@{}l}{\textbf{Select a question to open its brief}}&\textbf{Orientation}&\textbf{Difficulty}&\textbf{Page}\\
+\multicolumn{2}{@{}l}{\textbf{Select a question to open its brief}}&\textbf{Orientation}&\textbf{Page}\\
 \midrule
 \track{A\quad AI for cryptography}
-\spot{A1}{Can a neural net spot toy cipher output?}{4}
-\spot{A2}{Can AI help design better S-boxes?}{4}
-\spot{A3}{Which cipher is in the archive?}{3}
+\spot{A1}{Can a neural net spot toy cipher output?}
+\spot{A2}{Can AI help design better S-boxes?}
+\spot{A3}{Which cipher is in the archive?}
 \track{B\quad Privacy and verification for AI}
-\spot{B1}{What does secure aggregation hide?}{4}
-\spot{B2}{Can we check an LLM's cipher claims?}{3}
-\spot{B3}{Can a clinic use encrypted predictions?}{4}
+\spot{B1}{What does secure aggregation hide?}
+\spot{B2}{Can we check an LLM's cipher claims?}
+\spot{B3}{Can a clinic use encrypted predictions?}
 \track{C\quad Post-quantum cryptography}
-\spot{C1}{How much noise can LWE tolerate?}{4}
-\spot{C2}{How can we integrate ML-KEM?}{3}
-\spot{C3}{Which signature fits a software update?}{3}
+\spot{C1}{Which data should move to PQC first?}
+\spot{C2}{How can we integrate ML-KEM?}
+\spot{C3}{Which signature fits a software update?}
 \track{D\quad Modern applied cryptography}
-\spot{D1}{Can random-looking bits be predictable?}{3}
-\spot{D2}{How small can a Merkle proof be?}{3}
-\spot{D3}{How private is a university survey?}{4}
+\spot{D1}{Can random-looking bits be predictable?}
+\spot{D2}{How small can a Merkle proof be?}
+\spot{D3}{How private is a university survey?}
 \bottomrule
 \end{tabularx}
 \endgroup
 
 \block{Choose your research orientation}
-\textbf{Theory (1).} Derive a prediction and test it with examples or simulations.\par
-\textbf{Implementation (2).} Build a working system, check its correctness and measure its cost.\par
-\textbf{Application (3).} Compare options and recommend one under practical constraints.
+\textbf{Theory.} Derive a prediction and test it with examples or simulations.\par
+\textbf{Implementation.} Build a working system, check its correctness and measure its cost.\par
+\textbf{Application.} Compare options and recommend one under practical constraints.
 
-{\small A \textbf{3/5} topic builds on course ideas. A \textbf{4/5} topic needs more independent reading, analysis or programming. Every topic offers the same opportunity to earn full marks.\par}
+{\small Choose a question that interests your team. Each brief lists helpful background and the evidence you will need. All topics use the same marking criteria and can earn full marks.\par}
 \block{Key dates}
 Form your team and choose a topic \textbf{by Week 7}. The project runs during \textbf{Weeks 8--11}. Submit your report and supporting files by the \textbf{end of Week 11}.
 
@@ -190,7 +202,7 @@ Report quality and clarity & 5\% & Label figures, units and assumptions clearly.
 \textbf{Implementation.} Test correctness independently, benchmark the design and explain a trade-off.\par
 \textbf{Application.} Justify your assumptions and show which constraint could change your decision.\par}
 \linespread{1.10}\selectfont
-\topic{A1}{AI for cryptography}{4}{Can a neural net spot toy cipher output?}{Permutations, probability and basic neural networks}
+\topic{A1}{AI for cryptography}{Can a neural net spot toy cipher output?}{Permutations, probability and basic neural networks}
 A fair coin should do as well as a classifier when two sources have identical output distributions. What changes if the inputs to a toy cipher have a predictable structure?
 
 \block{Foundation}
@@ -210,7 +222,7 @@ Repeat the study with a different input distribution or batch size. Predict what
 \discussion{If the neural network beats chance on uniform inputs, what would you check first?}
 \reading{Lecture 02 on Feistel rounds\quad\href{https://scikit-learn.org/stable/common_pitfalls.html}{Scikit-learn, data leakage and controls}}
 
-\topic{A2}{AI for cryptography}{4}{Can AI help design better S-boxes?}{XOR, block ciphers, basic optimisation or machine learning}
+\topic{A2}{AI for cryptography}{Can AI help design better S-boxes?}{XOR, block ciphers, basic optimisation or machine learning}
 In a block cipher, the substitution box (S-box) provides nonlinearity. A model might help find promising substitutions. Exact checks on small tables are cheap, however. Under what conditions does the model save time or improve the quality of the best table found?
 
 \block{Foundation}
@@ -228,7 +240,7 @@ Add a second objective such as nonlinearity or algebraic degree. Show how the ch
 \discussion{What would make a second design criterion worth the extra cost of evaluating it?}
 \reading{Lecture 02 on substitution\quad\href{https://doc.sagemath.org/html/en/reference/cryptography/sage/crypto/sbox.html}{SageMath, S-box properties}}
 
-\topic{A3}{AI for cryptography}{3}{Which cipher is in the archive?}{Classical ciphers, probability and basic classification}
+\topic{A3}{AI for cryptography}{Which cipher is in the archive?}{Classical ciphers, probability and basic classification}
 A digital archive has short enciphered passages, some with transcription errors. Curators can review only a fraction by hand. When should a classifier suggest a cipher family, and when should it flag a passage for human review?
 
 \block{Foundation}
@@ -246,7 +258,7 @@ Repeat the study with another language or unseen key lengths. Investigate whethe
 \discussion{If a wrong label costs more than manual review, how would you choose the threshold?}
 \reading{Lecture 01 on coincidence\quad\href{https://scikit-learn.org/stable/modules/cross_validation.html}{Scikit-learn, grouped cross-validation}}
 
-\topic{B1}{Privacy and verification for AI}{4}{What does secure aggregation hide?}{Modular arithmetic, vectors and discrete probability}
+\topic{B1}{Privacy and verification for AI}{What does secure aggregation hide?}{Modular arithmetic, vectors and discrete probability}
 A federated learning coordinator needs the sum of clients' model updates. Can it distinguish two different collections of updates with the same sum from the individual messages?
 
 \block{Foundation}
@@ -264,7 +276,7 @@ Run a small federated learning simulation. Compare masked and unmasked sums of t
 \discussion{What changes if a client leaves after agreeing on masks but before sending its update?}
 \reading{\href{https://proceedings.mlr.press/v54/mcmahan17a.html}{McMahan et al., federated averaging} \quad \href{https://doi.org/10.1145/3133956.3133982}{Bonawitz et al., secure aggregation}}
 
-\topic{B2}{Privacy and verification for AI}{3}{Can we check an LLM's cipher claims?}{Functions, permutations, Feistel rounds and basic scripting}
+\topic{B2}{Privacy and verification for AI}{Can we check an LLM's cipher claims?}{Functions, permutations, Feistel rounds and basic scripting}
 A large language model (LLM) can guess correctly that a cipher round is reversible while giving an invalid reason. Can an automated checker catch the difference?
 
 \block{Foundation}
@@ -284,7 +296,7 @@ Give the model feedback from the verifier and allow one revision. Track how ofte
 \discussion{What can your checker establish if a model gives the right label but no evidence?}
 \reading{Lecture 02, slides 40--57\quad\href{https://cacr.uwaterloo.ca/hac/about/chap7.pdf}{Handbook of Applied Cryptography, Ch.~7}}
 
-\topic{B3}{Privacy and verification for AI}{4}{Can a clinic use encrypted predictions?}{Linear models, vector arithmetic and basic programming}
+\topic{B3}{Privacy and verification for AI}{Can a clinic use encrypted predictions?}{Linear models, vector arithmetic and basic programming}
 A clinic wants a remote service to predict missed appointments without reading individual booking details. Could encrypted prediction meet the clinic's deadline for sending reminders? Use synthetic bookings throughout.
 
 \block{Foundation}
@@ -302,25 +314,43 @@ Try packing several bookings into one ciphertext. How many bookings would justif
 \discussion{Can the clinic tell from a decrypted score whether the service used the agreed model?}
 \reading{\href{https://github.com/microsoft/SEAL}{Microsoft SEAL examples} \quad \href{https://arxiv.org/abs/2104.03152}{TenSEAL and encrypted tensors}}
 
-\topic{C1}{Post-quantum cryptography}{4}{How much noise can LWE tolerate?}{Modular arithmetic, dot products and basic probability}
-Learning with errors (LWE) hides a secret in noisy linear equations. In a toy version of Regev's encryption scheme, can you predict how often the noise changes the decrypted bit?
+\topic{C1}{Post-quantum cryptography}{Which data should move to PQC first?}{Key exchange, confidentiality and spreadsheets or basic programming}
+A university can move one service at a time from X25519 to post-quantum cryptography (PQC). Which service should it migrate first if an observer records all traffic?
 
 \block{Foundation}
-Work modulo $q=32$. Choose a secret vector $s$ and twelve public vectors $a_i$. Give each vector four entries drawn independently and uniformly from $0$ to $31$. Publish each $a_i$ with $b_i=a_i\cdot s+e_i$, where independent errors take values $\pm d$ with equal probability. To encrypt bit $m$, choose a uniform subset $S$ of $k$ indices and send $u=\sum_{i\in S}a_i$ and $v=\sum_{i\in S}b_i+mq/2$. Decode $v-u\cdot s$ to the nearer of $0$ and $q/2$ on the modular circle. Resolve ties as bit zero.
+Explain the ``harvest now, decrypt later'' threat to X25519 key exchange. How would ML-KEM help? Why would earlier recordings remain at risk after migration?
+
+Model these fictional services over 24 months. Each sends a fresh batch at the start of each month and uses PQC from the first month after its migration ends.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\textbf{Data} & \textbf{Records per month} & \textbf{Confidential for} & \textbf{Migration time}\\
+\midrule
+Research data & 100 & 15 years & 9 months\\
+Patent applications & 500 & 8 years & 6 months\\
+Payroll records & 1,000 & 6 years & 6 months\\
+Examination papers & 2,500 & 1 year & 3 months\\
+\bottomrule
+\end{tabularx}
+\endgroup
 
 \block{Investigation}
-Simplify $v-u\cdot s$ to see which errors remain. Represent their sum modulo $32$ by a number from $-16$ to $15$. Prove that a magnitude below $q/4$ guarantees correct decoding. Use the binomial distribution of the number of positive errors to predict failure probabilities for both bits, including ties and modular wraparound. Compare predictions with repeated trials using a fresh key each time. Start with $k=4$ and $d=1,2,3$. Then vary $k$ and $d$ to explore other boundary cases.
+Use a spreadsheet or script to compare three orders. Rank services by monthly volume, then separately by confidentiality period, highest first. For the third order, rank them by potential harm from disclosure. Justify your choices.
+
+Suppose a quantum computer can break X25519 in 5, 10 or 20 years from today. For each order and scenario, count records sent using X25519 that still need protection at that point. Each confidentiality period starts when the batch is sent.
 
 \block{Evidence to include}
-Trace one encryption by hand. Plot predicted and observed failure rates with uncertainty estimates. Explain why reliable decoding says little about security with these toy parameters and simplified errors.
+Check one batch by hand. Chart exposure by service, schedule and scenario. Recommend a migration order and test the effect of a delay. Explain why exposing fewer records could still cause greater harm.
 
 \block{Optional extension}
-Reuse one public key across many trials. Derive a prediction conditional on its error counts and compare several keys.
+Test all 24 orders. Which expose the fewest records in each scenario? How do you break ties?
 
-\discussion{Can a larger error before modular reduction ever restore correct decoding?}
-\reading{\href{https://cims.nyu.edu/~regev/papers/qcrypto.pdf}{Regev, On Lattices, Learning with Errors, Random Linear Codes, and Cryptography}}
+\discussion{Would changing only the signing certificates protect recorded traffic?}
+\reading{\href{https://doi.org/10.6028/NIST.CSWP.04282021}{NIST, Getting Ready for Post-Quantum Cryptography}\quad\href{https://doi.org/10.6028/NIST.FIPS.203}{FIPS 203, ML-KEM}}
 
-\topic{C2}{Post-quantum cryptography}{3}{How can we integrate ML-KEM?}{Public-key cryptography, serialisation and performance testing}
+\topic{C2}{Post-quantum cryptography}{How can we integrate ML-KEM?}{Public-key cryptography, serialisation and performance testing}
 A sensor and a server already use ephemeral X25519 to establish a shared secret. You want to support the post-quantum key encapsulation mechanism ML-KEM. What changes in the messages, software interfaces and cost of one exchange?
 
 \block{Foundation}
@@ -340,7 +370,7 @@ Add ML-KEM-512 or ML-KEM-1024. Alternatively, evaluate a documented hybrid excha
 \discussion{What would break if the message format assumed every public key was 32 bytes long?}
 \reading{\href{https://doi.org/10.6028/NIST.FIPS.203}{FIPS 203, ML-KEM} \quad \href{https://www.rfc-editor.org/rfc/rfc7748.html}{RFC 7748, X25519}}
 
-\topic{C3}{Post-quantum cryptography}{3}{Which signature fits a software update?}{Digital signatures and basic performance measurement}
+\topic{C3}{Post-quantum cryptography}{Which signature fits a software update?}{Digital signatures and basic performance measurement}
 A publisher signs a release manifest once. Each of 1,000 devices must download and verify the signature before installing the update. Which post-quantum signature would you recommend if the devices have limited bandwidth or processing time?
 
 \block{Foundation}
@@ -358,7 +388,7 @@ Model a transition period in which each release carries both a classical and a p
 \discussion{Would your recommendation change if a device installed one update a day for ten years?}
 \reading{\href{https://doi.org/10.6028/NIST.FIPS.204}{FIPS 204, ML-DSA} \quad \href{https://doi.org/10.6028/NIST.FIPS.205}{FIPS 205, SLH-DSA} \quad \href{https://www.rfc-editor.org/rfc/rfc8032.html}{RFC 8032, Ed25519}}
 
-\topic{D1}{Modern applied cryptography}{3}{Can random-looking bits be predictable?}{Probability, entropy and pseudorandom generators}
+\topic{D1}{Modern applied cryptography}{Can random-looking bits be predictable?}{Probability, entropy and pseudorandom generators}
 A sequence can pass statistical tests even when an observer can predict every bit. Which properties of the source can we infer from its output, and which depend on what the observer knows?
 
 \block{Foundation}
@@ -377,7 +407,7 @@ Vary the sequence length or prompt wording. How often can your tests detect a sm
 \reading{\href{https://doi.org/10.6028/NIST.SP.800-22r1a}{NIST SP 800-22 Rev.~1a, statistical tests}\quad
 \href{https://www.rfc-editor.org/rfc/rfc4086.html}{RFC 4086, randomness}}
 
-\topic{D2}{Modern applied cryptography}{3}{How small can a Merkle proof be?}{Hash functions, binary trees and basic programming}
+\topic{D2}{Modern applied cryptography}{How small can a Merkle proof be?}{Hash functions, binary trees and basic programming}
 A device holds a trusted root hash for an ordered catalogue. It needs to verify several file digests at known positions. How much data can it save when the requested files share part of a Merkle proof?
 
 \block{Foundation}
@@ -395,7 +425,7 @@ Add an update operation and measure the cost of changing one file. Alternatively
 \discussion{What could go wrong if the device accepted a valid proof under an old root?}
 \reading{\href{https://www.rfc-editor.org/rfc/rfc9162.html}{RFC 9162, section 2.1, Merkle trees and inclusion proofs}}
 
-\topic{D3}{Modern applied cryptography}{4}{How private is a university survey?}{Modular arithmetic, probability and basic programming}
+\topic{D3}{Modern applied cryptography}{How private is a university survey?}{Modular arithmetic, probability and basic programming}
 A university wants to publish survey results for a programme and for classes within it. Can it share useful statistics without disclosing an individual's response? Advise the survey organisers on what to collect and what to publish. Use synthetic responses only.
 
 \block{Foundation}

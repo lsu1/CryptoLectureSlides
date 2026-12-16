@@ -5,6 +5,7 @@ A **seven-slide draft for instructor review**, based on the supplied OBTL course
 - [Course-information slides (PDF)](MH6003_Course_Information.pdf)
 - [Instructor review notes (PDF)](MH6003_Review_Notes.pdf)
 - [Editable source bundle](MH6003_Source.zip)
+- [Mid-term quiz information sheet for students (PDF)](MH6003_Midterm_Quiz_Info.pdf): one page with the date (Thursday 7 January 2027, Week 7), time (6:30–7:30 pm), venue (LT24), marks (20), closed-book format and coverage (Lectures 01–06). Rebuild with `python build_quiz_info.py`.
 
 The deck lists both instructors, the topics for all 13 weeks, the **20% mid-term / 30% group project / 50% final** grading split, the closed-book examination arrangements, and the group-project timeline. Week 12 remains regular teaching. Week 13 contains about one hour of revision followed by the two-hour final exam.
 

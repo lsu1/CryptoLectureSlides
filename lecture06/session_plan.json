@@ -2,7 +2,7 @@
   {
     "kind": "teaching",
     "start": "0:00",
-    "minutes": 60,
+    "minutes": 60.0,
     "label": "What a hash function is, its security properties, and how it is built",
     "slides": [
       1,
@@ -23,12 +23,12 @@
   {
     "kind": "teaching",
     "start": "1:10",
-    "minutes": 60,
+    "minutes": 62.0,
     "label": "MD5, SHA-1, SHA-2, SHA-3 and applications",
     "slides": [
       31,
-      65
+      66
     ],
-    "raw_minutes": 60.0
+    "raw_minutes": 62.0
   }
 ]

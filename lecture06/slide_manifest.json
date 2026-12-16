@@ -396,6 +396,18 @@
     "n": 33
   },
   {
+    "title": "Inside a SHA compression function",
+    "section": "MD5, SHA-1 AND SHA-2",
+    "sub": "",
+    "take": "Expand the block into words, run one step per word, then add the result to Hᵢ₋₁.",
+    "kind": "normal",
+    "notes": "This is the picture behind the next five slides: the table gives the sizes, the two expansion slides show where Wₜ comes from, and the register and step-function slides show what one step does. Point back to Davies–Meyer: the chain of steps is the block cipher E, keyed by the message words, and the final addition is the feed-forward from the word-by-word addition slide.",
+    "minutes": 2,
+    "source": "",
+    "mode": "SHA-1 / SHA-2",
+    "n": 34
+  },
+  {
     "title": "SHA-1, SHA-256 and SHA-512 side by side",
     "section": "MD5, SHA-1 AND SHA-2",
     "sub": "",
@@ -405,7 +417,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-1 / SHA-2",
-    "n": 34
+    "n": 35
   },
   {
     "title": "SHA-1 message expansion",
@@ -413,11 +425,11 @@
     "sub": "",
     "take": "Each new word is the XOR of four earlier words, rotated left by one bit.",
     "kind": "normal",
-    "notes": "ROTL¹ rotates a 32-bit word left by one bit: 6 = 0110 becomes C = 1100, and so on. Check W₁₆ digit by digit with the class: 61626380 → C2C4C700.",
+    "notes": "ROTL¹ rotates a 32-bit word left by one bit: 6 = 0110 becomes C = 1100, and so on. Check W₁₆ digit by digit with the class: 61626380 → C2C4C700. SHA-0 used exactly this expansion without the ROTL¹; adding that one-bit rotation is the only difference between SHA-0 and SHA-1. Without it, each bit position of the expanded words depends only on the same bit position of the message words.",
     "minutes": 2,
     "source": "",
     "mode": "SHA-1 / SHA-2",
-    "n": 35
+    "n": 36
   },
   {
     "title": "SHA-256 message expansion",
@@ -429,7 +441,7 @@
     "minutes": 3.5,
     "source": "",
     "mode": "SHA-1 / SHA-2",
-    "n": 36
+    "n": 37
   },
   {
     "title": "SHA-256 register updates",
@@ -441,7 +453,7 @@
     "minutes": 2.5,
     "source": "",
     "mode": "SHA-1 / SHA-2",
-    "n": 37
+    "n": 38
   },
   {
     "title": "The SHA-256 step function",
@@ -453,7 +465,7 @@
     "minutes": 4,
     "source": "",
     "mode": "SHA-1 / SHA-2",
-    "n": 38
+    "n": 39
   },
   {
     "title": "04 / SHA-3 and the sponge construction",
@@ -465,7 +477,7 @@
     "minutes": 0.5,
     "source": "",
     "mode": "",
-    "n": 39
+    "n": 40
   },
   {
     "title": "Keccak and SHA-3",
@@ -477,7 +489,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 40
+    "n": 41
   },
   {
     "title": "The SHA-3 family in FIPS 202",
@@ -489,7 +501,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 41
+    "n": 42
   },
   {
     "title": "The sponge: absorb, then squeeze",
@@ -501,7 +513,7 @@
     "minutes": 3,
     "source": "",
     "mode": "SHA-3",
-    "n": 42
+    "n": 43
   },
   {
     "title": "Rate and capacity",
@@ -513,7 +525,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 43
+    "n": 44
   },
   {
     "title": "SHA-3 parameters and generic security",
@@ -525,7 +537,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 44
+    "n": 45
   },
   {
     "title": "Domain separation and pad10*1 padding",
@@ -537,7 +549,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 45
+    "n": 46
   },
   {
     "title": "Exercise: how many blocks?",
@@ -549,7 +561,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 46
+    "n": 47
   },
   {
     "title": "Solution: how many blocks?",
@@ -561,7 +573,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 47
+    "n": 48
   },
   {
     "title": "The Keccak state: 5 × 5 lanes",
@@ -573,7 +585,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 48
+    "n": 49
   },
   {
     "title": "KECCAK-p is a permutation, not a bit shuffle",
@@ -585,7 +597,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 49
+    "n": 50
   },
   {
     "title": "One round: θ, ρ, π, χ, ι",
@@ -597,7 +609,7 @@
     "minutes": 0.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 50
+    "n": 51
   },
   {
     "title": "θ (theta): mix column parities",
@@ -609,7 +621,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 51
+    "n": 52
   },
   {
     "title": "ρ (rho): rotate each 64-bit lane",
@@ -621,7 +633,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 52
+    "n": 53
   },
   {
     "title": "π (pi): move lanes to new positions",
@@ -633,7 +645,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 53
+    "n": 54
   },
   {
     "title": "Exercise: follow one lane",
@@ -645,7 +657,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 54
+    "n": 55
   },
   {
     "title": "Solution: follow one lane",
@@ -657,7 +669,7 @@
     "minutes": 0.75,
     "source": "",
     "mode": "SHA-3",
-    "n": 55
+    "n": 56
   },
   {
     "title": "χ (chi): the only nonlinear step",
@@ -669,7 +681,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 56
+    "n": 57
   },
   {
     "title": "ι (iota): XOR a round constant",
@@ -681,7 +693,7 @@
     "minutes": 0.75,
     "source": "",
     "mode": "SHA-3",
-    "n": 57
+    "n": 58
   },
   {
     "title": "SHA3-256(\"abc\") from start to finish",
@@ -693,7 +705,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 58
+    "n": 59
   },
   {
     "title": "SHA-256 and SHA3-256 compared",
@@ -705,7 +717,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 59
+    "n": 60
   },
   {
     "title": "05 / Applications",
@@ -717,7 +729,7 @@
     "minutes": 0.5,
     "source": "",
     "mode": "",
-    "n": 60
+    "n": 61
   },
   {
     "title": "What hash functions are used for",
@@ -729,7 +741,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "Uses",
-    "n": 61
+    "n": 62
   },
   {
     "title": "The avalanche effect in SHA-256",
@@ -741,7 +753,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "Uses",
-    "n": 62
+    "n": 63
   },
   {
     "title": "Can you trust a file checksum?",
@@ -753,7 +765,7 @@
     "minutes": 2,
     "source": "",
     "mode": "Uses",
-    "n": 63
+    "n": 64
   },
   {
     "title": "Which construction fits the task?",
@@ -765,7 +777,7 @@
     "minutes": 2.5,
     "source": "",
     "mode": "Uses",
-    "n": 64
+    "n": 65
   },
   {
     "title": "Five questions about hash functions",
@@ -777,7 +789,7 @@
     "minutes": 5,
     "source": "",
     "mode": "",
-    "n": 65
+    "n": 66
   },
   {
     "title": "A1 / SHA-512 in detail",
@@ -789,7 +801,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 66
+    "n": 67
   },
   {
     "title": "A2 / Test values: the digests of \"abc\"",
@@ -801,7 +813,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 67
+    "n": 68
   },
   {
     "title": "A3 / SHA-1 register updates",
@@ -813,7 +825,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 68
+    "n": 69
   },
   {
     "title": "A4 / SHA-1 step equations",
@@ -825,6 +837,6 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 69
+    "n": 70
   }
 ]

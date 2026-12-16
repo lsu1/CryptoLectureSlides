@@ -110,7 +110,7 @@ def section_name(name):
 
 # ------------------------------------------------------------------ session plan
 page('Lecture 06 / Hash functions')
-p(f'<b>Instructor guide</b>   •   {teaching} minutes of teaching and a {breaks[0]["minutes"]}-minute break. '
+p(f'<b>Instructor guide</b>   •   {teaching:g} minutes of teaching and a {breaks[0]["minutes"]}-minute break. '
   f'The deck has {MAIN_COUNT} main pages including the break, followed by {len(slides) - MAIN_COUNT} appendix pages.')
 h('Session plan')
 # Use the per-slide allocations so a change of timing also updates the classroom clock.
@@ -148,7 +148,8 @@ table(['Exercise', 'Slides', 'Format', 'Skill checked'], [
 
 h('If discussion runs long')
 p('Move the toy hash exercise or the lane exercise to independent study. Keep the distinction between a '
-  'permutation and a hash on slide 48 and reserve the last five minutes for questions. The SHA-1 step '
+  f'permutation and a hash on slide {at("KECCAK-p is a permutation, not a bit shuffle")} and reserve the last '
+  'five minutes for questions. The SHA-1 step '
   'is available in the appendix if a student asks how its registers compare with SHA-256.')
 
 # ------------------------------------------------------------------ teaching sequence
@@ -271,16 +272,16 @@ def teaching_notes(first, last, title):
                                           Paragraph(escape(s['notes']), styles['note'])]))
 
 
-teaching_notes(1, 13, 'Security properties')
-teaching_notes(14, 29, 'Padding and compression')
-teaching_notes(30, 43, 'From SHA-1 to the sponge')
-teaching_notes(44, 57, 'Inside SHA-3')
+teaching_notes(1, at('Solution: how long should a digest be?'), 'Security properties')
+teaching_notes(at('02 / Building a hash function'), breaks[0]['slides'][0], 'Padding and compression')
+teaching_notes(at('03 / Hash functions in use'), at('SHA-3 parameters and generic security'), 'From SHA-1 to the sponge')
+teaching_notes(at('Domain separation and pad10*1 padding'), at('SHA3-256("abc") from start to finish'), 'Inside SHA-3')
 h('Two details students may ask about')
 p('For “abc”, Keccak reads each byte from the low bit first. The suffix 01 and the first padding bit give '
   'the byte 06 in hexadecimal. The final 1 gives the byte 80 at the end of the block.')
 p('The round constants in ι repeat at zero-based rounds 5 and 22 and at rounds 6 and 20. '
   'Their purpose is to break symmetries.')
-teaching_notes(58, QUIZ, 'Applications and review')
+teaching_notes(at('SHA-256 and SHA3-256 compared'), QUIZ, 'Applications and review')
 h('If the class wants to go further')
 p('<b>Would switching to SHA3-256 make an unsigned checksum trustworthy?</b> No. Its sponge avoids '
   'the classical length extension issue, but anyone can still recompute the hash of a different file.')

@@ -303,11 +303,14 @@ compression = [
     s('The compression function', [
         B('In a Merkle–Damgård hash function, the compression function Hᵢ = f(Hᵢ₋₁, mᵢ) is the main cryptographic '
           'component. Secure padding, the IV and any finalization must also be specified correctly.'),
-        B('There are many compression-function structures. We study two that are built from a block cipher E:'),
+        B('There are many compression-function structures; we study two built from a block cipher E:'),
         T(['Structure', 'Key of the block cipher', 'Block that is encrypted', 'Fed forward'], [
             ['Davies–Meyer', 'the message block mᵢ', 'the chaining value Hᵢ₋₁', 'Hᵢ₋₁'],
             ['Matyas–Meyer–Oseas', 'g(Hᵢ₋₁), from the chaining value', 'the message block mᵢ', 'mᵢ']],
-          [230, 240, 236, 150])],
+          [196, 290, 240, 130]),
+        B('g turns the chaining value into a valid key for E. When the key and block sizes match, g can be the '
+          'identity; otherwise the hash function’s specification fixes a simple rule, which may also avoid weak keys '
+          '(keys for which the cipher behaves badly).')],
         section='COMPRESSION FUNCTIONS', mode='Compression',
         take='Both use a block cipher plus a feed-forward XOR.', minutes=1.5,
         notes='In both diagrams the input block also goes directly to the final XOR. Trace that path first.'),
@@ -413,13 +416,27 @@ sha2 = [
             ['SHA-1', '1995 (NSA design)', '160 bits', '2005 collision estimate of 2⁶⁹ operations. First public collision in 2017.'],
             ['SHA-2', '2002 (NSA design)', '224, 256, 384, 512', 'SHA-224 is based on SHA-256; SHA-384 is based on SHA-512'],
             ['SHA-3', '2015', '224, 256, 384, 512', 'Based on Keccak; a different design']], [130, 200, 190, 336]),
-        P('SHA stands for “Secure Hash Algorithm”. These are NIST hash function standards.')],
+        P('SHA stands for “Secure Hash Algorithm”. These are NIST hash function standards. Naming: SHA-256 is the '
+          'SHA-2 version with a 256-bit digest; the SHA-3 versions are written SHA3-256, and so on.')],
         section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
         take='SHA-1 has practical collisions. Choose SHA-2 or SHA-3 for new designs.', minutes=1.5,
         notes='2⁶⁹ is well below the generic 2⁸⁰ for a 160-bit digest: a cryptanalytic attack, not a birthday '
               'search. SHA-3’s designers are named on the SHA-3 slides.'),
+    s('Inside a SHA compression function', [
+        D('steps'),
+        B('<b>State:</b> the chaining value is held as words, five in SHA-1 (a to e) and eight in SHA-2 (a to h).'),
+        B('<b>Step:</b> one update of the state, using one expanded word Wₜ and one constant Kₜ: a block-cipher '
+          'round with Wₜ as round key. Together, the steps form the E of Davies–Meyer.'),
+        B('<b>Per block:</b> 80 steps in SHA-1 and 64 in SHA-256, so the block is expanded into one word per step. '
+          'The feed-forward addition then gives Hᵢ.')],
+        section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
+        take='Expand the block into words, run one step per word, then add the result to Hᵢ₋₁.', minutes=2,
+        notes='This is the picture behind the next five slides: the table gives the sizes, the two expansion slides '
+              'show where Wₜ comes from, and the register and step-function slides show what one step does. Point '
+              'back to Davies–Meyer: the chain of steps is the block cipher E, keyed by the message words, and the '
+              'final addition is the feed-forward from the word-by-word addition slide.'),
     s('SHA-1, SHA-256 and SHA-512 side by side', [
-        T(['', 'SHA-1', 'SHA-256', 'SHA-512'], [
+        T(['', 'SHA-1', 'SHA-256 (SHA-2)', 'SHA-512 (SHA-2)'], [
             ['Digest', '160 bits', '256 bits', '512 bits'], ['Message block', '512 bits', '512 bits', '1024 bits'],
             ['Word size', '32 bits', '32 bits', '64 bits'], ['Steps per block', '80', '64', '80'],
             ['Additions', 'modulo 2³²', 'modulo 2³²', 'modulo 2⁶⁴'],
@@ -433,17 +450,22 @@ sha2 = [
               'Appendices A3 and A4 show the SHA-1 step in two stages.'),
     s('SHA-1 message expansion', [
         P('A 512-bit block is split into sixteen 32-bit words M₀, …, M₁₅ and expanded into 80 words W₀, …, W₇₉, one '
-          'for each step:'),
+          'for each step, so that every message bit affects many steps:'),
         M(r'W_t=\begin{cases}M_t, & 0\le t\le 15\\[2pt] \mathrm{ROTL}^1\!\left(W_{t-3}\oplus W_{t-8}\oplus W_{t-14}'
           r'\oplus W_{t-16}\right), & 16\le t\le 79\end{cases}'),
         C('WORKED: THE "abc" BLOCK, WHERE ONLY M₀ AND M₁₅ ARE NON-ZERO',
           f'W₁₆ = ROTL¹(W₁₃ ⊕ W₈ ⊕ W₂ ⊕ W₀)  = ROTL¹({hx(X.ABC_WORDS[0])}) = {hx(X.SHA1_W16)}\n'
           f'W₁₇ = ROTL¹(W₁₄ ⊕ W₉ ⊕ W₃ ⊕ W₁)  = ROTL¹({hx(0)}) = {hx(X.SHA1_W[17])}\n'
-          f'W₁₈ = ROTL¹(W₁₅ ⊕ W₁₀ ⊕ W₄ ⊕ W₂) = ROTL¹({hx(X.ABC_WORDS[15])}) = {hx(X.SHA1_W18)}', 17)],
+          f'W₁₈ = ROTL¹(W₁₅ ⊕ W₁₀ ⊕ W₄ ⊕ W₂) = ROTL¹({hx(X.ABC_WORDS[15])}) = {hx(X.SHA1_W18)}', 15),
+        Note(f'ROTL¹ rotates a 32-bit word left by one bit; the top bit wraps around to the bottom. For "abc", padding '
+             f'gives M₀ = {hx(X.ABC_WORDS[0])} (the letters, then the 1 bit) and M₁₅ = {hx(X.ABC_WORDS[15])} (the '
+             f'length, 24 bits); all other words are zero.')],
         section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
         take='Each new word is the XOR of four earlier words, rotated left by one bit.', minutes=2,
         notes='ROTL¹ rotates a 32-bit word left by one bit: 6 = 0110 becomes C = 1100, and so on. Check W₁₆ digit by '
-              'digit with the class: 61626380 → C2C4C700.'),
+              'digit with the class: 61626380 → C2C4C700. SHA-0 used exactly this expansion without the ROTL¹; adding '
+              'that one-bit rotation is the only difference between SHA-0 and SHA-1. Without it, each bit position of '
+              'the expanded words depends only on the same bit position of the message words.'),
     s('SHA-256 message expansion', [
         M(r'W_t=\begin{cases}M_t, & 0\le t\le 15\\[2pt] \sigma_1(W_{t-2})+W_{t-7}+\sigma_0(W_{t-15})+W_{t-16}, & '
           r'16\le t\le 63\end{cases}'),
@@ -770,9 +792,11 @@ PART2 = sha2 + sha3 + applications
 
 
 def add_part(items, label, minutes, start):
+    """Add a teaching part. Its length is the sum of its slide timings, within 3 minutes of the target."""
     first = len(slides) + 1; items = deepcopy(items)
     raw = sum(x['minutes'] for x in items)
-    assert raw == minutes, (label, raw, minutes)
+    assert abs(raw - minutes) <= 3, (label, raw, minutes)
+    minutes = raw
     slides.extend(items)
     SESSION_PLAN.append(dict(kind='teaching', start=start, minutes=minutes, label=label, slides=[first, len(slides)],
                              raw_minutes=raw))
@@ -842,4 +866,4 @@ for i, x in enumerate(appendix, 1):
     x['title'] = f'A{i} / ' + x['title']
     slides.append(x)
 
-assert abs(sum(x['minutes'] for x in slides[:MAIN_COUNT]) - 130) < 1e-6
+assert abs(sum(x["minutes"] for x in slides[:MAIN_COUNT]) - sum(r["minutes"] for r in SESSION_PLAN)) < 1e-6

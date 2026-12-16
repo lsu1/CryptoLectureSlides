@@ -4,7 +4,7 @@
 
 The lecture asks why collisions must exist, how hard they are to find and what a matching digest tells a verifier. It follows one message, `abc`, from padding to the SHA-1 and SHA-256 message schedules and through SHA3-256.
 
-The PDF has **65 main pages** including the break and **four optional appendix pages**. Teaching takes two hours, with a ten-minute break between the two halves. The instructor guide includes a timed plan, worked checkpoints, a quiz answer key on page 4, slide notes and linked readings.
+The PDF has **66 main pages** including the break and **four optional appendix pages**. Teaching takes about two hours (60 and 62 minutes), with a ten-minute break between the two halves. The instructor guide includes a timed plan, worked checkpoints, a quiz answer key on page 4, slide notes and linked readings.
 
 ## Session plan
 
@@ -12,22 +12,22 @@ The PDF has **65 main pages** including the break and **four optional appendix p
 | --- | --- | --- |
 | 0:00–1:00 | 1–29 | Security properties, toy searches, digest length, Merkle–Damgård padding and two compression functions, with the word-by-word feed-forward of SHA-1 and SHA-2 |
 | 1:00–1:10 | 30 | Break |
-| 1:10–1:17 | 31–35 | MD4, MD5, the SHA family and the SHA-1 message schedule |
-| 1:17–1:27 | 36–38 | SHA-256 message expansion and one step |
-| 1:27–1:36 | 39–44 | The SHA-3 sponge, rate, capacity and generic security |
-| 1:36–1:42 | 45–47 | Domain separation and pad10*1 padding |
-| 1:42–1:45 | 48–49 | Keccak state and the meaning of an invertible permutation |
-| 1:45–1:55 | 50–58 | The five Keccak transformations and SHA3-256 of `abc` |
-| 1:55–2:05 | 59–64 | SHA-256 versus SHA3-256, avalanche effect, trusted checksums and practical choices |
-| 2:05–2:10 | 65 | Five conceptual questions leading into Lecture 07 on message authentication |
-| Optional | 66–69 | SHA-512 details, digest test values and the SHA-1 step function |
+| 1:10–1:19 | 31–36 | MD4, MD5, the SHA family, what happens inside a SHA compression function, and the SHA-1 message schedule |
+| 1:19–1:29 | 37–39 | SHA-256 message expansion and one step |
+| 1:29–1:38 | 40–45 | The SHA-3 sponge, rate, capacity and generic security |
+| 1:38–1:44 | 46–48 | Domain separation and pad10*1 padding |
+| 1:44–1:47 | 49–50 | Keccak state and the meaning of an invertible permutation |
+| 1:47–1:57 | 51–59 | The five Keccak transformations and SHA3-256 of `abc` |
+| 1:57–2:07 | 60–65 | SHA-256 versus SHA3-256, avalanche effect, trusted checksums and practical choices |
+| 2:07–2:12 | 66 | Five conceptual questions leading into Lecture 07 on message authentication |
+| Optional | 67–70 | SHA-512 details, digest test values and the SHA-1 step function |
 
-Advance from slide 37 to 38 to reveal the SHA-256 equations under the register diagram. Slides 68–69 do the same for SHA-1. The five calculation exercises have solutions on the following pages. They cover the 128-bit collision target (12–13), the 447/448-bit padding boundary (20–21), toy Davies–Meyer (27–28), SHA3-256 block counts (46–47) and tracing one lane (54–55). If discussion runs long, assign the toy hash or lane exercise for independent study.
+Advance from slide 38 to 39 to reveal the SHA-256 equations under the register diagram. Slides 69–70 do the same for SHA-1. The five calculation exercises have solutions on the following pages. They cover the 128-bit collision target (12–13), the 447/448-bit padding boundary (20–21), toy Davies–Meyer (27–28), SHA3-256 block counts (47–48) and tracing one lane (55–56). If discussion runs long, assign the toy hash or lane exercise for independent study.
 
 ## Worked examples and sources
 
 - **Security properties.** Slide 8 gives only the target digest `D04B` for the first 16 bits of SHA-256. Slide 9 reveals the original message. The search takes 47,458 trials, compared with 156 evaluations for the first collision. For an ideal 16-bit hash, the mean preimage count is 65,536 and the 50% collision point is about 302 evaluations.
-- **Compression.** Slide 28 compares Davies–Meyer and Matyas–Meyer–Oseas side by side. With the Lecture 02 S-box and the message B 3 7, they yield E and C respectively.
+- **Compression.** Slide 29 compares Davies–Meyer and Matyas–Meyer–Oseas side by side. With the Lecture 02 S-box and the message B 3 7, they yield E and C respectively.
 - **SHA-3.** The diagram separates the message XOR from the permutation of the full state. Highlighted lanes, rows and columns illustrate θ, ρ, π, χ and ι.
 - **Applications.** The final digits in `MH6003 Lecture 06` and `MH6003 Lecture 07` differ by one bit. Three 16 × 16 grids show the two SHA-256 digests and the 130 positions that changed. The same files illustrate why a reference digest needs a trusted source. Students then choose among hashing, HMAC, Argon2id, a signature scheme and HKDF.
 

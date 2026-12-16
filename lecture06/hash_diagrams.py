@@ -144,6 +144,45 @@ def compression(c, o, w):
 
 
 # ---------------------------------------------------------------- SHA step function
+def steps(c, o, w):
+    """Inside a SHA compression function: expanded words feed a chain of steps, then the feed-forward addition."""
+    labels = o.get('steps', ['step 0', 'step 1', '…', 'step 63'])
+    words = o.get('words', ['W₀', 'W₁', '', 'W₆₃'])
+    hw, sw, dotw, aw, ow = 86, 84, 60, 20, 70
+    total = hw + sw * (len(labels) - 1) + dotw + aw + ow
+    gap = (w - total) / (len(labels) + 2)
+    y, bh = 62, 40; mid = y + bh / 2
+    labelled(c, hw / 2, y, 'Hᵢ₋₁', hw, bh, LIGHT, INK, 15)
+    x = hw; xs = []
+    for lab, word in zip(labels, words):
+        x0 = x; x += gap
+        bwid = dotw if lab == '…' else sw
+        cx = x + bwid / 2; xs.append((x, x + bwid))
+        if lab == '…':
+            line(c, x0, mid, x + bwid, mid, TEAL, 1.6, (2, 4))
+            text(c, cx, mid + 6, '…', 20, True, TEAL, True)
+        else:
+            arrow(c, x0, mid, x, mid)
+            labelled(c, cx, y, lab, sw, bh, TEAL, WHITE, 14)
+            arrow(c, cx, 34, cx, y)
+            text(c, cx + 6, 52, word, 13, True, CORAL)
+        x += bwid
+    left, right = xs[0][0], xs[-1][1]
+    labelled(c, (left + right) / 2, 0, o.get('expand', 'expand the 16 words of block mᵢ into W₀, W₁, …, W₆₃'),
+             right - left, 34, PEACH, CORAL, 13)
+    x0 = x; x += gap; ax = x + aw / 2
+    arrow(c, x0, mid, x, mid)
+    add_box(c, ax, mid)
+    x += aw; x0 = x; x += gap
+    arrow(c, x0, mid, x, mid)
+    labelled(c, x + ow / 2, y, 'Hᵢ', ow, bh, NAVY, WHITE, 15)
+    ff = y + bh + 22
+    line(c, hw / 2, y + bh, hw / 2, ff, CORAL); line(c, hw / 2, ff, ax, ff, CORAL); arrow(c, ax, ff, ax, mid + 11, CORAL)
+    text(c, (hw / 2 + ax) / 2, ff + 17, o.get('ff', 'feed-forward: add Hᵢ₋₁ back, word by word, modulo 2³²'), 12,
+         False, CORAL, True)
+    return ff + 22
+
+
 def registers(c, o, w):
     """One step as a shift register: top row = old words, bottom row = their new contents."""
     names = o['names']; new = o['new']
@@ -348,7 +387,7 @@ def draw(c, name, options, x, y, w):
     try:
         fn = {'chain': chain, 'bits': bits, 'compression': compression, 'registers': registers, 'sponge': sponge,
               'rate_capacity': rate_capacity, 'keccak_state': keccak_state, 'pi_move': pi_move, 'columns': columns,
-              'flow': flow, 'avalanche': avalanche}[name]
+              'flow': flow, 'avalanche': avalanche, 'steps': steps}[name]
         return fn(c, options, w)
     finally:
         c.restoreState()

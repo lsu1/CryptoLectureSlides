@@ -9,7 +9,7 @@
   },
   "page count": {
     "ok": true,
-    "detail": "68 pages, 68 records"
+    "detail": "69 pages, 69 records"
   },
   "fonts embedded": {
     "ok": true,
@@ -33,7 +33,7 @@
         "label": "What a hash function is, its security properties, and how it is built",
         "slides": [
           1,
-          28
+          29
         ],
         "raw_minutes": 60.0
       },
@@ -43,8 +43,8 @@
         "minutes": 10,
         "label": "Break",
         "slides": [
-          29,
-          29
+          30,
+          30
         ]
       },
       {
@@ -53,8 +53,8 @@
         "minutes": 60,
         "label": "MD5, SHA-1, SHA-2, SHA-3 and applications",
         "slides": [
-          30,
-          64
+          31,
+          65
         ],
         "raw_minutes": 60.0
       }

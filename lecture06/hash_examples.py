@@ -398,6 +398,11 @@ def bit_difference(a, b):
 
 CHECK_BITS = bit_difference(*CHECK_DIGESTS)
 
+# Feed-forward by word-by-word addition (SHA-1 and SHA-2)
+FEED_WORDS = [('SHA-1', 5, 32), ('SHA-256', 8, 32), ('SHA-512', 8, 64)]   # name, words, bits per word
+ADD4 = (0b0110, 0b0011, (0b0110 + 0b0011) % 2 ** 4, 0b0110 ^ 0b0011)     # a, b, a + b mod 16, a XOR b
+ADD32 = (0xFFFFFFFF, 0x00000002, (0xFFFFFFFF + 0x00000002) % 2 ** 32)     # a, b, a + b mod 2^32
+
 
 def verify():
     # Toy searches
@@ -438,6 +443,10 @@ def verify():
     assert CHECK_BITS == 130 and bit_difference(CHECK_A.encode().hex(), CHECK_B.encode().hex()) == 1
     assert tuple(sha256(m.encode()).hex() for m in (CHECK_A, CHECK_B)) == CHECK_DIGESTS
     assert SAMPLE_DIGESTS[0][2] == DIGESTS['SHA256'] and all(len(d) == 64 for _, _, d in SAMPLE_DIGESTS)
+    # Word-by-word addition: state sizes, and addition differing from XOR
+    assert [w * b for _, w, b in FEED_WORDS] == [160, 256, 512]
+    assert ADD4 == (6, 3, 9, 5) and ADD32[2] == 1
+    assert (ADD4[2] & 1) == (ADD4[3] & 1)          # the lowest bit of a sum always equals the XOR
     return True
 
 
@@ -460,6 +469,7 @@ def summary():
                   rc0=hx(RC[0], 16)),
         ideal_strength_bits=[dict(digest=n, preimage=n, collision=n // 2) for n, _ in DIGEST_SIZES],
         checksum=dict(messages=(CHECK_A, CHECK_B), digests=CHECK_DIGESTS, bits_different=CHECK_BITS),
+        word_addition=dict(words=FEED_WORDS, add4=ADD4, add32=[hx(v) for v in ADD32]),
     )
 
 

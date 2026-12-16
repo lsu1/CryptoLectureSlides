@@ -42,7 +42,7 @@
     "take": "Every digest has the same length, however long the message.",
     "kind": "normal",
     "notes": "The three digests were computed with SHA-256, which Part 2 opens up. Point out that \"abc\" and \"abd\" differ in one letter but their digests look unrelated, and that eight million bits still give 256.",
-    "minutes": 2.5,
+    "minutes": 2,
     "source": "",
     "mode": "Properties",
     "n": 4
@@ -135,7 +135,7 @@
     "title": "Exercise: how long should a digest be?",
     "section": "SECURITY PROPERTIES",
     "sub": "",
-    "take": "Individual · 2 minutes. Use ideal costs even for the historical examples MD5 and SHA-1.",
+    "take": "Individual · 2 minutes. Only n matters: the names (Part 2) show where each length is used.",
     "kind": "normal",
     "notes": "Ask how many bits of collision security 224 bits of output buy. The exercise compares ideal output lengths. The names identify familiar digest sizes only.",
     "minutes": 2,
@@ -147,10 +147,10 @@
     "title": "Solution: how long should a digest be?",
     "section": "SECURITY PROPERTIES",
     "sub": "",
-    "take": "256 bits is the minimum here. Actual MD5 and SHA-1 collisions cost far less than the ideal estimates.",
+    "take": "256 bits is the minimum here. Actual MD5 and SHA-1 collisions cost far less than the ideal estimates (see Part 2).",
     "kind": "normal",
     "notes": "The 224-bit row falls short at 112 bits of collision security. The bold row is the first to reach the target. The larger digests qualify too. A sufficiently long output alone cannot make a poorly designed hash secure.",
-    "minutes": 2.5,
+    "minutes": 2,
     "source": "",
     "mode": "Properties",
     "n": 13
@@ -174,7 +174,7 @@
     "take": "One fixed-size function f, applied once per block, handles any message length.",
     "kind": "normal",
     "notes": "The chaining value summarizes the blocks processed so far. The final Hᵢ, or a value derived from it, is the digest.",
-    "minutes": 2.5,
+    "minutes": 2,
     "source": "",
     "mode": "Merkle–Damgård",
     "n": 15
@@ -282,10 +282,22 @@
     "take": "Davies–Meyer: the message is the key, and Hᵢ₋₁ is fed forward.",
     "kind": "normal",
     "notes": "Without the feed-forward XOR, anyone could choose mᵢ, decrypt a target Hᵢ and so step backwards; the XOR removes this direct inversion. Security also depends on the cipher and the state size.",
-    "minutes": 2.5,
+    "minutes": 2,
     "source": "",
     "mode": "Compression",
     "n": 24
+  },
+  {
+    "title": "Feed-forward by word-by-word addition",
+    "section": "COMPRESSION FUNCTIONS",
+    "sub": "",
+    "take": "SHA-1 and SHA-2 keep Davies–Meyer, but add word by word modulo 2³² (2⁶⁴ in SHA-512) instead of XOR.",
+    "kind": "normal",
+    "notes": "The meet-in-the-middle preimage ignores padding: compute E(IV) under about 2ⁿᐟ² first blocks, decrypt the target under about 2ⁿᐟ² last blocks, and look for a match. Addition and XOR agree only in the lowest bit; above it the carries make them differ, so SHA-256 with XOR would be a different hash function. For the reversal argument the two behave the same, because the old chaining value is combined in after the cipher. The cipher inside SHA-256 even has its own name, SHACAL-2. The SHA-256 step function and its final addition come in Part 2.",
+    "minutes": 2,
+    "source": "",
+    "mode": "Compression",
+    "n": 25
   },
   {
     "title": "A toy Davies–Meyer hash",
@@ -297,7 +309,7 @@
     "minutes": 3,
     "source": "",
     "mode": "Compression",
-    "n": 25
+    "n": 26
   },
   {
     "title": "Exercise: run the toy hash",
@@ -309,7 +321,7 @@
     "minutes": 2,
     "source": "",
     "mode": "Compression",
-    "n": 26
+    "n": 27
   },
   {
     "title": "Solution: run the toy hash",
@@ -321,7 +333,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "Compression",
-    "n": 27
+    "n": 28
   },
   {
     "title": "Davies–Meyer and Matyas–Meyer–Oseas",
@@ -333,7 +345,7 @@
     "minutes": 3,
     "source": "",
     "mode": "Compression",
-    "n": 28
+    "n": 29
   },
   {
     "title": "Break / 10 minutes",
@@ -345,7 +357,7 @@
     "minutes": 10,
     "source": "",
     "mode": "",
-    "n": 29
+    "n": 30
   },
   {
     "title": "03 / Hash functions in use",
@@ -357,7 +369,7 @@
     "minutes": 0.5,
     "source": "",
     "mode": "",
-    "n": 30
+    "n": 31
   },
   {
     "title": "MD4 and MD5",
@@ -369,7 +381,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-1 / SHA-2",
-    "n": 31
+    "n": 32
   },
   {
     "title": "The SHA family of standards",
@@ -381,7 +393,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-1 / SHA-2",
-    "n": 32
+    "n": 33
   },
   {
     "title": "SHA-1, SHA-256 and SHA-512 side by side",
@@ -393,7 +405,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-1 / SHA-2",
-    "n": 33
+    "n": 34
   },
   {
     "title": "SHA-1 message expansion",
@@ -405,7 +417,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-1 / SHA-2",
-    "n": 34
+    "n": 35
   },
   {
     "title": "SHA-256 message expansion",
@@ -417,7 +429,7 @@
     "minutes": 3.5,
     "source": "",
     "mode": "SHA-1 / SHA-2",
-    "n": 35
+    "n": 36
   },
   {
     "title": "SHA-256 register updates",
@@ -429,7 +441,7 @@
     "minutes": 2.5,
     "source": "",
     "mode": "SHA-1 / SHA-2",
-    "n": 36
+    "n": 37
   },
   {
     "title": "The SHA-256 step function",
@@ -441,7 +453,7 @@
     "minutes": 4,
     "source": "",
     "mode": "SHA-1 / SHA-2",
-    "n": 37
+    "n": 38
   },
   {
     "title": "04 / SHA-3 and the sponge construction",
@@ -453,7 +465,7 @@
     "minutes": 0.5,
     "source": "",
     "mode": "",
-    "n": 38
+    "n": 39
   },
   {
     "title": "Keccak and SHA-3",
@@ -465,7 +477,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 39
+    "n": 40
   },
   {
     "title": "The SHA-3 family in FIPS 202",
@@ -477,7 +489,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 40
+    "n": 41
   },
   {
     "title": "The sponge: absorb, then squeeze",
@@ -489,7 +501,7 @@
     "minutes": 3,
     "source": "",
     "mode": "SHA-3",
-    "n": 41
+    "n": 42
   },
   {
     "title": "Rate and capacity",
@@ -501,7 +513,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 42
+    "n": 43
   },
   {
     "title": "SHA-3 parameters and generic security",
@@ -513,7 +525,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 43
+    "n": 44
   },
   {
     "title": "Domain separation and pad10*1 padding",
@@ -525,7 +537,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 44
+    "n": 45
   },
   {
     "title": "Exercise: how many blocks?",
@@ -537,7 +549,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 45
+    "n": 46
   },
   {
     "title": "Solution: how many blocks?",
@@ -549,7 +561,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 46
+    "n": 47
   },
   {
     "title": "The Keccak state: 5 × 5 lanes",
@@ -561,7 +573,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 47
+    "n": 48
   },
   {
     "title": "KECCAK-p is a permutation, not a bit shuffle",
@@ -573,7 +585,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 48
+    "n": 49
   },
   {
     "title": "One round: θ, ρ, π, χ, ι",
@@ -585,7 +597,7 @@
     "minutes": 0.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 49
+    "n": 50
   },
   {
     "title": "θ (theta): mix column parities",
@@ -597,7 +609,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 50
+    "n": 51
   },
   {
     "title": "ρ (rho): rotate each 64-bit lane",
@@ -609,7 +621,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 51
+    "n": 52
   },
   {
     "title": "π (pi): move lanes to new positions",
@@ -621,7 +633,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 52
+    "n": 53
   },
   {
     "title": "Exercise: follow one lane",
@@ -633,7 +645,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 53
+    "n": 54
   },
   {
     "title": "Solution: follow one lane",
@@ -645,7 +657,7 @@
     "minutes": 0.75,
     "source": "",
     "mode": "SHA-3",
-    "n": 54
+    "n": 55
   },
   {
     "title": "χ (chi): the only nonlinear step",
@@ -657,7 +669,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 55
+    "n": 56
   },
   {
     "title": "ι (iota): XOR a round constant",
@@ -669,7 +681,7 @@
     "minutes": 0.75,
     "source": "",
     "mode": "SHA-3",
-    "n": 56
+    "n": 57
   },
   {
     "title": "SHA3-256(\"abc\") from start to finish",
@@ -681,7 +693,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 57
+    "n": 58
   },
   {
     "title": "SHA-256 and SHA3-256 compared",
@@ -693,7 +705,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 58
+    "n": 59
   },
   {
     "title": "05 / Applications",
@@ -705,7 +717,7 @@
     "minutes": 0.5,
     "source": "",
     "mode": "",
-    "n": 59
+    "n": 60
   },
   {
     "title": "What hash functions are used for",
@@ -717,7 +729,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "Uses",
-    "n": 60
+    "n": 61
   },
   {
     "title": "The avalanche effect in SHA-256",
@@ -729,7 +741,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "Uses",
-    "n": 61
+    "n": 62
   },
   {
     "title": "Can you trust a file checksum?",
@@ -741,7 +753,7 @@
     "minutes": 2,
     "source": "",
     "mode": "Uses",
-    "n": 62
+    "n": 63
   },
   {
     "title": "Which construction fits the task?",
@@ -753,7 +765,7 @@
     "minutes": 2.5,
     "source": "",
     "mode": "Uses",
-    "n": 63
+    "n": 64
   },
   {
     "title": "Five questions about hash functions",
@@ -765,7 +777,7 @@
     "minutes": 5,
     "source": "",
     "mode": "",
-    "n": 64
+    "n": 65
   },
   {
     "title": "A1 / SHA-512 in detail",
@@ -777,7 +789,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 65
+    "n": 66
   },
   {
     "title": "A2 / Test values: the digests of \"abc\"",
@@ -789,7 +801,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 66
+    "n": 67
   },
   {
     "title": "A3 / SHA-1 register updates",
@@ -801,7 +813,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 67
+    "n": 68
   },
   {
     "title": "A4 / SHA-1 step equations",
@@ -813,6 +825,6 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 68
+    "n": 69
   }
 ]

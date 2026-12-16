@@ -87,7 +87,7 @@ properties = [
           [[label, f'{bits:,} bits', short(d)] for label, bits, d in X.SAMPLE_DIGESTS], [300, 160, 396], mono=(2,)),
         P('In this course, “hash function” always means a cryptographic hash function.')],
         section='HASH FUNCTIONS', mode='Properties',
-        take='Every digest has the same length, however long the message.', minutes=2.5,
+        take='Every digest has the same length, however long the message.', minutes=2,
         notes='The three digests were computed with SHA-256, which Part 2 opens up. Point out that "abc" and "abd" '
               'differ in one letter but their digests look unrelated, and that eight million bits still give 256.'),
     s('Can a digest stand for one message?', [
@@ -126,12 +126,14 @@ properties = [
               'For a strong hash function nothing better than this generic search is known.'),
     s('A toy preimage search', [
         P('Our toy hash h₁₆(m) keeps the first 16 bits of SHA-256(m). '
-          f'Find any message that gives the target digest <b>{hx(X.PREIMAGE_TARGET, 4)}</b>.'),
+          f'Find any message that gives the target digest <b>{hx(X.PREIMAGE_TARGET, 4)}</b>. '
+          'The messages are the actual text strings "m1", "m2", "m3", …; any SHA-256 tool confirms these digests.'),
         C('TRY THE MESSAGES m1, m2, m3, …',
-          '\n'.join(f'h₁₆("{m}")     = {hx(v, 4)}   ≠ {hx(X.PREIMAGE_TARGET, 4)}' for m, v in PRE) + '\n'
+          '\n'.join(f'h16("{m}")     = {hx(v, 4)}   ≠ {hx(X.PREIMAGE_TARGET, 4)}' for m, v in PRE) + '\n'
           '…\n'
-          f'h₁₆("{X.PREIMAGE_FOUND}") = {hx(X.PREIMAGE_TARGET, 4)}   found after {X.PREIMAGE_TRIALS:,} trials', 18),
-        P('The mean is 2¹⁶ = 65,536 trials for this toy model and 2²⁵⁶ for an ideal 256-bit hash.')],
+          f'h16("{X.PREIMAGE_FOUND}") = {hx(X.PREIMAGE_TARGET, 4)}   found after {X.PREIMAGE_TRIALS:,} trials', 18),
+        P(f'This run needed {X.PREIMAGE_TRIALS:,} trials. Each trial hits with probability 1/2¹⁶, so a search needs '
+          '2¹⁶ = 65,536 trials on average; for an ideal 256-bit hash, 2²⁵⁶.')],
         section='SECURITY PROPERTIES', mode='Properties',
         take='Only the digest is given. Any input that produces it solves the preimage problem.', minutes=2.5,
         notes=f'Keep the original message hidden until the next slide. The count {X.PREIMAGE_TRIALS:,} is one run. Another '
@@ -164,9 +166,9 @@ properties = [
     s('A toy collision search', [
         P('Attack the same 16-bit toy hash h₁₆ with the birthday attack: hash m1, m2, m3, … and store every digest.'),
         C('STORE EVERY DIGEST · STOP AT THE FIRST REPEAT',
-          '\n'.join(f'h₁₆("{m}")   = {hx(v, 4)}' for m, v in PRE[:2]) + '   …\n'
-          f'h₁₆("{COL_A}")  = {hx(X.COLLISION_VALUE, 4)}   …\n'
-          f'h₁₆("{COL_B}") = {hx(X.COLLISION_VALUE, 4)}   a repeat after {X.COLLISION_EVALS} evaluations', 18),
+          '\n'.join(f'h16("{m}")   = {hx(v, 4)}' for m, v in PRE[:2]) + '   …\n'
+          f'h16("{COL_A}")  = {hx(X.COLLISION_VALUE, 4)}   …\n'
+          f'h16("{COL_B}") = {hx(X.COLLISION_VALUE, 4)}   a repeat after {X.COLLISION_EVALS} evaluations', 18),
         P(f'Lecture 05’s rule: 1.18 × √(2¹⁶) = 1.18 × 256 ≈ {round(X.BIRTHDAY_16)} evaluations give a 50% chance. '
           f'The preimage took {X.PREIMAGE_TRIALS:,}.')],
         section='SECURITY PROPERTIES', mode='Properties',
@@ -180,7 +182,7 @@ properties = [
           [[str(n), name, '?', '?'] for n, name in X.DIGEST_SIZES], [170, 276, 205, 205]),
         P('Estimate the generic costs for an ideal hash of each length. Which rows meet the target?')],
         section='SECURITY PROPERTIES', mode='Properties',
-        take='Individual · 2 minutes. Use ideal costs even for the historical examples MD5 and SHA-1.', minutes=2,
+        take='Individual · 2 minutes. Only n matters: the names (Part 2) show where each length is used.', minutes=2,
         notes='Ask how many bits of collision security 224 bits of output buy. The exercise compares ideal '
               'output lengths. The names identify familiar digest sizes only.'),
     s('Solution: how long should a digest be?', [
@@ -189,7 +191,8 @@ properties = [
           [[str(n), name, power(n), power(n // 2)] for n, name in X.DIGEST_SIZES],
           [164, 268, 216, 208], hi=((1, 3), (2, 3)), emphasis=(4,))],
         section='SECURITY PROPERTIES', mode='Properties',
-        take='256 bits is the minimum here. Actual MD5 and SHA-1 collisions cost far less than the ideal estimates.', minutes=2.5,
+        take='256 bits is the minimum here. Actual MD5 and SHA-1 collisions cost far less than the ideal estimates '
+             '(see Part 2).', minutes=2,
         notes='The 224-bit row falls short at 112 bits of collision security. The bold row is the first '
               'to reach the target. The larger digests qualify too. A sufficiently long output alone cannot '
               'make a poorly designed hash secure.'),
@@ -211,7 +214,7 @@ md = [
         P('The <b>compression function</b> f updates the chaining value Hᵢ for each block. The fixed initial '
           'value IV starts the chain.')],
         section='MERKLE–DAMGÅRD STRUCTURE', mode='Merkle–Damgård',
-        take='One fixed-size function f, applied once per block, handles any message length.', minutes=2.5,
+        take='One fixed-size function f, applied once per block, handles any message length.', minutes=2,
         notes='The chaining value summarizes the blocks processed so far. The final Hᵢ, or a value derived '
               'from it, is the digest.'),
     s('The problem with the last block', [
@@ -256,7 +259,9 @@ md = [
         D('chain', blocks=['block 1', 'block 2', '…', 'block n', 'padding'], last='length'),
         B('Message blocks enter one by one; the padding, ending with the length, completes the last block (or fills a '
           'block of its own).'),
-        B('f is the compression function; IV is a fixed constant; finalization turns the last output into the digest.')],
+        B('f is the compression function; IV is a fixed constant; finalization turns the last output into the digest.'),
+        B('Each hash function defines its own finalization: SHA-256 uses none (the last output is the digest); '
+          'SHA-224 and SHA-384 truncate a longer internal value.')],
         section='MERKLE–DAMGÅRD STRUCTURE', mode='Merkle–Damgård',
         take='Merkle–Damgård = the iterative structure + padding with the length + finalization.', minutes=2,
         notes='This redraws the reference’s figure. Ask: when does the padding need a block of its own? The next '
@@ -311,12 +316,31 @@ compression = [
              M(r'H_i=E_{m_i}(H_{i-1})\oplus H_{i-1}'),
              B('XOR the cipher output with the old chaining value Hᵢ₋₁. This feed-forward step prevents '
                'simple reversal by decryption.'),
-             B('SHA-1 and SHA-2 use a variant with word-by-word addition in the feed-forward step.')],
+             B('SHA-1 and SHA-2 use a variant with word-by-word addition in the feed-forward step (next slide).')],
             [D('compression', kind='dm')], .62)],
         section='COMPRESSION FUNCTIONS', mode='Compression',
-        take='Davies–Meyer: the message is the key, and Hᵢ₋₁ is fed forward.', minutes=2.5,
+        take='Davies–Meyer: the message is the key, and Hᵢ₋₁ is fed forward.', minutes=2,
         notes='Without the feed-forward XOR, anyone could choose mᵢ, decrypt a target Hᵢ and so step backwards; the '
               'XOR removes this direct inversion. Security also depends on the cipher and the state size.'),
+    s('Feed-forward by word-by-word addition', [
+        B('<b>Without it</b>, decryption plus meet-in-the-middle (Lecture 05) finds a preimage in 2ⁿᐟ².'),
+        B('<b>With it</b>, going back means solving E(x) ⊕ x = Hᵢ: no decryption shortcut, as for S(x) ⊕ x.'),
+        T(['Hash function', 'Chaining value', 'Feed-forward: new H[j] ='],
+          [[name, f'{w} words of {bits} bits', f'old H[j] + output word j  (mod 2{"³²" if bits == 32 else "⁶⁴"})']
+           for name, w, bits in X.FEED_WORDS], [190, 250, 416]),
+        C('ADDITION IS NOT XOR',
+          f'{X.ADD4[0]:04b} + {X.ADD4[1]:04b} = {X.ADD4[2]:04b} ({X.ADD4[2]})     but     '
+          f'{X.ADD4[0]:04b} ⊕ {X.ADD4[1]:04b} = {X.ADD4[3]:04b} ({X.ADD4[3]})\n'
+          f'{hx(X.ADD32[0])} + {hx(X.ADD32[1])} = {hx(X.ADD32[2])}   the carry out of the top bit is dropped', 14)],
+        section='COMPRESSION FUNCTIONS', mode='Compression',
+        take='SHA-1 and SHA-2 keep Davies–Meyer, but add word by word modulo 2³² (2⁶⁴ in SHA-512) instead of XOR.',
+        minutes=2,
+        notes='The meet-in-the-middle preimage ignores padding: compute E(IV) under about 2ⁿᐟ² first blocks, decrypt the '
+              'target under about 2ⁿᐟ² last blocks, and look for a match. Addition and XOR agree only in the lowest '
+              'bit; above it the carries make them differ, so SHA-256 with XOR would be a different hash function. '
+              'For the reversal argument the two behave the same, because the old chaining value is combined in after '
+              'the cipher. The cipher inside SHA-256 even has its own name, SHACAL-2. The SHA-256 step function and '
+              'its final addition come in Part 2.'),
     s('A toy Davies–Meyer hash', [
         P('A 4-bit toy: the block cipher is Eₖ(x) = S(x ⊕ k) with the Lecture 02 S-box, the IV is 0, and the '
           'message blocks are 4 bits. So Hᵢ = S(Hᵢ₋₁ ⊕ mᵢ) ⊕ Hᵢ₋₁.'),

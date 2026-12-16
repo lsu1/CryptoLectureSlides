@@ -350,6 +350,13 @@ def sha3(msg, d=256):
 
 SHA3 = [(d, 1600 - 2 * d, 2 * d) for d in (224, 256, 384, 512)]
 
+# Where the sponge's parts sit in the lane grid for SHA3-256: lane i is A[i mod 5, i div 5]
+LANE_OF = [(i % 5, i // 5) for i in range(25)]
+RATE_LANES = LANE_OF[:1088 // 64]                 # 17 lanes, A[0,0] ... A[1,3]
+CAP_LANES = LANE_OF[1088 // 64:]                  # 8 lanes
+DIGEST_LANES = LANE_OF[:256 // 64]                # 4 lanes, A[0,0] ... A[3,0]
+ABC_PAD_LANES = (LANE_OF[3 // 8], LANE_OF[135 // 8])  # lanes of the padding bytes 06 (byte 3) and 80 (byte 135)
+
 
 def sha3_blocks(L, r=1088):
     """Bits: message L, suffix 01 (2), pad10*1 (1, zeros, 1). Return (zeros, blocks)."""
@@ -442,6 +449,9 @@ def verify():
     assert RHO_LANE_OUT == 0x3
     assert SHA3 == [(224, 1152, 448), (256, 1088, 512), (384, 832, 768), (512, 576, 1024)]
     assert SHA3_ROWS == [(24, 1060, 1), (1084, 0, 1), (1085, 1087, 2), (2000, 172, 2)]
+    assert len(RATE_LANES) * 64 == 1088 and len(CAP_LANES) * 64 == 512 and len(DIGEST_LANES) * 64 == 256
+    assert RATE_LANES[-1] == (1, 3) and CAP_LANES == [(2, 3), (3, 3), (4, 3)] + [(x, 4) for x in range(5)]
+    assert DIGEST_LANES[-1] == (3, 0) and ABC_PAD_LANES == ((0, 0), (1, 3))
     assert DIGESTS['SHA3_256'] == sha3(ABC).hex()
     assert min(n for n, _ in DIGEST_SIZES if n // 2 >= 128) == 256
     assert DM_CHAIN == [0, 12, 11, 14] and MMO_CHAIN == [0, 7, 1, 12]

@@ -9,7 +9,7 @@
   },
   "page count": {
     "ok": true,
-    "detail": "70 pages, 70 records"
+    "detail": "71 pages, 71 records"
   },
   "fonts embedded": {
     "ok": true,
@@ -50,13 +50,13 @@
       {
         "kind": "teaching",
         "start": "1:10",
-        "minutes": 62.0,
+        "minutes": 63.0,
         "label": "MD5, SHA-1, SHA-2, SHA-3 and applications",
         "slides": [
           31,
-          66
+          67
         ],
-        "raw_minutes": 62.0
+        "raw_minutes": 63.0
       }
     ]
   },
@@ -64,7 +64,7 @@
     "ok": true,
     "detail": [
       60.0,
-      62.0
+      63.0
     ]
   },
   "slide timings": {

@@ -533,7 +533,9 @@ sha3 = [
         take='SHA-3 came from an open, public competition.', minutes=1,
         notes='The point of a different design: an attack on the structure of SHA-2 need not carry over to SHA-3.'),
     s('The SHA-3 family in FIPS 202', [
-        P('Six functions share one common core, KECCAK-p[1600,24]: a public 1600-bit, 24-round permutation.'),
+        P('Six functions share one common core, KECCAK-p[1600,24]: a public, keyless permutation of 1600-bit states, '
+          'meaning an invertible function that thoroughly mixes all 1600 bits (like AES with a fixed, known key, '
+          'Lecture 05). Its inside comes on slides ⟦One round: θ, ρ, π, χ, ι⟧–⟦ι (iota): XOR a round constant⟧.'),
         T(['Fixed-output SHA-3 hash functions', 'Extendable-output functions (XOFs)'], [
             ['SHA3-224, SHA3-256, SHA3-384, SHA3-512', 'SHAKE128, SHAKE256'],
             ['The digest length is fixed by the function.', 'The caller chooses the output length.']], [428, 428]),
@@ -545,7 +547,7 @@ sha3 = [
     s('Rate and capacity', [
         P('SHA-3 keeps a single 1600-bit state S, split into a rate of r bits and a capacity of c bits.'),
         D('rate_capacity', r=1088, c=512),
-        M(r'b=r+c=1600,\qquad \text{for SHA3-}d:\quad c=2d,\quad r=1600-2d'),
+        M(r'b=r+c=1600'),
         T(['Rate r', 'Capacity c'], [
             ['• receives each message block<br/>• releases each output block<br/>• a larger r gives higher throughput',
              '• never directly receives or releases data<br/>• provides the generic security margin<br/>'
@@ -604,15 +606,31 @@ sha3 = [
         take='Up to 1,084 message bits fit in one SHA3-256 block.', minutes=2,
         notes='The pad10*1 rule allows zero 0 bits; it always adds the two 1 bits.'),
     s('The Keccak state: 5 × 5 lanes', [
-        Two([D('keccak_state', star=True, cell=34, x0=48, caption='Each cell is one lane A[x, y].')],
-            [B('The 1600-bit state has 25 lanes of 64 bits each.'),
-             B('A[x, y, z] is bit z of lane A[x, y], with x, y ∈ {0, …, 4} and z ∈ {0, …, 63}.'),
+        Two([D('keccak_box')],
+            [B('The 1600-bit state is a 5 × 5 × 64 box: 25 lanes of 64 bits each.'),
+             B('Three coordinates: x and y (each 0 to 4) pick the lane; z (0 to 63) picks the bit inside it. '
+               'Example: A[3, 0, 10] is bit 10 of the highlighted lane A[3, 0].'),
              B('A <b>row</b> fixes y (five lanes); a <b>column</b> fixes x (five lanes); a <b>slice</b> fixes z '
-               '(25 bits).')], .42)],
+               '(25 bits, the front face for z = 0).')], .5)],
         section='SHA-3', mode='SHA-3',
         take='25 lanes × 64 bits = 1600 bits.', minutes=1.5,
         notes='The starred lane A[0, 0] returns in the ι step. Coordinates are taken modulo 5, so x − 1 and x + 1 wrap '
               'around.'),
+    s('Rate, capacity and digest in the lane grid', [
+        P('The sponge treats the state as a 1600-bit string S, filled lane by lane: bit 64·(5y + x) + z of S is '
+          'A[x, y, z]. The numbers in the grid are the lane order 5y + x.'),
+        Two([D('lane_roles', rate=X.RATE_LANES, cap=X.CAP_LANES, digest=X.DIGEST_LANES, cell=38)],
+            [B(f'<b>Rate</b> (SHA3-256): the first {len(X.RATE_LANES)} lanes, A[0,0] to A[1,3]: '
+               f'{len(X.RATE_LANES)} × 64 = 1088 bits. Message blocks are XORed in here.'),
+             B(f'<b>Capacity</b>: the last {len(X.CAP_LANES)} lanes, {len(X.CAP_LANES)} × 64 = 512 bits. '
+               'Never written or read directly.'),
+             B(f'<b>Digest</b>: read from the first {len(X.DIGEST_LANES)} lanes, A[0,0] to A[3,0]: '
+               f'{len(X.DIGEST_LANES)} × 64 = 256 bits.')], .42)],
+        section='SHA-3', mode='SHA-3',
+        take='For SHA3-256: 17 rate lanes, 8 capacity lanes; the digest is the first 4 lanes.', minutes=1,
+        notes='Lane order counts across each row, then down. For "abc", the padding byte 06 lands in lane A[0,0] and '
+              'the final 80 in A[1,3], the last rate lane. The permutation is what mixes the 8 capacity lanes with '
+              'the rest; nothing outside the permutation touches them.'),
     s('KECCAK-p is a permutation, not a bit shuffle', [
         P('Mathematically, KECCAK-p is a bijection: each 1600-bit input state maps to one unique 1600-bit output '
           'state, and vice versa.'),
@@ -632,7 +650,9 @@ sha3 = [
                          ('π  Pi', 'move lanes'), ('χ  Chi', 'nonlinear\nrow mixing'), ('ι  Iota', 'add a round\nconstant')],
           accent=(3,), h=86),
         B('KECCAK-p[1600,24] repeats this five-step round 24 times.'),
-        B('Each round step is invertible, so the 24 rounds compose to one invertible 1600-bit permutation.')],
+        B('Each round step is invertible, so the 24 rounds compose to one invertible 1600-bit permutation.'),
+        B('Each step acts on whole 64-bit lanes, so on all 64 values of z at once; ρ (and the 1-bit rotation in θ) '
+          'is what moves bits along z.')],
         section='SHA-3', mode='SHA-3',
         take='Five simple steps, 24 rounds.', minutes=0.5,
         notes='Follow the five operations in order. Ask students to distinguish rotating bits from moving whole lanes.'),

@@ -588,6 +588,18 @@
     "n": 49
   },
   {
+    "title": "Rate, capacity and digest in the lane grid",
+    "section": "SHA-3",
+    "sub": "",
+    "take": "For SHA3-256: 17 rate lanes, 8 capacity lanes; the digest is the first 4 lanes.",
+    "kind": "normal",
+    "notes": "Lane order counts across each row, then down. For \"abc\", the padding byte 06 lands in lane A[0,0] and the final 80 in A[1,3], the last rate lane. The permutation is what mixes the 8 capacity lanes with the rest; nothing outside the permutation touches them.",
+    "minutes": 1,
+    "source": "",
+    "mode": "SHA-3",
+    "n": 50
+  },
+  {
     "title": "KECCAK-p is a permutation, not a bit shuffle",
     "section": "SHA-3",
     "sub": "",
@@ -597,7 +609,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 50
+    "n": 51
   },
   {
     "title": "One round: θ, ρ, π, χ, ι",
@@ -609,7 +621,7 @@
     "minutes": 0.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 51
+    "n": 52
   },
   {
     "title": "θ (theta): mix column parities",
@@ -621,7 +633,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 52
+    "n": 53
   },
   {
     "title": "ρ (rho): rotate each 64-bit lane",
@@ -633,7 +645,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 53
+    "n": 54
   },
   {
     "title": "π (pi): move lanes to new positions",
@@ -645,7 +657,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 54
+    "n": 55
   },
   {
     "title": "Exercise: follow one lane",
@@ -657,7 +669,7 @@
     "minutes": 1,
     "source": "",
     "mode": "SHA-3",
-    "n": 55
+    "n": 56
   },
   {
     "title": "Solution: follow one lane",
@@ -669,7 +681,7 @@
     "minutes": 0.75,
     "source": "",
     "mode": "SHA-3",
-    "n": 56
+    "n": 57
   },
   {
     "title": "χ (chi): the only nonlinear step",
@@ -681,7 +693,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "SHA-3",
-    "n": 57
+    "n": 58
   },
   {
     "title": "ι (iota): XOR a round constant",
@@ -693,7 +705,7 @@
     "minutes": 0.75,
     "source": "",
     "mode": "SHA-3",
-    "n": 58
+    "n": 59
   },
   {
     "title": "SHA3-256(\"abc\") from start to finish",
@@ -705,7 +717,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 59
+    "n": 60
   },
   {
     "title": "SHA-256 and SHA3-256 compared",
@@ -717,7 +729,7 @@
     "minutes": 2,
     "source": "",
     "mode": "SHA-3",
-    "n": 60
+    "n": 61
   },
   {
     "title": "05 / Applications",
@@ -729,7 +741,7 @@
     "minutes": 0.5,
     "source": "",
     "mode": "",
-    "n": 61
+    "n": 62
   },
   {
     "title": "What hash functions are used for",
@@ -741,7 +753,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "Uses",
-    "n": 62
+    "n": 63
   },
   {
     "title": "The avalanche effect in SHA-256",
@@ -753,7 +765,7 @@
     "minutes": 1.5,
     "source": "",
     "mode": "Uses",
-    "n": 63
+    "n": 64
   },
   {
     "title": "Can you trust a file checksum?",
@@ -765,7 +777,7 @@
     "minutes": 2,
     "source": "",
     "mode": "Uses",
-    "n": 64
+    "n": 65
   },
   {
     "title": "Which construction fits the task?",
@@ -777,7 +789,7 @@
     "minutes": 2.5,
     "source": "",
     "mode": "Uses",
-    "n": 65
+    "n": 66
   },
   {
     "title": "Five questions about hash functions",
@@ -789,7 +801,7 @@
     "minutes": 5,
     "source": "",
     "mode": "",
-    "n": 66
+    "n": 67
   },
   {
     "title": "A1 / SHA-512 in detail",
@@ -801,7 +813,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 67
+    "n": 68
   },
   {
     "title": "A2 / Test values: the digests of \"abc\"",
@@ -813,7 +825,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 68
+    "n": 69
   },
   {
     "title": "A3 / SHA-1 register updates",
@@ -825,7 +837,7 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 69
+    "n": 70
   },
   {
     "title": "A4 / SHA-1 step equations",
@@ -837,6 +849,6 @@
     "minutes": 0,
     "source": "",
     "mode": "",
-    "n": 70
+    "n": 71
   }
 ]

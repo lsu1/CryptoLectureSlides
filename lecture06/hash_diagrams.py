@@ -307,6 +307,106 @@ def keccak_state(c, o, w):
     return y0 + 5 * cell + (28 if o.get('caption') else 6)
 
 
+def keccak_box(c, o, w):
+    """The 1600-bit state as a 5 x 5 x 64 box in oblique projection: x across, y down, z into the page.
+    Highlights the front slice (z = 0) and one lane on the top layer, running back along z."""
+    s = o.get('cell', 30); depth = o.get('depth', 150); ang = pi / 6
+    dx, dy = depth * cos(ang), -depth * sin(ang)
+    x0 = o.get('x0', 44); y0 = 22 - dy
+    lane_x = o.get('lane_x', 3)
+    segs = 8                                    # depth drawn as 8 segments of 8 bits
+
+    def poly(pts, fill, stroke=PAPER, lw=1.2):
+        c.setFillColor(fill); c.setStrokeColor(stroke); c.setLineWidth(lw)
+        p = c.beginPath(); p.moveTo(pts[0][0], -pts[0][1])
+        for px, py in pts[1:]:
+            p.lineTo(px, -py)
+        p.close(); c.drawPath(p, fill=1, stroke=1)
+
+    def back(px, py, f):                        # move a front point back by fraction f of the depth
+        return px + dx * f, py + dy * f
+
+    # top face: five strips, one per x (the lanes with y = 0), split along z
+    for x in range(5):
+        for k in range(segs):
+            a0, a1 = k / segs, (k + 1) / segs
+            pts = [back(x0 + x * s, y0, a0), back(x0 + (x + 1) * s, y0, a0),
+                   back(x0 + (x + 1) * s, y0, a1), back(x0 + x * s, y0, a1)]
+            poly(pts, PEACH if x == lane_x else COOL)
+    # right face: five strips, one per y (the lanes with x = 4)
+    for y in range(5):
+        for k in range(segs):
+            a0, a1 = k / segs, (k + 1) / segs
+            xr = x0 + 5 * s
+            pts = [back(xr, y0 + y * s, a0), back(xr, y0 + y * s, a1),
+                   back(xr, y0 + (y + 1) * s, a1), back(xr, y0 + (y + 1) * s, a0)]
+            poly(pts, PALE)
+    # front face: the slice z = 0, 25 bits, one per lane
+    for y in range(5):
+        for x in range(5):
+            poly([(x0 + x * s, y0 + y * s), (x0 + (x + 1) * s, y0 + y * s),
+                  (x0 + (x + 1) * s, y0 + (y + 1) * s), (x0 + x * s, y0 + (y + 1) * s)],
+                 PEACH if (x, y) == (lane_x, 0) else LIGHT, TEAL, 1.0)
+    # coordinate labels and axes
+    for i in range(5):
+        text(c, x0 + (i + .5) * s, y0 + 5 * s + 16, str(i), 12, False, MUTED, True)
+        text(c, x0 - 9, y0 + (i + .5) * s + 4, str(i), 12, False, MUTED, True)
+    arrow(c, x0, y0 + 5 * s + 26, x0 + 5 * s, y0 + 5 * s + 26, TEAL)
+    text(c, x0 + 2.5 * s, y0 + 5 * s + 42, 'x = 0 … 4', 13, True, TEAL, True)
+    arrow(c, x0 - 22, y0, x0 - 22, y0 + 5 * s, TEAL)
+    text(c, x0 - 26, y0 + 2.5 * s + 4, 'y', 13, True, TEAL, right=True)
+    zb = (x0 + 5 * s + 8, y0 + 5 * s + 8)
+    arrow(c, zb[0], zb[1], zb[0] + dx * .8, zb[1] + dy * .8, TEAL)
+    text(c, zb[0] + 18, zb[1] + 26, 'z = 0 … 63', 13, True, TEAL)
+    text(c, zb[0] + 18, zb[1] + 40, 'into the page', 12, False, TEAL)
+    # outline the highlighted lane: its front cell and its strip on the top face
+    c.setStrokeColor(CORAL); c.setLineWidth(2); c.setFillColor(PAPER)
+    p = c.beginPath()
+    for i, (px, py) in enumerate([(x0 + lane_x * s, y0 + s), (x0 + lane_x * s, y0), back(x0 + lane_x * s, y0, 1),
+                                  back(x0 + (lane_x + 1) * s, y0, 1), (x0 + (lane_x + 1) * s, y0),
+                                  (x0 + (lane_x + 1) * s, y0 + s)]):
+        (p.moveTo if i == 0 else p.lineTo)(px, -py)
+    p.close(); c.drawPath(p, fill=0, stroke=1)
+    line(c, x0 + lane_x * s, y0, x0 + (lane_x + 1) * s, y0, CORAL, 2)
+    # callouts
+    lx, ly = back(x0 + (lane_x + .5) * s, y0, .6)
+    lab = (x0 + 5 * s + dx + 12, y0 + dy + 10)
+    line(c, lx, ly, lab[0] - 6, lab[1] - 4, CORAL, 1.2)
+    text(c, lab[0], lab[1], f'lane A[{lane_x}, 0]', 13, True, CORAL)
+    text(c, lab[0], lab[1] + 16, '64 bits along z', 12, False, CORAL)
+    text(c, x0 - 30, y0 + 5 * s + 66, 'Front face: the slice z = 0, one bit from each lane.', 12, False, MUTED)
+    return y0 + 5 * s + 72
+
+
+def lane_roles(c, o, w):
+    """The 5 x 5 lane grid coloured by role in the sponge: rate lanes, capacity lanes, digest lanes outlined."""
+    cell = o.get('cell', 46); x0 = o.get('x0', 40); y0 = 26
+    rate, cap, digest = set(o['rate']), set(o['cap']), set(o['digest'])
+    for x in range(5):
+        text(c, x0 + (x + .5) * cell, y0 - 8, str(x), 12, False, MUTED, True)
+    text(c, x0 + 2.5 * cell, y0 - 22, 'x →', 12, True, TEAL, True)
+    for y in range(5):
+        text(c, x0 - 10, y0 + (y + .5) * cell + 4, str(y), 12, False, MUTED, True)
+        for x in range(5):
+            i = 5 * y + x; cx, cy = x0 + x * cell, y0 + y * cell
+            fill, fg = (COOL, INK) if (x, y) in rate else (DARKCARD, WHITE)
+            box(c, cx + 2, cy + 2, cell - 4, cell - 4, fill, 4)
+            text(c, cx + cell / 2, cy + cell / 2 + 5, str(i), 13, True, fg, True)
+            if (x, y) in digest:
+                c.setStrokeColor(CORAL); c.setLineWidth(2.4)
+                c.roundRect(cx + 2, -(cy + cell - 2), cell - 4, cell - 4, 4, fill=0, stroke=1)
+    text(c, x0 - 24, y0 + 2.5 * cell + 4, 'y', 12, True, TEAL, right=True)
+    ly = y0 + 5 * cell + 22
+    for k, (fill, stroke, label) in enumerate([(COOL, None, 'rate'), (DARKCARD, None, 'capacity'),
+                                                (PAPER, CORAL, 'digest')]):
+        lx = x0 + k * 82
+        box(c, lx, ly - 11, 14, 14, fill, 3)
+        if stroke:
+            c.setStrokeColor(stroke); c.setLineWidth(2); c.roundRect(lx, -(ly + 3), 14, 14, 3, fill=0, stroke=1)
+        text(c, lx + 20, ly, label, 12, False, INK)
+    return ly + 10
+
+
 def pi_move(c, o, w):
     cell = o.get('cell', 28)
     src, dst = o['src'], o['dst']
@@ -387,7 +487,8 @@ def draw(c, name, options, x, y, w):
     try:
         fn = {'chain': chain, 'bits': bits, 'compression': compression, 'registers': registers, 'sponge': sponge,
               'rate_capacity': rate_capacity, 'keccak_state': keccak_state, 'pi_move': pi_move, 'columns': columns,
-              'flow': flow, 'avalanche': avalanche, 'steps': steps}[name]
+              'flow': flow, 'avalanche': avalanche, 'steps': steps,
+              'keccak_box': keccak_box, 'lane_roles': lane_roles}[name]
         return fn(c, options, w)
     finally:
         c.restoreState()

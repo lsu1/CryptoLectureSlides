@@ -4,7 +4,7 @@
 
 The lecture asks why collisions must exist, how hard they are to find and what a matching digest tells a verifier. It follows one message, `abc`, from padding to the SHA-1 and SHA-256 message schedules and through SHA3-256.
 
-The PDF has **66 main pages** including the break and **four optional appendix pages**. Teaching takes about two hours (60 and 62 minutes), with a ten-minute break between the two halves. The instructor guide includes a timed plan, worked checkpoints, a quiz answer key on page 4, slide notes and linked readings.
+The PDF has **67 main pages** including the break and **four optional appendix pages**. Teaching takes about two hours (60 and 63 minutes), with a ten-minute break between the two halves. The instructor guide includes a timed plan, worked checkpoints, a quiz answer key on page 4, slide notes and linked readings.
 
 ## Session plan
 
@@ -16,13 +16,13 @@ The PDF has **66 main pages** including the break and **four optional appendix p
 | 1:19–1:29 | 37–39 | SHA-256 message expansion and one step |
 | 1:29–1:38 | 40–45 | The SHA-3 state, rate and capacity, then the sponge and generic security |
 | 1:38–1:44 | 46–48 | Domain separation and pad10*1 padding |
-| 1:44–1:47 | 49–50 | Keccak state and the meaning of an invertible permutation |
-| 1:47–1:57 | 51–59 | The five Keccak transformations and SHA3-256 of `abc` |
-| 1:57–2:07 | 60–65 | SHA-256 versus SHA3-256, avalanche effect, trusted checksums and practical choices |
-| 2:07–2:12 | 66 | Five conceptual questions leading into Lecture 07 on message authentication |
-| Optional | 67–70 | SHA-512 details, digest test values and the SHA-1 step function |
+| 1:44–1:48 | 49–51 | The Keccak state as a 5 × 5 × 64 box, where the rate, capacity and digest lanes sit, and the meaning of an invertible permutation |
+| 1:48–1:58 | 52–60 | The five Keccak transformations and SHA3-256 of `abc` |
+| 1:58–2:08 | 61–66 | SHA-256 versus SHA3-256, avalanche effect, trusted checksums and practical choices |
+| 2:08–2:13 | 67 | Five conceptual questions leading into Lecture 07 on message authentication |
+| Optional | 68–71 | SHA-512 details, digest test values and the SHA-1 step function |
 
-Slide 38 shows one SHA-256 step, with the register diagram and its equations together, and slide 39 explains the four functions Ch, Maj, Σ₀ and Σ₁ with 4-bit examples. In the appendix, advance from slide 69 to 70 to reveal the SHA-1 equations under its register diagram. The five calculation exercises have solutions on the following pages. They cover the 128-bit collision target (12–13), the 447/448-bit padding boundary (20–21), toy Davies–Meyer (27–28), SHA3-256 block counts (47–48) and tracing one lane (55–56). If discussion runs long, assign the toy hash or lane exercise for independent study.
+Slide 38 shows one SHA-256 step, with the register diagram and its equations together, and slide 39 explains the four functions Ch, Maj, Σ₀ and Σ₁ with 4-bit examples. In the appendix, advance from slide 70 to 71 to reveal the SHA-1 equations under its register diagram. The five calculation exercises have solutions on the following pages. They cover the 128-bit collision target (12–13), the 447/448-bit padding boundary (20–21), toy Davies–Meyer (27–28), SHA3-256 block counts (47–48) and tracing one lane (56–57). If discussion runs long, assign the toy hash or lane exercise for independent study.
 
 ## Worked examples and sources
 

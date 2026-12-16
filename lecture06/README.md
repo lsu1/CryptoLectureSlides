@@ -14,7 +14,7 @@ The PDF has **66 main pages** including the break and **four optional appendix p
 | 1:00–1:10 | 30 | Break |
 | 1:10–1:19 | 31–36 | MD4, MD5, the SHA family, what happens inside a SHA compression function, and the SHA-1 message schedule |
 | 1:19–1:29 | 37–39 | SHA-256 message expansion and one step |
-| 1:29–1:38 | 40–45 | The SHA-3 sponge, rate, capacity and generic security |
+| 1:29–1:38 | 40–45 | The SHA-3 state, rate and capacity, then the sponge and generic security |
 | 1:38–1:44 | 46–48 | Domain separation and pad10*1 padding |
 | 1:44–1:47 | 49–50 | Keccak state and the meaning of an invertible permutation |
 | 1:47–1:57 | 51–59 | The five Keccak transformations and SHA3-256 of `abc` |

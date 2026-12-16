@@ -771,45 +771,57 @@
     },
     {
       "slide": 43,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 43,
+      "type": "diagram",
+      "top": 371.88,
+      "bottom": 300.88
+    },
+    {
+      "slide": 43,
+      "type": "math",
+      "top": 287.88,
+      "bottom": 242.41199999999998
+    },
+    {
+      "slide": 43,
+      "type": "table",
+      "top": 229.41199999999998,
+      "bottom": 122.51199999999997
+    },
+    {
+      "slide": 44,
       "type": "diagram",
       "top": 410,
       "bottom": 263
     },
     {
-      "slide": 43,
+      "slide": 44,
       "type": "math",
       "top": 250,
       "bottom": 197.655
     },
     {
-      "slide": 43,
+      "slide": 44,
       "type": "b",
       "top": 184.655,
       "bottom": 159.535
     },
     {
-      "slide": 43,
+      "slide": 44,
       "type": "b",
       "top": 146.535,
       "bottom": 121.41499999999999
     },
     {
       "slide": 44,
-      "type": "diagram",
-      "top": 410,
-      "bottom": 339
-    },
-    {
-      "slide": 44,
-      "type": "math",
-      "top": 326,
-      "bottom": 280.532
-    },
-    {
-      "slide": 44,
-      "type": "table",
-      "top": 267.532,
-      "bottom": 160.63199999999998
+      "type": "note",
+      "top": 108.41499999999999,
+      "bottom": 92.65499999999999
     },
     {
       "slide": 45,

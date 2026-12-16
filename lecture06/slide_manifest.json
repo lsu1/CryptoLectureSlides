@@ -504,6 +504,18 @@
     "n": 42
   },
   {
+    "title": "Rate and capacity",
+    "section": "SHA-3",
+    "sub": "",
+    "take": "The state width is fixed at 1600 bits; SHA3-256 splits it as 1088 + 512.",
+    "kind": "normal",
+    "notes": "The bar is drawn to scale for SHA3-256. These symbols are used on the next slide, the sponge diagram.",
+    "minutes": 2,
+    "source": "",
+    "mode": "SHA-3",
+    "n": 43
+  },
+  {
     "title": "The sponge: absorb, then squeeze",
     "section": "SHA-3",
     "sub": "",
@@ -511,18 +523,6 @@
     "kind": "normal",
     "notes": "SHAKE may continue squeezing for a longer output. Pᵢ ∥ 0ᶜ is the block padded with c zeros, so the XOR leaves the capacity untouched. The state after one block is the input state for the next.",
     "minutes": 3,
-    "source": "",
-    "mode": "SHA-3",
-    "n": 43
-  },
-  {
-    "title": "Rate and capacity",
-    "section": "SHA-3",
-    "sub": "",
-    "take": "The state width is fixed at 1600 bits; SHA3-256 splits it as 1088 + 512.",
-    "kind": "normal",
-    "notes": "The bar is drawn to scale for SHA3-256.",
-    "minutes": 2,
     "source": "",
     "mode": "SHA-3",
     "n": 44

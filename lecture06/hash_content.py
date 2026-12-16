@@ -542,16 +542,8 @@ sha3 = [
         section='SHA-3', mode='SHA-3',
         take='One permutation, six functions.', minutes=1,
         notes='The suffix is the domain-separation tag explained a few slides later.'),
-    s('The sponge: absorb, then squeeze', [
-        D('sponge', blocks=['P₀', 'P₁'], final_label='Sₙ'),
-        M(r'S_0=0^{1600},\qquad S_{i+1}=\textsc{Keccak-p}[1600,24]\bigl(S_i\oplus(P_i\,\|\,0^{c})\bigr)'),
-        B('<b>Absorbing:</b> XOR each padded block Pᵢ into the rate r, then permute all 1600 bits.'),
-        B('<b>Squeezing:</b> after n blocks, read d bits from the rate of Sₙ. For fixed-output SHA-3, d &lt; r.')],
-        section='SHA-3', mode='SHA-3',
-        take='Each message block enters the rate alone. The permutation mixes the rate and capacity together.', minutes=3,
-        notes='SHAKE may continue squeezing for a longer output. Pᵢ ∥ 0ᶜ is the block padded with c zeros, so the XOR leaves the capacity untouched. The state after one '
-              'block is the input state for the next.'),
     s('Rate and capacity', [
+        P('SHA-3 keeps a single 1600-bit state S, split into a rate of r bits and a capacity of c bits.'),
         D('rate_capacity', r=1088, c=512),
         M(r'b=r+c=1600,\qquad \text{for SHA3-}d:\quad c=2d,\quad r=1600-2d'),
         T(['Rate r', 'Capacity c'], [
@@ -560,7 +552,18 @@ sha3 = [
              '• a larger c leaves a smaller rate']], [428, 428])],
         section='SHA-3', mode='SHA-3',
         take='The state width is fixed at 1600 bits; SHA3-256 splits it as 1088 + 512.', minutes=2,
-        notes='The bar is drawn to scale for SHA3-256.'),
+        notes='The bar is drawn to scale for SHA3-256. These symbols are used on the next slide, the sponge diagram.'),
+    s('The sponge: absorb, then squeeze', [
+        D('sponge', blocks=['P₀', 'P₁'], final_label='Sₙ'),
+        M(r'S_0=0^{1600},\qquad S_{i+1}=\textsc{Keccak-p}[1600,24]\bigl(S_i\oplus(P_i\,\|\,0^{c})\bigr)'),
+        B('<b>Absorbing:</b> XOR each padded block Pᵢ into the rate r, then permute all 1600 bits.'),
+        B('<b>Squeezing:</b> after n blocks, read d bits from the rate of Sₙ. For fixed-output SHA-3, d &lt; r.'),
+        Note('Sᵢ: state after i blocks (S₀ = 0). Pᵢ: i-th padded r-bit block (slide ⟦Domain separation and pad10*1 '
+             'padding⟧). ∥ 0ᶜ: c zeros, only the rate changes. d: digest length.')],
+        section='SHA-3', mode='SHA-3',
+        take='Each message block enters the rate alone. The permutation mixes the rate and capacity together.', minutes=3,
+        notes='SHAKE may continue squeezing for a longer output. Pᵢ ∥ 0ᶜ is the block padded with c zeros, so the XOR leaves the capacity untouched. The state after one '
+              'block is the input state for the next.'),
     s('SHA-3 parameters and generic security', [
         T(['Function', 'Digest d', 'Rate r', 'Capacity c', 'Collision strength', 'Preimage strength'],
           [[f'SHA3-{d}', str(d), str(r), str(c), f'{d // 2} bits', f'{d} bits'] for d, r, c in X.SHA3],

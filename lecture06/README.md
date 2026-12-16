@@ -22,7 +22,7 @@ The PDF has **66 main pages** including the break and **four optional appendix p
 | 2:07–2:12 | 66 | Five conceptual questions leading into Lecture 07 on message authentication |
 | Optional | 67–70 | SHA-512 details, digest test values and the SHA-1 step function |
 
-Advance from slide 38 to 39 to reveal the SHA-256 equations under the register diagram. Slides 69–70 do the same for SHA-1. The five calculation exercises have solutions on the following pages. They cover the 128-bit collision target (12–13), the 447/448-bit padding boundary (20–21), toy Davies–Meyer (27–28), SHA3-256 block counts (47–48) and tracing one lane (55–56). If discussion runs long, assign the toy hash or lane exercise for independent study.
+Slide 38 shows one SHA-256 step, with the register diagram and its equations together, and slide 39 explains the four functions Ch, Maj, Σ₀ and Σ₁ with 4-bit examples. In the appendix, advance from slide 69 to 70 to reveal the SHA-1 equations under its register diagram. The five calculation exercises have solutions on the following pages. They cover the 128-bit collision target (12–13), the 447/448-bit padding boundary (20–21), toy Davies–Meyer (27–28), SHA3-256 block counts (47–48) and tracing one lane (55–56). If discussion runs long, assign the toy hash or lane exercise for independent study.
 
 ## Worked examples and sources
 

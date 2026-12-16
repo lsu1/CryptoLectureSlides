@@ -106,11 +106,16 @@ check('closing quiz', slides[MAIN_COUNT - 1]['minutes'] == 5 and len(slides[MAIN
 check('manifest matches source', json.loads((ROOT / 'slide_manifest.json').read_text()) == [
     {k: v for k, v in s.items() if k != 'blocks'} | {'n': n} for n, s in enumerate(slides, 1)])
 check('session timings match source', json.loads((ROOT / 'session_plan.json').read_text()) == SESSION_PLAN)
-# The teacher advances once to show the equations without moving the register diagram.
-reveals = [i for i, s in enumerate(slides) if s['title'].endswith('register updates')]
-check('register reveals', len(reveals) == 2 and all(
+# SHA-256: one slide shows the register diagram with the step equations. SHA-1 (appendix): the teacher
+# advances once to show the equations without moving the register diagram.
+sha256_step = [s for s in slides if s['title'] == 'One SHA-256 step: register updates']
+reveals = [i for i, s in enumerate(slides) if s['title'].endswith('SHA-1 register updates')]
+check('register reveals', len(sha256_step) == 1 and
+      any(b[:2] == ('diagram', 'registers') for b in sha256_step[0]['blocks']) and
+      'T₁ = h' in repr(sha256_step[0]['blocks']) and len(reveals) == 1 and all(
     slides[i]['blocks'][0] == slides[i + 1]['blocks'][0] and
     slides[i]['blocks'][0][:2] == ('diagram', 'registers') for i in reveals))
+check('slide references filled', '⟦' not in repr([s['blocks'] for s in slides]))
 guide = PdfReader(ROOT / 'Lecture06_Instructor_Guide.pdf')
 guide_text = ' '.join(' '.join(page.extract_text().split()) for page in guide.pages)
 check('guide includes all slides', all(

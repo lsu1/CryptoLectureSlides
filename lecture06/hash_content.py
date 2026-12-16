@@ -424,7 +424,7 @@ sha2 = [
               'search. SHA-3’s designers are named on the SHA-3 slides.'),
     s('Inside a SHA compression function', [
         D('steps'),
-        B('<b>State:</b> the chaining value is held as words, five in SHA-1 (a to e) and eight in SHA-2 (a to h).'),
+        B('<b>State:</b> the chaining value is split into words called registers: a to e (SHA-1), a to h (SHA-2).'),
         B('<b>Step:</b> one update of the state, using one expanded word Wₜ and one constant Kₜ: a block-cipher '
           'round with Wₜ as round key. Together, the steps form the E of Davies–Meyer.'),
         B('<b>Per block:</b> 80 steps in SHA-1 and 64 in SHA-256, so the block is expanded into one word per step. '
@@ -479,32 +479,41 @@ sha2 = [
         take='SHA-256 expands 16 words to 64, mixing rotations (ROTR), shifts (SHR) and additions.', minutes=3.5,
         notes='ROTR rotates right; SHR shifts right and drops bits. For W₁₇: 18 = bits 3 and 4; ROTR¹⁷ moves them to '
               'bits 18 and 19 (000C0000), ROTR¹⁹ to bits 16 and 17 (00030000), and SHR¹⁰ drops them.'),
-    s('SHA-256 register updates', [
-        SHA256_REGISTERS,
-        P('Trace the six direct copies. Which two registers need arithmetic?'),
-        B('The old d moves into e after adding T₁. The new a gets T₁ + T₂.'),
-        B('What happens to the old h? Look for it in the next equation.')],
-        section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
-        take='A single step updates eight 32-bit words. All right-hand sides use the old values.', minutes=2.5,
-        notes='Pause until the class identifies a and e. Ask a student to trace old e to new f. '
-              'Advance one page to reveal the arithmetic under the same diagram.'),
-    s('The SHA-256 step function', [
+    s('One SHA-256 step: register updates', [
+        P('Zoom into one step box of slide ⟦Inside a SHA compression function⟧: the registers a to h start as Hᵢ₋₁.'),
         SHA256_REGISTERS,
         Two([C('ONE STEP, t = 0, 1, …, 63',
                'T₁ = h + Σ₁(e) + Ch(e, f, g) + Kₜ + Wₜ\n'
                'T₂ = Σ₀(a) + Maj(a, b, c)\n'
                'h = g, g = f, f = e, e = d + T₁\n'
                'd = c, c = b, b = a, a = T₁ + T₂', 15)],
-            [T(['Function', 'Definition'], [
-                ['Ch(x, y, z)', '(x ∧ y) ⊕ (¬x ∧ z)'], ['Maj(x, y, z)', '(x ∧ y) ⊕ (x ∧ z) ⊕ (y ∧ z)'],
-                ['Σ₀(x)', 'ROTR²(x) ⊕ ROTR¹³(x) ⊕ ROTR²²(x)'], ['Σ₁(x)', 'ROTR⁶(x) ⊕ ROTR¹¹(x) ⊕ ROTR²⁵(x)']],
-               [120, 300])], .5)],
+            [B('Six words are copied; only a and e need arithmetic.'),
+             B('Where does the old h go? Find it in T₁.'),
+             Note('Ch, Maj, Σ₀ and Σ₁ are explained on the next slide.')], .56)],
+        section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
+        take='A single step updates eight 32-bit words. All right-hand sides use the old values.', minutes=3.5,
+        notes='Start from the arrows: six words move down one place unchanged, and only the highlighted a and e are '
+              'computed. Ask a student to trace old e to new f. Then read T₁ and T₂: the old h is not lost, it is '
+              'the first term of T₁. The expanded word Wₜ and the constant Kₜ enter only through T₁.'),
+    s('The four functions in a SHA-256 step', [
+        T(['Function', 'Definition', 'What it does'], [
+            ['Ch (choose)', 'Ch(x, y, z) = (x ∧ y) ⊕ (¬x ∧ z)', 'picks y where x is 1, z where x is 0'],
+            ['Maj (majority)', 'Maj(x, y, z) = (x ∧ y) ⊕ (x ∧ z) ⊕ (y ∧ z)', 'majority vote of the three bits'],
+            ['Σ₀', 'Σ₀(x) = ROTR²(x) ⊕ ROTR¹³(x) ⊕ ROTR²²(x)', 'three rotations of a, XORed'],
+            ['Σ₁', 'Σ₁(x) = ROTR⁶(x) ⊕ ROTR¹¹(x) ⊕ ROTR²⁵(x)', 'three rotations of e, XORed']],
+          [140, 380, 336]),
+        C(f'WORKED ON 4 BITS: x = {X.CHMAJ_XYZ[0]:04b}, y = {X.CHMAJ_XYZ[1]:04b}, z = {X.CHMAJ_XYZ[2]:04b}',
+          f'Ch(x, y, z)  = {X.CH4:04b}   the bits of x (1, 1, 0, 0) pick y, y, z, z\n'
+          f'Maj(x, y, z) = {X.MAJ4:04b}   bit columns (1,1,0) (1,0,1) (0,1,1) (0,0,0)', 15),
+        Note('Wₜ is the expanded word from slide ⟦SHA-256 message expansion⟧ and Kₜ a fixed constant. Σ₀ and Σ₁ here '
+             'are not the σ₀ and σ₁ of the expansion. After step 63, a to h are added to Hᵢ₋₁ word by word.')],
         section='MD5, SHA-1 AND SHA-2', mode='SHA-1 / SHA-2',
         take='(a₀, …, h₀) = Hᵢ₋₁; all additions are modulo 2³²; a round constant Kₜ is used in each step.',
-        minutes=4,
-        notes='Keep the register diagram in view. Trace T₁ to both highlighted words, then trace T₂ to a. '
-              'After 64 steps, add the eight words back to the incoming chaining value modulo 2³². '
-              'Ch chooses: each bit of x selects y or z. Maj takes the majority of three bits.'),
+        minutes=3,
+        notes='Ch chooses: each bit of x selects y or z. Maj takes the majority of three bits. Work the 4-bit '
+              'examples with the class, one bit column at a time. Σ₀ and Σ₁ (capital sigma) act on a and e in every '
+              'step; σ₀ and σ₁ (small sigma) appear only in the message expansion. After 64 steps, add the eight '
+              'words back to the incoming chaining value modulo 2³².'),
 ]
 
 sha3 = [
@@ -813,6 +822,26 @@ add_part(PART1, 'What a hash function is, its security properties, and how it is
 add_break('1:00', 'Next: MD5, SHA-1 and SHA-2, then SHA-3 and the sponge construction.')
 add_part(PART2, 'MD5, SHA-1, SHA-2, SHA-3 and applications', 60, '1:10')
 MAIN_COUNT = len(slides)
+
+
+def _fill_refs(obj):
+    """Replace ⟦slide title⟧ in slide text with that slide's number, so references survive renumbering."""
+    if isinstance(obj, str):
+        while '⟦' in obj:
+            a = obj.index('⟦'); b = obj.index('⟧', a)
+            title = obj[a + 1:b]
+            obj = obj[:a] + str([x['title'] for x in slides].index(title) + 1) + obj[b + 1:]
+        return obj
+    if isinstance(obj, tuple):
+        return tuple(_fill_refs(x) for x in obj)
+    if isinstance(obj, list):
+        return [_fill_refs(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: _fill_refs(v) for k, v in obj.items()}
+    return obj
+
+
+slides[:] = [_fill_refs(x) for x in slides]
 
 missing_notes = [x['title'] for x in slides if not x['notes']]
 assert not missing_notes, missing_notes

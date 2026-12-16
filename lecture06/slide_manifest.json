@@ -444,25 +444,25 @@
     "n": 37
   },
   {
-    "title": "SHA-256 register updates",
+    "title": "One SHA-256 step: register updates",
     "section": "MD5, SHA-1 AND SHA-2",
     "sub": "",
     "take": "A single step updates eight 32-bit words. All right-hand sides use the old values.",
     "kind": "normal",
-    "notes": "Pause until the class identifies a and e. Ask a student to trace old e to new f. Advance one page to reveal the arithmetic under the same diagram.",
-    "minutes": 2.5,
+    "notes": "Start from the arrows: six words move down one place unchanged, and only the highlighted a and e are computed. Ask a student to trace old e to new f. Then read T₁ and T₂: the old h is not lost, it is the first term of T₁. The expanded word Wₜ and the constant Kₜ enter only through T₁.",
+    "minutes": 3.5,
     "source": "",
     "mode": "SHA-1 / SHA-2",
     "n": 38
   },
   {
-    "title": "The SHA-256 step function",
+    "title": "The four functions in a SHA-256 step",
     "section": "MD5, SHA-1 AND SHA-2",
     "sub": "",
     "take": "(a₀, …, h₀) = Hᵢ₋₁; all additions are modulo 2³²; a round constant Kₜ is used in each step.",
     "kind": "normal",
-    "notes": "Keep the register diagram in view. Trace T₁ to both highlighted words, then trace T₂ to a. After 64 steps, add the eight words back to the incoming chaining value modulo 2³². Ch chooses: each bit of x selects y or z. Maj takes the majority of three bits.",
-    "minutes": 4,
+    "notes": "Ch chooses: each bit of x selects y or z. Maj takes the majority of three bits. Work the 4-bit examples with the class, one bit column at a time. Σ₀ and Σ₁ (capital sigma) act on a and e in every step; σ₀ and σ₁ (small sigma) appear only in the message expansion. After 64 steps, add the eight words back to the incoming chaining value modulo 2³².",
+    "minutes": 3,
     "source": "",
     "mode": "SHA-1 / SHA-2",
     "n": 39

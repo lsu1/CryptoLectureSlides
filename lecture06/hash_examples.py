@@ -403,6 +403,11 @@ FEED_WORDS = [('SHA-1', 5, 32), ('SHA-256', 8, 32), ('SHA-512', 8, 64)]   # name
 ADD4 = (0b0110, 0b0011, (0b0110 + 0b0011) % 2 ** 4, 0b0110 ^ 0b0011)     # a, b, a + b mod 16, a XOR b
 ADD32 = (0xFFFFFFFF, 0x00000002, (0xFFFFFFFF + 0x00000002) % 2 ** 32)     # a, b, a + b mod 2^32
 
+# Ch and Maj on 4-bit words (the SHA-256 step functions act bitwise, so 4 bits show the rule)
+CHMAJ_XYZ = (0b1100, 0b1010, 0b0110)
+CH4 = (CHMAJ_XYZ[0] & CHMAJ_XYZ[1]) ^ (~CHMAJ_XYZ[0] & 0xF & CHMAJ_XYZ[2])
+MAJ4 = (CHMAJ_XYZ[0] & CHMAJ_XYZ[1]) ^ (CHMAJ_XYZ[0] & CHMAJ_XYZ[2]) ^ (CHMAJ_XYZ[1] & CHMAJ_XYZ[2])
+
 
 def verify():
     # Toy searches
@@ -447,6 +452,12 @@ def verify():
     assert [w * b for _, w, b in FEED_WORDS] == [160, 256, 512]
     assert ADD4 == (6, 3, 9, 5) and ADD32[2] == 1
     assert (ADD4[2] & 1) == (ADD4[3] & 1)          # the lowest bit of a sum always equals the XOR
+    # Ch picks y where x is 1 and z where x is 0; Maj is the bitwise majority
+    x, y, z = CHMAJ_XYZ
+    assert CH4 == 0b1010 and MAJ4 == 0b1110
+    for i in range(4):
+        xb, yb, zb = (x >> i) & 1, (y >> i) & 1, (z >> i) & 1
+        assert (CH4 >> i) & 1 == (yb if xb else zb) and (MAJ4 >> i) & 1 == int(xb + yb + zb >= 2)
     return True
 
 
@@ -470,6 +481,8 @@ def summary():
         ideal_strength_bits=[dict(digest=n, preimage=n, collision=n // 2) for n, _ in DIGEST_SIZES],
         checksum=dict(messages=(CHECK_A, CHECK_B), digests=CHECK_DIGESTS, bits_different=CHECK_BITS),
         word_addition=dict(words=FEED_WORDS, add4=ADD4, add32=[hx(v) for v in ADD32]),
+        ch_maj=dict(x=f'{CHMAJ_XYZ[0]:04b}', y=f'{CHMAJ_XYZ[1]:04b}', z=f'{CHMAJ_XYZ[2]:04b}',
+                    ch=f'{CH4:04b}', maj=f'{MAJ4:04b}'),
     )
 
 

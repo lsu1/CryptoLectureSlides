@@ -116,7 +116,7 @@ def build():
     # preparation
     y = heading(c, y, 'How to prepare')
     for line in ['Review the lecture slides for Lectures 01–06, especially the worked examples and calculation pauses.',
-                 'Work through Tutorials 1–4.',
+                 'Work through Tutorials 1–5.',
                  'The quiz starts at 6:30 pm and lasts one hour; please arrive a few minutes early.']:
         p = Paragraph('•&nbsp;&nbsp;' + line, ParagraphStyle('b', parent=BODY, leftIndent=14, firstLineIndent=-14))
         _, ph = p.wrap(W - 2 * M, 80); p.drawOn(c, M, y - ph); y -= ph + 5

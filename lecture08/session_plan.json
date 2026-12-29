@@ -1,0 +1,57 @@
+[
+  {
+    "kind": "teaching",
+    "start": "18:30",
+    "end": "19:30",
+    "minutes": 60,
+    "label": "Public keys, inverses, Euler’s theorem and CRT",
+    "slides": [
+      1,
+      26
+    ]
+  },
+  {
+    "kind": "break",
+    "start": "19:30",
+    "end": "19:45",
+    "minutes": 15,
+    "label": "Break 1",
+    "slides": [
+      27,
+      27
+    ]
+  },
+  {
+    "kind": "teaching",
+    "start": "19:45",
+    "end": "20:45",
+    "minutes": 60,
+    "label": "RSA keys, encryption and correctness",
+    "slides": [
+      28,
+      56
+    ]
+  },
+  {
+    "kind": "break",
+    "start": "20:45",
+    "end": "21:00",
+    "minutes": 15,
+    "label": "Break 2",
+    "slides": [
+      57,
+      57
+    ]
+  },
+  {
+    "kind": "teaching",
+    "start": "21:00",
+    "end": "22:00",
+    "minutes": 60,
+    "label": "Implementation, RSA-OAEP and file encryption",
+    "slides": [
+      58,
+      85
+    ]
+  }
+]

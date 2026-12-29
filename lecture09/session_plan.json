@@ -1,0 +1,57 @@
+[
+  {
+    "kind": "teaching",
+    "start": "18:30",
+    "end": "19:30",
+    "minutes": 60,
+    "label": "Group orders, subgroups and generators",
+    "slides": [
+      1,
+      25
+    ]
+  },
+  {
+    "kind": "break",
+    "start": "19:30",
+    "end": "19:45",
+    "minutes": 15,
+    "label": "Break 1",
+    "slides": [
+      26,
+      26
+    ]
+  },
+  {
+    "kind": "teaching",
+    "start": "19:45",
+    "end": "20:45",
+    "minutes": 60,
+    "label": "ElGamal encryption and correctness",
+    "slides": [
+      27,
+      47
+    ]
+  },
+  {
+    "kind": "break",
+    "start": "20:45",
+    "end": "21:00",
+    "minutes": 15,
+    "label": "Break 2",
+    "slides": [
+      48,
+      48
+    ]
+  },
+  {
+    "kind": "teaching",
+    "start": "21:00",
+    "end": "22:00",
+    "minutes": 60,
+    "label": "Fresh randomness, hybrid encryption and curves",
+    "slides": [
+      49,
+      76
+    ]
+  }
+]

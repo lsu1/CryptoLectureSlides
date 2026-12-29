@@ -1,0 +1,55 @@
+{
+  "round_trips": [
+    {
+      "n": 33,
+      "e": 3,
+      "d": 7,
+      "representatives_checked": 33
+    },
+    {
+      "n": 3233,
+      "e": 17,
+      "d": 2753,
+      "representatives_checked": 3233
+    }
+  ],
+  "selected_powers": [
+    [
+      1,
+      1350,
+      1350
+    ],
+    [
+      64,
+      619,
+      1536
+    ],
+    [
+      128,
+      1667,
+      3209
+    ],
+    [
+      512,
+      2010,
+      255
+    ],
+    [
+      2048,
+      203,
+      37
+    ]
+  ],
+  "W_N_C_T_bytes": [
+    256,
+    12,
+    1048576,
+    16
+  ],
+  "envelope_bytes": 1048860,
+  "max_input_bytes": 190,
+  "fresh_OAEP_encodings_differ": true,
+  "recovered_file_matches": true,
+  "changed_context_rejected": true,
+  "oversized_input_rejected": true
+}

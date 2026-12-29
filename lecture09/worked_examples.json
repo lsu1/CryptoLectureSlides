@@ -1,0 +1,132 @@
+{
+  "powers_of_two_mod_23": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    9,
+    18,
+    13,
+    3,
+    6,
+    12
+  ],
+  "powers_mod_7": {
+    "1": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "2": [
+      2,
+      4,
+      1,
+      2,
+      4,
+      1
+    ],
+    "3": [
+      3,
+      2,
+      6,
+      4,
+      5,
+      1
+    ],
+    "4": [
+      4,
+      2,
+      1,
+      4,
+      2,
+      1
+    ],
+    "5": [
+      5,
+      4,
+      6,
+      2,
+      3,
+      1
+    ],
+    "6": [
+      6,
+      1,
+      6,
+      1,
+      6,
+      1
+    ]
+  },
+  "traces": [
+    {
+      "p": 23,
+      "g": 2,
+      "x": 6,
+      "k": 3,
+      "m": 9,
+      "y": 18,
+      "c1": 8,
+      "c2": 2,
+      "sender_factor": 13,
+      "receiver_factor": 13,
+      "inverse": 16,
+      "recovered": 9
+    },
+    {
+      "p": 23,
+      "g": 2,
+      "x": 6,
+      "k": 5,
+      "m": 12,
+      "y": 18,
+      "c1": 9,
+      "c2": 13,
+      "sender_factor": 3,
+      "receiver_factor": 3,
+      "inverse": 8,
+      "recovered": 12
+    },
+    {
+      "p": 23,
+      "g": 2,
+      "x": 6,
+      "k": 4,
+      "m": 9,
+      "y": 18,
+      "c1": 16,
+      "c2": 13,
+      "sender_factor": 4,
+      "receiver_factor": 4,
+      "inverse": 6,
+      "recovered": 9
+    },
+    {
+      "p": 2357,
+      "g": 2,
+      "x": 1751,
+      "k": 1520,
+      "m": 2035,
+      "y": 1185,
+      "c1": 1430,
+      "c2": 697,
+      "sender_factor": 2084,
+      "receiver_factor": 2084,
+      "inverse": 872,
+      "recovered": 2035
+    }
+  ],
+  "subgroup_roundtrips_checked": 1100,
+  "hpke_one_shot_bytes": {
+    "enc": 32,
+    "plaintext": 1024,
+    "tag": 16,
+    "transmitted": 1072,
+    "matching_context_accepted": true,
+    "different_context_rejected": true
+  }
+}

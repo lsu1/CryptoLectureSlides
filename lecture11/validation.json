@@ -1,0 +1,216 @@
+{
+  "worked examples": {
+    "ok": true,
+    "detail": ""
+  },
+  "session plan": {
+    "ok": true,
+    "detail": [
+      {
+        "kind": "teaching",
+        "start": "18:30",
+        "end": "19:30",
+        "minutes": 60,
+        "label": "Session keys, trusted authorities and Diffie–Hellman",
+        "slides": [
+          1,
+          27
+        ]
+      },
+      {
+        "kind": "break",
+        "start": "19:30",
+        "end": "19:45",
+        "minutes": 15,
+        "label": "Break 1",
+        "slides": [
+          28,
+          28
+        ]
+      },
+      {
+        "kind": "teaching",
+        "start": "19:45",
+        "end": "20:45",
+        "minutes": 60,
+        "label": "SSH host authentication and certificate validation",
+        "slides": [
+          29,
+          52
+        ]
+      },
+      {
+        "kind": "break",
+        "start": "20:45",
+        "end": "21:00",
+        "minutes": 15,
+        "label": "Break 2",
+        "slides": [
+          53,
+          53
+        ]
+      },
+      {
+        "kind": "teaching",
+        "start": "21:00",
+        "end": "22:00",
+        "minutes": 60,
+        "label": "TLS 1.3, long-term confidentiality and ML-KEM",
+        "slides": [
+          54,
+          80
+        ]
+      }
+    ]
+  },
+  "slide minutes": {
+    "ok": true,
+    "detail": []
+  },
+  "optional pages outside class time": {
+    "ok": true,
+    "detail": ""
+  },
+  "post-quantum teaching including review": {
+    "ok": true,
+    "detail": {
+      "minutes": 30.0,
+      "expected": 30
+    }
+  },
+  "topic strip": {
+    "ok": true,
+    "detail": ""
+  },
+  "teaching notes": {
+    "ok": true,
+    "detail": ""
+  },
+  "session_plan snapshot": {
+    "ok": true,
+    "detail": ""
+  },
+  "slide_manifest snapshot": {
+    "ok": true,
+    "detail": ""
+  },
+  "worked_examples snapshot": {
+    "ok": true,
+    "detail": ""
+  },
+  "layout checks": {
+    "ok": true,
+    "detail": []
+  },
+  "slides opens without a password": {
+    "ok": true,
+    "detail": ""
+  },
+  "slides page dimensions": {
+    "ok": true,
+    "detail": [
+      960,
+      540
+    ]
+  },
+  "slides PDF title": {
+    "ok": true,
+    "detail": "Lecture 11 — Key establishment, PKI and secure communication"
+  },
+  "slides fonts embedded": {
+    "ok": true,
+    "detail": []
+  },
+  "slides glyph coverage": {
+    "ok": true,
+    "detail": []
+  },
+  "slides text inside margins": {
+    "ok": true,
+    "detail": []
+  },
+  "body and diagram labels at least 11.5 pt": {
+    "ok": true,
+    "detail": []
+  },
+  "guide opens without a password": {
+    "ok": true,
+    "detail": ""
+  },
+  "guide page dimensions": {
+    "ok": true,
+    "detail": [
+      595,
+      842
+    ]
+  },
+  "guide PDF title": {
+    "ok": true,
+    "detail": "Lecture 11 — Instructor Guide"
+  },
+  "guide fonts embedded": {
+    "ok": true,
+    "detail": []
+  },
+  "guide glyph coverage": {
+    "ok": true,
+    "detail": []
+  },
+  "guide text inside margins": {
+    "ok": true,
+    "detail": []
+  },
+  "guide has no blank or nearly blank pages": {
+    "ok": true,
+    "detail": 12
+  },
+  "guide reference links": {
+    "ok": true,
+    "detail": []
+  },
+  "page count": {
+    "ok": true,
+    "detail": {
+      "slides": 84,
+      "guide": 12
+    }
+  },
+  "slide titles, sources and page numbers": {
+    "ok": true,
+    "detail": []
+  },
+  "no residual template text": {
+    "ok": true,
+    "detail": []
+  },
+  "exercise and solution pairs": {
+    "ok": true,
+    "detail": [
+      7,
+      25,
+      48,
+      65,
+      78
+    ]
+  },
+  "five closing questions and answers": {
+    "ok": true,
+    "detail": ""
+  },
+  "guide includes slide notes": {
+    "ok": true,
+    "detail": []
+  },
+  "guide includes exercise answers": {
+    "ok": true,
+    "detail": ""
+  },
+  "guide matches live demonstration": {
+    "ok": true,
+    "detail": ""
+  },
+  "guide includes source attribution": {
+    "ok": true,
+    "detail": ""
+  }
+}

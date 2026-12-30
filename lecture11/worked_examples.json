@@ -1,0 +1,29 @@
+{
+  "pairwise": [
+    66,
+    78
+  ],
+  "dh": [
+    {
+      "shares": [
+        16,
+        9
+      ],
+      "shared": 6
+    },
+    {
+      "shares": [
+        4,
+        9
+      ],
+      "shared": 12
+    }
+  ],
+  "kem": {
+    "public_key": 1184,
+    "ciphertext": 1088,
+    "total": 2272,
+    "shared_bytes": 32,
+    "agree": true
+  }
+}

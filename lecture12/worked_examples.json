@@ -1,0 +1,95 @@
+{
+  "addition": [
+    6,
+    19
+  ],
+  "doubling": [
+    7,
+    12
+  ],
+  "cycle": [
+    [
+      17,
+      3
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      19
+    ],
+    [
+      13,
+      7
+    ],
+    [
+      17,
+      20
+    ],
+    null
+  ],
+  "exchanges": [
+    [
+      [
+        13,
+        16
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        17,
+        20
+      ]
+    ],
+    [
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        19
+      ],
+      [
+        13,
+        7
+      ]
+    ]
+  ],
+  "ecdsa": {
+    "public": [
+      13,
+      7
+    ],
+    "signature": [
+      6,
+      3
+    ],
+    "inverse": 5,
+    "scalars": [
+      6,
+      2
+    ],
+    "point": [
+      13,
+      16
+    ],
+    "verified": true
+  },
+  "demo": {
+    "p256_match": true,
+    "record_bytes": 20,
+    "ecdsa": "Accept",
+    "public_bytes": 1952,
+    "signature_bytes": 3309,
+    "ml_dsa": "Accept"
+  }
+}

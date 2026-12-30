@@ -1,0 +1,57 @@
+[
+  {
+    "kind": "teaching",
+    "start": "18:30",
+    "end": "19:30",
+    "minutes": 60,
+    "label": "Point addition and doubling over a prime field",
+    "slides": [
+      1,
+      26
+    ]
+  },
+  {
+    "kind": "break",
+    "start": "19:30",
+    "end": "19:45",
+    "minutes": 15,
+    "label": "Break 1",
+    "slides": [
+      27,
+      27
+    ]
+  },
+  {
+    "kind": "teaching",
+    "start": "19:45",
+    "end": "20:45",
+    "minutes": 60,
+    "label": "Scalar multiplication, ECDH and ECDSA",
+    "slides": [
+      28,
+      52
+    ]
+  },
+  {
+    "kind": "break",
+    "start": "20:45",
+    "end": "21:00",
+    "minutes": 15,
+    "label": "Break 2",
+    "slides": [
+      53,
+      53
+    ]
+  },
+  {
+    "kind": "teaching",
+    "start": "21:00",
+    "end": "22:00",
+    "minutes": 60,
+    "label": "Post-quantum cryptography and university migration",
+    "slides": [
+      54,
+      78
+    ]
+  }
+]

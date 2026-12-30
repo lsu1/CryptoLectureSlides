@@ -1,0 +1,57 @@
+[
+  {
+    "kind": "teaching",
+    "start": "18:30",
+    "end": "19:30",
+    "minutes": 60,
+    "label": "Digital signatures, signed bytes and RSA-PSS",
+    "slides": [
+      1,
+      28
+    ]
+  },
+  {
+    "kind": "break",
+    "start": "19:30",
+    "end": "19:45",
+    "minutes": 15,
+    "label": "Break 1",
+    "slides": [
+      29,
+      29
+    ]
+  },
+  {
+    "kind": "teaching",
+    "start": "19:45",
+    "end": "20:45",
+    "minutes": 60,
+    "label": "ElGamal signatures, standards and applications",
+    "slides": [
+      30,
+      56
+    ]
+  },
+  {
+    "kind": "break",
+    "start": "20:45",
+    "end": "21:00",
+    "minutes": 15,
+    "label": "Break 2",
+    "slides": [
+      57,
+      57
+    ]
+  },
+  {
+    "kind": "teaching",
+    "start": "21:00",
+    "end": "22:00",
+    "minutes": 60,
+    "label": "Randomness and cryptographic key generation",
+    "slides": [
+      58,
+      84
+    ]
+  }
+]

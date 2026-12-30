@@ -1,0 +1,100 @@
+{
+  "rsa": [
+    {
+      "a": 7,
+      "squares": [
+        7,
+        49,
+        36,
+        31,
+        26
+      ],
+      "signature": 28,
+      "check": 7
+    },
+    {
+      "a": 3,
+      "squares": [
+        3,
+        9,
+        26,
+        16,
+        36
+      ],
+      "signature": 42,
+      "check": 3
+    }
+  ],
+  "elgamal": [
+    {
+      "h": 13,
+      "k": 7,
+      "inverse": 19,
+      "r": 17,
+      "s": 3,
+      "y_to_r": 13,
+      "r_to_s": 14,
+      "verified_value": 21
+    },
+    {
+      "h": 9,
+      "k": 3,
+      "inverse": 15,
+      "r": 10,
+      "s": 5,
+      "y_to_r": 3,
+      "r_to_s": 19,
+      "verified_value": 11
+    }
+  ],
+  "report": {
+    "record_hex": "4c 41 42 31 00 4a 00 01 00 00 00 08 41 50 50 52 4f 56 45 44",
+    "v1_digest": "c93042e88692b404880e9e6f66f514ec5c16d9e8f2ac9e3efba96650be8299d9",
+    "v2_digest": "e5269b30b0746046addccc9035ef74cfe20a33be58e860ecde6e1d6dac1f0b12",
+    "signature_bytes": 256,
+    "distinct_pss_signatures": true,
+    "verifiers": [
+      "Bob",
+      "Carol"
+    ],
+    "verification_checks": [
+      [
+        "Version 1",
+        "First",
+        [
+          "Accept",
+          "Accept"
+        ]
+      ],
+      [
+        "Version 1",
+        "Second",
+        [
+          "Accept",
+          "Accept"
+        ]
+      ],
+      [
+        "Version 2",
+        "First",
+        [
+          "Reject",
+          "Reject"
+        ]
+      ]
+    ],
+    "aes_key_bytes": 32
+  },
+  "hmac": {
+    "request_bits": 384,
+    "block_bits": 256,
+    "output_bytes": 48,
+    "bytes_from_each_block": [
+      32,
+      16
+    ],
+    "output_calls": 2,
+    "update_calls": 2,
+    "output_hex": "62215de7bddcea7e2c4047ff6bb94f8d18262fc8b3f3648134bb7d44158ff84d8535923b792fae7e69db0a4d5e55b146"
+  }
+}

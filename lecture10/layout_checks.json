@@ -1,0 +1,1505 @@
+{
+  "issues": [],
+  "blocks": [
+    {
+      "slide": 2,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 2,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 226.39999999999998
+    },
+    {
+      "slide": 2,
+      "type": "p",
+      "top": 213.39999999999998,
+      "bottom": 164.15999999999997
+    },
+    {
+      "slide": 3,
+      "type": "table",
+      "top": 410,
+      "bottom": 158.60000000000002
+    },
+    {
+      "slide": 5,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 5,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 152.88
+    },
+    {
+      "slide": 6,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 6,
+      "type": "diagram",
+      "top": 347.76,
+      "bottom": 168.76
+    },
+    {
+      "slide": 6,
+      "type": "p",
+      "top": 155.76,
+      "bottom": 106.51999999999998
+    },
+    {
+      "slide": 7,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 7,
+      "type": "math",
+      "top": 371.88,
+      "bottom": 250.254
+    },
+    {
+      "slide": 7,
+      "type": "table",
+      "top": 237.254,
+      "bottom": 101.89399999999998
+    },
+    {
+      "slide": 8,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 8,
+      "type": "table",
+      "top": 371.88,
+      "bottom": 163.0
+    },
+    {
+      "slide": 8,
+      "type": "p",
+      "top": 150.0,
+      "bottom": 124.88
+    },
+    {
+      "slide": 9,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 9,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 152.88
+    },
+    {
+      "slide": 10,
+      "type": "table",
+      "top": 410,
+      "bottom": 215.12
+    },
+    {
+      "slide": 10,
+      "type": "p",
+      "top": 202.12,
+      "bottom": 152.88
+    },
+    {
+      "slide": 11,
+      "type": "table",
+      "top": 410,
+      "bottom": 161.44
+    },
+    {
+      "slide": 11,
+      "type": "p",
+      "top": 148.44,
+      "bottom": 99.19999999999999
+    },
+    {
+      "slide": 12,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 12,
+      "type": "diagram",
+      "top": 347.76,
+      "bottom": 192.76
+    },
+    {
+      "slide": 12,
+      "type": "p",
+      "top": 179.76,
+      "bottom": 130.51999999999998
+    },
+    {
+      "slide": 13,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 13,
+      "type": "code",
+      "top": 347.76,
+      "bottom": 283.98
+    },
+    {
+      "slide": 13,
+      "type": "code",
+      "top": 270.98,
+      "bottom": 207.20000000000002
+    },
+    {
+      "slide": 13,
+      "type": "p",
+      "top": 194.20000000000002,
+      "bottom": 169.08
+    },
+    {
+      "slide": 14,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 14,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 152.88
+    },
+    {
+      "slide": 16,
+      "type": "table",
+      "top": 410,
+      "bottom": 177.2
+    },
+    {
+      "slide": 16,
+      "type": "p",
+      "top": 164.2,
+      "bottom": 114.95999999999998
+    },
+    {
+      "slide": 17,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 17,
+      "type": "math",
+      "top": 347.76,
+      "bottom": 299.89599999999996
+    },
+    {
+      "slide": 17,
+      "type": "math",
+      "top": 286.89599999999996,
+      "bottom": 244.28799999999995
+    },
+    {
+      "slide": 17,
+      "type": "table",
+      "top": 231.28799999999995,
+      "bottom": 129.76799999999994
+    },
+    {
+      "slide": 18,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 18,
+      "type": "math",
+      "top": 347.76,
+      "bottom": 297.808
+    },
+    {
+      "slide": 18,
+      "type": "math",
+      "top": 284.808,
+      "bottom": 236.987
+    },
+    {
+      "slide": 18,
+      "type": "p",
+      "top": 223.987,
+      "bottom": 174.74699999999999
+    },
+    {
+      "slide": 18,
+      "type": "p",
+      "top": 161.74699999999999,
+      "bottom": 112.50699999999998
+    },
+    {
+      "slide": 19,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 19,
+      "type": "table",
+      "top": 371.88,
+      "bottom": 304.2
+    },
+    {
+      "slide": 19,
+      "type": "math",
+      "top": 291.2,
+      "bottom": 241.04199999999997
+    },
+    {
+      "slide": 19,
+      "type": "math",
+      "top": 228.04199999999997,
+      "bottom": 180.17799999999997
+    },
+    {
+      "slide": 20,
+      "type": "diagram",
+      "top": 410,
+      "bottom": 246.0
+    },
+    {
+      "slide": 20,
+      "type": "math",
+      "top": 233.0,
+      "bottom": 182.84199999999998
+    },
+    {
+      "slide": 20,
+      "type": "p",
+      "top": 169.84199999999998,
+      "bottom": 120.60199999999998
+    },
+    {
+      "slide": 21,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 21,
+      "type": "table",
+      "top": 371.88,
+      "bottom": 304.2
+    },
+    {
+      "slide": 21,
+      "type": "b",
+      "top": 291.2,
+      "bottom": 241.95999999999998
+    },
+    {
+      "slide": 21,
+      "type": "b",
+      "top": 228.95999999999998,
+      "bottom": 179.71999999999997
+    },
+    {
+      "slide": 22,
+      "type": "table",
+      "top": 410,
+      "bottom": 342.32
+    },
+    {
+      "slide": 22,
+      "type": "p",
+      "top": 329.32,
+      "bottom": 304.2
+    },
+    {
+      "slide": 22,
+      "type": "math",
+      "top": 291.2,
+      "bottom": 243.33599999999998
+    },
+    {
+      "slide": 22,
+      "type": "p",
+      "top": 230.33599999999998,
+      "bottom": 205.21599999999998
+    },
+    {
+      "slide": 22,
+      "type": "math",
+      "top": 192.21599999999998,
+      "bottom": 142.058
+    },
+    {
+      "slide": 23,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 23,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 152.15999999999997
+    },
+    {
+      "slide": 23,
+      "type": "p",
+      "top": 139.15999999999997,
+      "bottom": 89.91999999999996
+    },
+    {
+      "slide": 24,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 24,
+      "type": "math",
+      "top": 347.76,
+      "bottom": 299.89599999999996
+    },
+    {
+      "slide": 24,
+      "type": "math",
+      "top": 286.89599999999996,
+      "bottom": 221.17699999999996
+    },
+    {
+      "slide": 24,
+      "type": "table",
+      "top": 208.17699999999996,
+      "bottom": 140.49699999999996
+    },
+    {
+      "slide": 24,
+      "type": "p",
+      "top": 127.49699999999996,
+      "bottom": 102.37699999999995
+    },
+    {
+      "slide": 25,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 25,
+      "type": "diagram",
+      "top": 347.76,
+      "bottom": 166.76
+    },
+    {
+      "slide": 25,
+      "type": "p",
+      "top": 153.76,
+      "bottom": 104.51999999999998
+    },
+    {
+      "slide": 26,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 26,
+      "type": "diagram",
+      "top": 347.76,
+      "bottom": 164.76
+    },
+    {
+      "slide": 26,
+      "type": "p",
+      "top": 151.76,
+      "bottom": 102.51999999999998
+    },
+    {
+      "slide": 27,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 27,
+      "type": "code",
+      "top": 347.76,
+      "bottom": 199.56
+    },
+    {
+      "slide": 27,
+      "type": "p",
+      "top": 186.56,
+      "bottom": 137.32
+    },
+    {
+      "slide": 28,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 28,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 212.39999999999998
+    },
+    {
+      "slide": 28,
+      "type": "p",
+      "top": 199.39999999999998,
+      "bottom": 150.15999999999997
+    },
+    {
+      "slide": 31,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 31,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 178.55999999999997
+    },
+    {
+      "slide": 31,
+      "type": "p",
+      "top": 165.55999999999997,
+      "bottom": 140.43999999999997
+    },
+    {
+      "slide": 32,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 32,
+      "type": "table",
+      "top": 371.88,
+      "bottom": 304.2
+    },
+    {
+      "slide": 32,
+      "type": "math",
+      "top": 291.2,
+      "bottom": 241.04199999999997
+    },
+    {
+      "slide": 32,
+      "type": "b",
+      "top": 228.04199999999997,
+      "bottom": 202.92199999999997
+    },
+    {
+      "slide": 32,
+      "type": "b",
+      "top": 189.92199999999997,
+      "bottom": 164.80199999999996
+    },
+    {
+      "slide": 33,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 33,
+      "type": "math",
+      "top": 347.76,
+      "bottom": 301.858
+    },
+    {
+      "slide": 33,
+      "type": "p",
+      "top": 288.858,
+      "bottom": 263.738
+    },
+    {
+      "slide": 33,
+      "type": "math",
+      "top": 250.738,
+      "bottom": 200.57999999999998
+    },
+    {
+      "slide": 33,
+      "type": "table",
+      "top": 187.57999999999998,
+      "bottom": 119.89999999999998
+    },
+    {
+      "slide": 34,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 34,
+      "type": "math",
+      "top": 347.76,
+      "bottom": 299.89599999999996
+    },
+    {
+      "slide": 34,
+      "type": "math",
+      "top": 286.89599999999996,
+      "bottom": 235.74599999999995
+    },
+    {
+      "slide": 34,
+      "type": "b",
+      "top": 222.74599999999995,
+      "bottom": 197.62599999999995
+    },
+    {
+      "slide": 34,
+      "type": "b",
+      "top": 184.62599999999995,
+      "bottom": 159.50599999999994
+    },
+    {
+      "slide": 35,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 35,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 212.39999999999998
+    },
+    {
+      "slide": 35,
+      "type": "math",
+      "top": 199.39999999999998,
+      "bottom": 154.70299999999997
+    },
+    {
+      "slide": 36,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 36,
+      "type": "math",
+      "top": 371.88,
+      "bottom": 321.722
+    },
+    {
+      "slide": 36,
+      "type": "p",
+      "top": 308.722,
+      "bottom": 283.602
+    },
+    {
+      "slide": 36,
+      "type": "math",
+      "top": 270.602,
+      "bottom": 182.849
+    },
+    {
+      "slide": 36,
+      "type": "p",
+      "top": 169.849,
+      "bottom": 144.72899999999998
+    },
+    {
+      "slide": 37,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 37,
+      "type": "diagram",
+      "top": 347.76,
+      "bottom": 163.76
+    },
+    {
+      "slide": 37,
+      "type": "p",
+      "top": 150.76,
+      "bottom": 125.63999999999999
+    },
+    {
+      "slide": 38,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 38,
+      "type": "math",
+      "top": 347.76,
+      "bottom": 303.574
+    },
+    {
+      "slide": 38,
+      "type": "p",
+      "top": 290.574,
+      "bottom": 241.334
+    },
+    {
+      "slide": 38,
+      "type": "math",
+      "top": 228.334,
+      "bottom": 177.184
+    },
+    {
+      "slide": 38,
+      "type": "p",
+      "top": 164.184,
+      "bottom": 139.064
+    },
+    {
+      "slide": 39,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 39,
+      "type": "table",
+      "top": 371.88,
+      "bottom": 236.51999999999998
+    },
+    {
+      "slide": 39,
+      "type": "math",
+      "top": 223.51999999999998,
+      "bottom": 175.65599999999998
+    },
+    {
+      "slide": 40,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 40,
+      "type": "diagram",
+      "top": 347.76,
+      "bottom": 163.76
+    },
+    {
+      "slide": 40,
+      "type": "p",
+      "top": 150.76,
+      "bottom": 125.63999999999999
+    },
+    {
+      "slide": 41,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 41,
+      "type": "math",
+      "top": 371.88,
+      "bottom": 324.01599999999996
+    },
+    {
+      "slide": 41,
+      "type": "p",
+      "top": 311.01599999999996,
+      "bottom": 285.89599999999996
+    },
+    {
+      "slide": 41,
+      "type": "math",
+      "top": 272.89599999999996,
+      "bottom": 183.79099999999994
+    },
+    {
+      "slide": 41,
+      "type": "p",
+      "top": 170.79099999999994,
+      "bottom": 145.67099999999994
+    },
+    {
+      "slide": 42,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 42,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 246.23999999999998
+    },
+    {
+      "slide": 42,
+      "type": "math",
+      "top": 233.23999999999998,
+      "bottom": 182.08999999999997
+    },
+    {
+      "slide": 42,
+      "type": "math",
+      "top": 169.08999999999997,
+      "bottom": 116.07399999999998
+    },
+    {
+      "slide": 43,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 43,
+      "type": "math",
+      "top": 371.88,
+      "bottom": 321.722
+    },
+    {
+      "slide": 43,
+      "type": "p",
+      "top": 308.722,
+      "bottom": 283.602
+    },
+    {
+      "slide": 43,
+      "type": "table",
+      "top": 270.602,
+      "bottom": 169.08199999999997
+    },
+    {
+      "slide": 45,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 45,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 206.56
+    },
+    {
+      "slide": 45,
+      "type": "p",
+      "top": 193.56,
+      "bottom": 168.44
+    },
+    {
+      "slide": 46,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 46,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 212.39999999999998
+    },
+    {
+      "slide": 46,
+      "type": "p",
+      "top": 199.39999999999998,
+      "bottom": 150.15999999999997
+    },
+    {
+      "slide": 47,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 47,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 206.56
+    },
+    {
+      "slide": 47,
+      "type": "p",
+      "top": 193.56,
+      "bottom": 144.32
+    },
+    {
+      "slide": 48,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 48,
+      "type": "diagram",
+      "top": 347.76,
+      "bottom": 163.76
+    },
+    {
+      "slide": 48,
+      "type": "p",
+      "top": 150.76,
+      "bottom": 101.51999999999998
+    },
+    {
+      "slide": 49,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 49,
+      "type": "diagram",
+      "top": 347.76,
+      "bottom": 163.76
+    },
+    {
+      "slide": 49,
+      "type": "p",
+      "top": 150.76,
+      "bottom": 101.51999999999998
+    },
+    {
+      "slide": 50,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 50,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 152.88
+    },
+    {
+      "slide": 51,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 51,
+      "type": "diagram",
+      "top": 347.76,
+      "bottom": 163.76
+    },
+    {
+      "slide": 51,
+      "type": "p",
+      "top": 150.76,
+      "bottom": 101.51999999999998
+    },
+    {
+      "slide": 52,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 52,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 212.39999999999998
+    },
+    {
+      "slide": 52,
+      "type": "p",
+      "top": 199.39999999999998,
+      "bottom": 174.27999999999997
+    },
+    {
+      "slide": 53,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 53,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 166.88
+    },
+    {
+      "slide": 53,
+      "type": "p",
+      "top": 153.88,
+      "bottom": 104.63999999999999
+    },
+    {
+      "slide": 54,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 54,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 158.71999999999997
+    },
+    {
+      "slide": 55,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 55,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 192.55999999999997
+    },
+    {
+      "slide": 55,
+      "type": "p",
+      "top": 179.55999999999997,
+      "bottom": 154.43999999999997
+    },
+    {
+      "slide": 56,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 56,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 192.55999999999997
+    },
+    {
+      "slide": 56,
+      "type": "p",
+      "top": 179.55999999999997,
+      "bottom": 154.43999999999997
+    },
+    {
+      "slide": 59,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 59,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 192.55999999999997
+    },
+    {
+      "slide": 59,
+      "type": "p",
+      "top": 179.55999999999997,
+      "bottom": 154.43999999999997
+    },
+    {
+      "slide": 60,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 60,
+      "type": "diagram",
+      "top": 347.76,
+      "bottom": 172.76
+    },
+    {
+      "slide": 60,
+      "type": "p",
+      "top": 159.76,
+      "bottom": 134.64
+    },
+    {
+      "slide": 61,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 61,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 226.39999999999998
+    },
+    {
+      "slide": 61,
+      "type": "math",
+      "top": 213.39999999999998,
+      "bottom": 157.527
+    },
+    {
+      "slide": 61,
+      "type": "p",
+      "top": 144.527,
+      "bottom": 119.40699999999998
+    },
+    {
+      "slide": 62,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 62,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 212.39999999999998
+    },
+    {
+      "slide": 62,
+      "type": "p",
+      "top": 199.39999999999998,
+      "bottom": 174.27999999999997
+    },
+    {
+      "slide": 63,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 63,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 206.56
+    },
+    {
+      "slide": 63,
+      "type": "p",
+      "top": 193.56,
+      "bottom": 168.44
+    },
+    {
+      "slide": 64,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 64,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 192.55999999999997
+    },
+    {
+      "slide": 64,
+      "type": "p",
+      "top": 179.55999999999997,
+      "bottom": 130.31999999999996
+    },
+    {
+      "slide": 65,
+      "type": "table",
+      "top": 410,
+      "bottom": 195.28
+    },
+    {
+      "slide": 65,
+      "type": "p",
+      "top": 182.28,
+      "bottom": 133.04
+    },
+    {
+      "slide": 66,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 66,
+      "type": "math",
+      "top": 347.76,
+      "bottom": 299.89599999999996
+    },
+    {
+      "slide": 66,
+      "type": "table",
+      "top": 286.89599999999996,
+      "bottom": 185.37599999999995
+    },
+    {
+      "slide": 66,
+      "type": "p",
+      "top": 172.37599999999995,
+      "bottom": 123.13599999999994
+    },
+    {
+      "slide": 67,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 67,
+      "type": "diagram",
+      "top": 371.88,
+      "bottom": 187.88
+    },
+    {
+      "slide": 67,
+      "type": "math",
+      "top": 174.88,
+      "bottom": 107.05099999999999
+    },
+    {
+      "slide": 68,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 68,
+      "type": "diagram",
+      "top": 347.76,
+      "bottom": 163.76
+    },
+    {
+      "slide": 68,
+      "type": "p",
+      "top": 150.76,
+      "bottom": 125.63999999999999
+    },
+    {
+      "slide": 69,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 69,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 178.55999999999997
+    },
+    {
+      "slide": 69,
+      "type": "p",
+      "top": 165.55999999999997,
+      "bottom": 140.43999999999997
+    },
+    {
+      "slide": 70,
+      "type": "math",
+      "top": 410,
+      "bottom": 362.097
+    },
+    {
+      "slide": 70,
+      "type": "diagram",
+      "top": 349.097,
+      "bottom": 166.09699999999998
+    },
+    {
+      "slide": 70,
+      "type": "p",
+      "top": 153.09699999999998,
+      "bottom": 103.85699999999997
+    },
+    {
+      "slide": 72,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 72,
+      "type": "diagram",
+      "top": 347.76,
+      "bottom": 163.76
+    },
+    {
+      "slide": 72,
+      "type": "p",
+      "top": 150.76,
+      "bottom": 101.51999999999998
+    },
+    {
+      "slide": 73,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 73,
+      "type": "code",
+      "top": 347.76,
+      "bottom": 210.27999999999997
+    },
+    {
+      "slide": 73,
+      "type": "p",
+      "top": 197.27999999999997,
+      "bottom": 148.03999999999996
+    },
+    {
+      "slide": 73,
+      "type": "b",
+      "top": 135.03999999999996,
+      "bottom": 109.91999999999996
+    },
+    {
+      "slide": 74,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 74,
+      "type": "code",
+      "top": 347.76,
+      "bottom": 170.07999999999998
+    },
+    {
+      "slide": 74,
+      "type": "p",
+      "top": 157.07999999999998,
+      "bottom": 107.83999999999997
+    },
+    {
+      "slide": 75,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 75,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 172.71999999999997
+    },
+    {
+      "slide": 75,
+      "type": "p",
+      "top": 159.71999999999997,
+      "bottom": 134.59999999999997
+    },
+    {
+      "slide": 76,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 76,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 152.88
+    },
+    {
+      "slide": 76,
+      "type": "p",
+      "top": 139.88,
+      "bottom": 114.75999999999999
+    },
+    {
+      "slide": 77,
+      "type": "p",
+      "top": 410,
+      "bottom": 336.64
+    },
+    {
+      "slide": 77,
+      "type": "table",
+      "top": 323.64,
+      "bottom": 128.76
+    },
+    {
+      "slide": 78,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 78,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 152.88
+    },
+    {
+      "slide": 78,
+      "type": "p",
+      "top": 139.88,
+      "bottom": 114.75999999999999
+    },
+    {
+      "slide": 79,
+      "type": "table",
+      "top": 410,
+      "bottom": 159.12
+    },
+    {
+      "slide": 80,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 80,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 152.88
+    },
+    {
+      "slide": 80,
+      "type": "p",
+      "top": 139.88,
+      "bottom": 114.75999999999999
+    },
+    {
+      "slide": 81,
+      "type": "table",
+      "top": 410,
+      "bottom": 175.44
+    },
+    {
+      "slide": 81,
+      "type": "p",
+      "top": 162.44,
+      "bottom": 137.32
+    },
+    {
+      "slide": 82,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 82,
+      "type": "table",
+      "top": 347.76,
+      "bottom": 152.88
+    },
+    {
+      "slide": 83,
+      "type": "table",
+      "top": 410,
+      "bottom": 214.39999999999998
+    },
+    {
+      "slide": 83,
+      "type": "p",
+      "top": 201.39999999999998,
+      "bottom": 176.27999999999997
+    },
+    {
+      "slide": 84,
+      "type": "table",
+      "top": 410,
+      "bottom": 214.39999999999998
+    },
+    {
+      "slide": 85,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 85,
+      "type": "code",
+      "top": 347.76,
+      "bottom": 282.64
+    },
+    {
+      "slide": 85,
+      "type": "code",
+      "top": 269.64,
+      "bottom": 204.51999999999998
+    },
+    {
+      "slide": 85,
+      "type": "table",
+      "top": 191.51999999999998,
+      "bottom": 89.99999999999997
+    },
+    {
+      "slide": 86,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 86,
+      "type": "table",
+      "top": 371.88,
+      "bottom": 163.0
+    },
+    {
+      "slide": 86,
+      "type": "p",
+      "top": 150.0,
+      "bottom": 100.75999999999999
+    },
+    {
+      "slide": 87,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 87,
+      "type": "table",
+      "top": 371.88,
+      "bottom": 176.27999999999997
+    },
+    {
+      "slide": 87,
+      "type": "math",
+      "top": 163.27999999999997,
+      "bottom": 112.12999999999997
+    },
+    {
+      "slide": 88,
+      "type": "p",
+      "top": 410,
+      "bottom": 384.88
+    },
+    {
+      "slide": 88,
+      "type": "table",
+      "top": 371.88,
+      "bottom": 143.67999999999998
+    },
+    {
+      "slide": 88,
+      "type": "p",
+      "top": 130.67999999999998,
+      "bottom": 105.55999999999997
+    },
+    {
+      "slide": 89,
+      "type": "p",
+      "top": 410,
+      "bottom": 360.76
+    },
+    {
+      "slide": 89,
+      "type": "math",
+      "top": 347.76,
+      "bottom": 299.85699999999997
+    },
+    {
+      "slide": 89,
+      "type": "table",
+      "top": 286.85699999999997,
+      "bottom": 131.65699999999995
+    },
+    {
+      "slide": 89,
+      "type": "p",
+      "top": 118.65699999999995,
+      "bottom": 93.53699999999995
+    }
+  ]
+}

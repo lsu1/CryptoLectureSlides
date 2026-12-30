@@ -1,0 +1,134 @@
+{
+  "worked examples": {
+    "ok": true,
+    "detail": ""
+  },
+  "glyph coverage": {
+    "ok": true,
+    "detail": []
+  },
+  "page count": {
+    "ok": true,
+    "detail": "89 pages, 89 records"
+  },
+  "fonts embedded": {
+    "ok": true,
+    "detail": []
+  },
+  "text inside margins": {
+    "ok": true,
+    "detail": []
+  },
+  "minimum body size 12 pt": {
+    "ok": true,
+    "detail": []
+  },
+  "session plan": {
+    "ok": true,
+    "detail": [
+      {
+        "kind": "teaching",
+        "start": "18:30",
+        "end": "19:30",
+        "minutes": 60,
+        "label": "Digital signatures, signed bytes and RSA-PSS",
+        "slides": [
+          1,
+          28
+        ]
+      },
+      {
+        "kind": "break",
+        "start": "19:30",
+        "end": "19:45",
+        "minutes": 15,
+        "label": "Break 1",
+        "slides": [
+          29,
+          29
+        ]
+      },
+      {
+        "kind": "teaching",
+        "start": "19:45",
+        "end": "20:45",
+        "minutes": 60,
+        "label": "ElGamal signatures, standards and applications",
+        "slides": [
+          30,
+          56
+        ]
+      },
+      {
+        "kind": "break",
+        "start": "20:45",
+        "end": "21:00",
+        "minutes": 15,
+        "label": "Break 2",
+        "slides": [
+          57,
+          57
+        ]
+      },
+      {
+        "kind": "teaching",
+        "start": "21:00",
+        "end": "22:00",
+        "minutes": 60,
+        "label": "Randomness and cryptographic key generation",
+        "slides": [
+          58,
+          84
+        ]
+      }
+    ]
+  },
+  "slide minutes": {
+    "ok": true,
+    "detail": ""
+  },
+  "topic strip": {
+    "ok": true,
+    "detail": ""
+  },
+  "teaching notes": {
+    "ok": true,
+    "detail": ""
+  },
+  "quiz": {
+    "ok": true,
+    "detail": ""
+  },
+  "exercises and solutions": {
+    "ok": true,
+    "detail": ""
+  },
+  "arithmetic snapshot": {
+    "ok": true,
+    "detail": ""
+  },
+  "layout issues": {
+    "ok": true,
+    "detail": ""
+  },
+  "slide size": {
+    "ok": true,
+    "detail": ""
+  },
+  "instructor guide": {
+    "ok": true,
+    "detail": 12
+  },
+  "source timing": {
+    "ok": true,
+    "detail": ""
+  },
+  "demo transcript": {
+    "ok": true,
+    "detail": ""
+  },
+  "no password": {
+    "ok": true,
+    "detail": ""
+  }
+}
